@@ -1,14 +1,19 @@
-/* Petites statistiques de visite, seulement après accord.
-   Même balise que la première version : les visites de cette adresse
-   se distinguent dans Google Analytics par le chemin de page
-   (/ma-petite-maison-sans-addiction/…) et par le paramètre
-   app_version = "sans-addiction" sur les événements de téléchargement.
-   Rien n'est chargé, aucun cookie n'est déposé, avant le « oui ». */
+/* Petites statistiques de visite.
+   - GoatCounter (compte mapetitemaison) : comptage anonyme des visites
+     et des clics d'installation, sans cookie et sans identifiant durable.
+     C'est lui qui donne le vrai compteur simple à Anne. Il n'est pas
+     chargé si la personne a dit « non » au bandeau / retiré son accord.
+     Les chemins /ma-petite-maison-sans-addiction/… distinguent cette
+     version de la première (/ma-petite-maison-test/…) dans le même compte.
+   - Google Analytics : même balise que la première version, seulement
+     après le « oui » explicite ; rien n'est chargé avant. */
 (function () {
   "use strict";
   var ID_GA = "G-0SYY1E58ZK";
   var CLE_ACCORD = "mpm-accord-statistiques-v1";
   var gaCharge = false;
+  var gcCharge = false;
+  var gcFile = [];
 
   function accord() {
     try { return localStorage.getItem(CLE_ACCORD); } catch (e) { return null; }
@@ -30,10 +35,45 @@
     document.head.appendChild(s);
   }
 
-  /* Événement compté seulement si l'accord a été donné.
+  function chargerGoatCounter() {
+    if (gcCharge || accord() === "non") return;
+    gcCharge = true;
+    var s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-goatcounter",
+      "https://mapetitemaison.goatcounter.com/count");
+    s.src = "https://gc.zgo.at/count.js";
+    s.onload = function () {
+      gcFile.forEach(function (ev) {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count(ev);
+        }
+      });
+      gcFile = [];
+    };
+    document.head.appendChild(s);
+  }
+
+  function evenementGoatCounter(nom) {
+    if (accord() === "non") return;
+    var ev = {
+      path: nom.replace(/_/g, "-") + "-sans-addiction",
+      title: nom,
+      event: true
+    };
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count(ev);
+    } else {
+      gcFile.push(ev);
+      chargerGoatCounter();
+    }
+  }
+
+  /* Événement Google Analytics compté seulement si l'accord a été donné.
      Sert de compteur de téléchargements séparé pour cette version :
      clic_telecharger, installation_acceptee, app_installee. */
   window.mpmEvenement = function (nom) {
+    evenementGoatCounter(nom);
     if (accord() !== "oui") return;
     chargerAnalytics();
     if (window.gtag) {
@@ -128,6 +168,7 @@
     });
   }
 
+  chargerGoatCounter();
   if (accord() === "oui") chargerAnalytics();
   bandeauAccord();
 })();
