@@ -1,0 +1,27 @@
+name: Décompresser la nouvelle version (phrase sécurité alcool)
+
+on:
+  push:
+    paths:
+      - '.github/workflows/decompresseur-securite-alcool.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  decompresser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Décompresser le ZIP à la racine
+        run: |
+          unzip -o ma-petite-maison-sans-addiction-github.zip -d .
+          rm ma-petite-maison-sans-addiction-github.zip
+          rm .github/workflows/decompresseur-securite-alcool.yml
+      - name: Valider la nouvelle version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Nouvelle version : phrase sécurité alcool médecin 15 112"
+          git push
