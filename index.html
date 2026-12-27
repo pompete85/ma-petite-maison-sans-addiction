@@ -115,14 +115,14 @@
     </div>
 
     <div class="panneau rythme">
-      <h3>Tes économies avanceraient…</h3>
+      <h3>Tes économies avancent…</h3>
       <p class="aide" id="rythme-note"></p>
       <div class="ligne"><span class="quoi">Par jour</span><span class="combien" id="par-jour"></span></div>
       <div class="ligne"><span class="quoi">Par semaine</span><span class="combien" id="par-semaine"></span></div>
       <div class="ligne"><span class="quoi">Par mois</span><span class="combien" id="par-mois"></span></div>
-      <div class="jour12">
-        <span id="jour12-label">Depuis ton départ, déjà</span>
-        <span class="gros" id="jour12-montant"></span>
+      <div class="depart-montant-bloc">
+        <span id="depart-label">Depuis ton départ, déjà</span>
+        <span class="gros" id="depart-montant">0,00 €</span>
         <span>pour meubler ta maison</span>
       </div>
       <div class="detail" id="detail-couts" hidden>
@@ -188,7 +188,7 @@
   <div class="compteur-haut">
     <div class="panneau">
       <div class="jour-geant">
-        <div class="jour" id="jour-geant">Jour 12</div>
+        <div class="jour" id="jour-geant">Jour 0</div>
         <div class="sans" id="temps-sans"></div>
       </div>
       <div class="economies">
@@ -197,12 +197,12 @@
       </div>
       <div class="chiffres" id="chiffres-simples">
         <div class="chiffre"><div class="valeur" id="ch-evites"></div><div class="libelle" id="ch-evites-lib"></div></div>
-        <div class="chiffre"><div class="valeur" id="ch-envies">23</div><div class="libelle">envies traversées</div></div>
-        <div class="chiffre"><div class="valeur" id="ch-affilee">11 jours</div><div class="libelle">jours d’affilée</div></div>
+        <div class="chiffre"><div class="valeur" id="ch-envies">0</div><div class="libelle">envies traversées</div></div>
+        <div class="chiffre"><div class="valeur" id="ch-affilee">0 jour</div><div class="libelle">jours d’affilée</div></div>
       </div>
 
       <div id="detail-tabac" hidden>
-        <p class="derniere">Dernière cigarette notée : <strong id="derniere-tabac">lundi 14 décembre 2026 à 11 h 05</strong> <span></span></p>
+        <p class="derniere">Dernière cigarette notée : <strong id="derniere-tabac">aujourd’hui</strong> <span></span></p>
 
         <div class="aide-carte aide-tabac aide-compteur">
           <h3>Besoin d’aide ? Tu n’es pas seule ❤</h3>
@@ -216,7 +216,7 @@
             <div class="chiffre"><div class="valeur" id="t-evites-jour"></div><div class="libelle">cigarettes évitées aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="t-argent-jour"></div><div class="libelle">d’argent gagné aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="t-fumees-jour">0</div><div class="libelle" id="t-fumees-lib">cigarette fumée aujourd’hui</div></div>
-            <div class="chiffre"><div class="valeur" id="t-envies-jour">1</div><div class="libelle">envie traversée aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="t-envies-jour">0</div><div class="libelle">envie traversée aujourd’hui</div></div>
           </div>
         </div>
 
@@ -240,14 +240,14 @@
 
         <div class="detail">
           <h3>Ta journée, heure par heure</h3>
-          <div class="frise" id="frise" role="img" aria-label="Frise de la journée : heures déjà traversées jusqu’à 15 heures, heure en cours en doré, envie traversée vers 10 heures"></div>
-          <div class="frise-heures"><span style="left:0">0 h</span><span style="left:25%">6 h</span><span style="left:50%">12 h</span><span style="left:64%">15 h</span><span style="left:75%">18 h</span><span style="left:100%">23 h</span></div>
+          <div class="frise" id="frise" role="img" aria-label="Frise de la journée"></div>
+          <div class="frise-heures"><span style="left:0">0 h</span><span style="left:25%">6 h</span><span style="left:50%">12 h</span><span style="left:75%">18 h</span><span style="left:100%">23 h</span></div>
           <p class="frise-legende"><span class="pastille-leg" style="background:var(--sauge)"></span>heures traversées<span class="pastille-leg" style="background:var(--dore)"></span>heure en cours<span class="pastille-leg" style="background:var(--terra);border-radius:50%"></span>envie traversée</p>
         </div>
       </div>
 
       <div id="detail-vape" hidden>
-        <p class="derniere">Dernière bouffée notée : <strong id="derniere-vape">lundi 14 décembre 2026 à 11 h 05</strong> <span></span></p>
+        <p class="derniere">Dernière bouffée notée : <strong id="derniere-vape">aujourd’hui</strong> <span></span></p>
 
         <div class="aide-carte aide-tabac aide-compteur">
           <h3>Besoin d’aide ? Tu n’es pas seule ❤</h3>
@@ -261,7 +261,7 @@
             <div class="chiffre"><div class="valeur" id="v-evites-jour"></div><div class="libelle">flacon évité aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="v-argent-jour"></div><div class="libelle">d’argent gagné aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="v-vapotages-jour">0</div><div class="libelle" id="v-vapotages-lib">vapotage aujourd’hui</div></div>
-            <div class="chiffre"><div class="valeur" id="v-envies-jour">1</div><div class="libelle">envie traversée aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="v-envies-jour">0</div><div class="libelle">envie traversée aujourd’hui</div></div>
           </div>
         </div>
 
@@ -291,14 +291,14 @@
 
         <div class="detail">
           <h3>Ta journée, heure par heure</h3>
-          <div class="frise" id="frise-vape" role="img" aria-label="Frise de la journée : heures déjà traversées jusqu’à 15 heures, heure en cours en doré, envie traversée vers 10 heures"></div>
-          <div class="frise-heures"><span style="left:0">0 h</span><span style="left:25%">6 h</span><span style="left:50%">12 h</span><span style="left:64%">15 h</span><span style="left:75%">18 h</span><span style="left:100%">23 h</span></div>
+          <div class="frise" id="frise-vape" role="img" aria-label="Frise de la journée"></div>
+          <div class="frise-heures"><span style="left:0">0 h</span><span style="left:25%">6 h</span><span style="left:50%">12 h</span><span style="left:75%">18 h</span><span style="left:100%">23 h</span></div>
           <p class="frise-legende"><span class="pastille-leg" style="background:var(--sauge)"></span>heures traversées<span class="pastille-leg" style="background:var(--dore)"></span>heure en cours<span class="pastille-leg" style="background:var(--terra);border-radius:50%"></span>envie traversée</p>
         </div>
       </div>
 
       <div id="detail-alcool" hidden>
-        <p class="derniere">Dernier verre noté : <strong id="derniere-alcool">lundi 14 décembre 2026 à 11 h 05</strong> <span></span></p>
+        <p class="derniere">Dernier verre noté : <strong id="derniere-alcool">aujourd’hui</strong> <span></span></p>
 
         <div class="mot-doux">
           <strong>Un mot doux, sans jugement.</strong><br>
@@ -321,7 +321,7 @@
             <div class="chiffre"><div class="valeur" id="a-evites-jour"></div><div class="libelle">verre évité aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="a-argent-jour"></div><div class="libelle">d’argent gagné aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="a-bus-jour">0</div><div class="libelle" id="a-bus-lib">verre bu aujourd’hui</div></div>
-            <div class="chiffre"><div class="valeur" id="a-envies-jour">1</div><div class="libelle">envie traversée aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="a-envies-jour">0</div><div class="libelle">envie traversée aujourd’hui</div></div>
           </div>
         </div>
 
@@ -348,8 +348,8 @@
 
         <div class="detail">
           <h3>Ta journée, heure par heure</h3>
-          <div class="frise" id="frise-alcool" role="img" aria-label="Frise de la journée : heures déjà traversées jusqu’à 15 heures, heure en cours en doré, envie traversée vers 10 heures"></div>
-          <div class="frise-heures"><span style="left:0">0 h</span><span style="left:25%">6 h</span><span style="left:50%">12 h</span><span style="left:64%">15 h</span><span style="left:75%">18 h</span><span style="left:100%">23 h</span></div>
+          <div class="frise" id="frise-alcool" role="img" aria-label="Frise de la journée"></div>
+          <div class="frise-heures"><span style="left:0">0 h</span><span style="left:25%">6 h</span><span style="left:50%">12 h</span><span style="left:75%">18 h</span><span style="left:100%">23 h</span></div>
           <p class="frise-legende"><span class="pastille-leg" style="background:var(--sauge)"></span>heures traversées<span class="pastille-leg" style="background:var(--dore)"></span>heure en cours<span class="pastille-leg" style="background:var(--terra);border-radius:50%"></span>envie traversée</p>
         </div>
       </div>

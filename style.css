@@ -137,8 +137,8 @@ h2.choix-titre{font-size:clamp(26px,5vw,32px); margin:36px 0 6px; text-align:cen
 .rythme .ligne:first-of-type{border-top:none}
 .rythme .quoi{color:var(--doux); font-weight:700; font-size:15px}
 .rythme .combien{font-family:"Lora",serif; font-size:24px; font-weight:600}
-.rythme .jour12{background:var(--dore-pale); border-radius:16px; padding:14px 16px; margin-top:14px; text-align:center}
-.rythme .jour12 .gros{font-family:"Lora",serif; font-size:34px; font-weight:600; display:block}
+.rythme .depart-montant-bloc{background:var(--dore-pale); border-radius:16px; padding:14px 16px; margin-top:14px; text-align:center}
+.rythme .depart-montant-bloc .gros{font-family:"Lora",serif; font-size:34px; font-weight:600; display:block}
 .rythme .note{color:var(--doux); font-size:14.5px; margin:12px 0 0}
 
 .grand-bouton{display:block; width:100%; margin-top:20px; border:none; border-radius:18px;
@@ -387,7 +387,7 @@ h2.choix-titre{color:var(--sauge-fonce)}
 .mot-doux{border:2.5px solid var(--rose-vif)}
 .stepper button{background:var(--vert-vif); border-color:var(--vert-vif); color:#fffaf0}
 .stepper button:hover{filter:brightness(1.1)}
-.rythme .jour12{border:2.5px solid var(--or-vif)}
+.rythme .depart-montant-bloc{border:2.5px solid var(--or-vif)}
 .economies{border:2.5px solid var(--or-vif)}
 .chiffre{border-width:2px}
 .detail .lignes{border-width:2.5px}

@@ -1,5 +1,14 @@
 
-var MAINTENANT = new Date(2026, 11, 26, 15, 7, 0);
+function maintenant(){ return new Date(); }
+function isoLocal(d){
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function departMaintenant(){
+  var n = maintenant();
+  function p(x){ return (x < 10 ? "0" : "") + x; }
+  return {date: isoLocal(n), heure: p(n.getHours()) + ":" + p(n.getMinutes())};
+}
 
 var donnees = {
   tabac: {
@@ -29,8 +38,8 @@ var donnees = {
     rythmeTexte: "Ta maison se meuble en douceur, un petit meuble à la fois ❤",
     evitesLib: "flacons non achetés",
     champs: [
-      {cle:"prixVapoteuse", libelle:"Prix de la vapoteuse au départ", aide:"coût unique évité dès le départ, exemple : 40 €", valeur:40, pas:5, min:0, max:200},
-      {cle:"prixChargeur", libelle:"Prix du chargeur", aide:"coût unique évité dès le départ, exemple : 15 €", valeur:15, pas:5, min:0, max:100},
+      {cle:"prixVapoteuse", libelle:"Prix de la vapoteuse au départ", aide:"à régler selon toi, par exemple 40 €", valeur:0, pas:5, min:0, max:200},
+      {cle:"prixChargeur", libelle:"Prix du chargeur", aide:"à régler selon toi, par exemple 15 €", valeur:0, pas:5, min:0, max:100},
       {cle:"prixPiles", libelle:"Prix des piles ou accus", aide:"exemple : 10 € le jeu", valeur:10, pas:1, min:0, max:60},
       {cle:"moisPiles", libelle:"Piles changées tous les… mois", aide:"exemple : tous les 3 mois", valeur:3, pas:1, min:1, max:24},
       {cle:"flacons", libelle:"Flacons de recharge par semaine", aide:"exemple : 2 flacons", valeur:2, pas:1, min:1, max:14},
@@ -68,18 +77,21 @@ Object.keys(donnees).forEach(function(k){
 
 var actuel = "tabac";
 var enviesPar = {
-  tabac: {total: 23, aujourdhui: 1},
-  vape: {total: 23, aujourdhui: 1},
-  alcool: {total: 23, aujourdhui: 1}
+  tabac: {total: 0, aujourdhui: 0},
+  vape: {total: 0, aujourdhui: 0},
+  alcool: {total: 0, aujourdhui: 0}
 };
+var jourCompteurs = isoLocal(maintenant());
+var deductionsPassees = {tabac: 0, vape: 0, alcool: 0};
+var joursEcartPasses = {tabac: 0, vape: 0, alcool: 0};
 var fumeesAujourdhui = 0;
 var vapotagesAujourdhui = 0;
 var verresBusAujourdhui = 0;
 
 var departs = {
-  tabac: {date:"2026-12-14", heure:"11:05"},
-  vape: {date:"2026-12-14", heure:"11:05"},
-  alcool: {date:"2026-12-14", heure:"11:05"}
+  tabac: departMaintenant(),
+  vape: departMaintenant(),
+  alcool: departMaintenant()
 };
 function dateDepart(k){
   var d = departs[k].date.split("-"), h = departs[k].heure.split(":");
@@ -89,17 +101,17 @@ function dateDepart(k){
 }
 function departDansFutur(k){
   var d = dateDepart(k);
-  return !d || d > MAINTENANT;
+  return !d || d > maintenant();
 }
 function minutesEcoulees(k){
   var d = dateDepart(k);
   if (!d) return 0;
-  return Math.max(0, Math.floor((MAINTENANT - d) / 60000));
+  return Math.max(0, Math.floor((maintenant() - d) / 60000));
 }
 function joursEcoules(k){ return minutesEcoulees(k) / 1440; }
-function jourActuel(k){ return Math.max(1, Math.floor(joursEcoules(k))); }
+function jourActuel(k){ return Math.max(0, Math.floor(joursEcoules(k))); }
 function joursSans(k, ecartAujourdhui){
-  return Math.max(0, Math.floor(joursEcoules(k)) - (ecartAujourdhui ? 1 : 0));
+  return Math.max(0, Math.floor(joursEcoules(k)) - joursEcartPasses[k] - (ecartAujourdhui ? 1 : 0));
 }
 function joursAffilee(k, ecartAujourdhui){
   
@@ -124,10 +136,11 @@ function dateTexte(k){
 
 function fractionAujourdhui(k){
   var d = dateDepart(k);
-  if (!d || d > MAINTENANT) return 0;
-  var debutJour = new Date(MAINTENANT.getFullYear(), MAINTENANT.getMonth(), MAINTENANT.getDate());
+  var n = maintenant();
+  if (!d || d > n) return 0;
+  var debutJour = new Date(n.getFullYear(), n.getMonth(), n.getDate());
   var debut = d > debutJour ? d : debutJour;
-  return (MAINTENANT - debut) / 86400000;
+  return (n - debut) / 86400000;
 }
 var depense = 0;
 var objetsChoisis = {};
@@ -150,23 +163,34 @@ function prixVerre(){ return valeurs.alcool.prixBouteille / valeurs.alcool.verre
 function deductionAlcool(){ return verresBusAujourdhui * prixVerre(); }
 function ecoNette(k){
   var deduction = k === "tabac" ? deductionTabac() : k === "vape" ? deductionVape() : deductionAlcool();
-  return Math.max(0, ecoDepuisDepart(k) - deduction);
+  return Math.max(0, ecoDepuisDepart(k) - deductionsPassees[k] - deduction);
+}
+function verifierChangementJour(){
+  var auj = isoLocal(maintenant());
+  if (jourCompteurs === auj) return false;
+  deductionsPassees.tabac += deductionTabac();
+  deductionsPassees.vape += deductionVape();
+  deductionsPassees.alcool += deductionAlcool();
+  if (fumeesAujourdhui > 0) joursEcartPasses.tabac++;
+  if (vapotagesAujourdhui > 0) joursEcartPasses.vape++;
+  if (verresBusAujourdhui > 0) joursEcartPasses.alcool++;
+  fumeesAujourdhui = 0; vapotagesAujourdhui = 0; verresBusAujourdhui = 0;
+  ["tabac","vape","alcool"].forEach(function(k){ enviesPar[k].aujourdhui = 0; });
+  jourCompteurs = auj;
+  return true;
 }
 function remplirFrise(id, enviesAujourdhui, k){
   var frise = document.getElementById(id);
-  var heureActuelle = MAINTENANT.getHours();
-  var envie10h = new Date(MAINTENANT.getFullYear(), MAINTENANT.getMonth(), MAINTENANT.getDate(), 10, 0, 0);
-  var depart = dateDepart(k);
+  var heureActuelle = maintenant().getHours();
   frise.setAttribute("aria-label", "Frise de la journée : heures déjà traversées jusqu’à " +
     heureActuelle + " heures, heure en cours en doré" +
-    (enviesAujourdhui > 0 && depart && depart <= envie10h ? ", envie traversée vers 10 heures" : ""));
+    (enviesAujourdhui > 0 ? ", envie traversée aujourd’hui" : ""));
   frise.innerHTML = "";
   for (var h = 0; h < 24; h++){
     var barre = document.createElement("div");
     barre.className = "heure" + (h < heureActuelle ? " passee" : h === heureActuelle ? " encours" : "");
     barre.title = h + " h";
-    if ((h === 10 && enviesAujourdhui > 0 && depart && depart <= envie10h) ||
-        (h === heureActuelle && enviesAujourdhui > 1)){
+    if (h === heureActuelle && enviesAujourdhui > 0){
       var point = document.createElement("span"); point.className = "point";
       barre.appendChild(point);
     }
@@ -243,7 +267,7 @@ function rendreDepart(){
     lab.setAttribute("for", id); lab.textContent = libelle;
     var input = document.createElement("input");
     input.type = type; input.id = id; input.value = valeur;
-    if (type === "date") input.max = "2026-12-26";
+    if (type === "date") input.max = isoLocal(maintenant());
     input.addEventListener("input", function(){
       if (!input.value) return;
       if (type === "date") departs[actuel].date = input.value;
@@ -306,9 +330,9 @@ function rendreRythme(){
   document.getElementById("par-jour").textContent = euros(parJour);
   document.getElementById("par-semaine").textContent = euros(parJour * 7);
   document.getElementById("par-mois").textContent = euros(parJour * 30);
-  document.getElementById("jour12-label").textContent =
+  document.getElementById("depart-label").textContent =
     "Depuis ton départ — jour " + jourActuel(actuel) + ", déjà";
-  document.getElementById("jour12-montant").textContent = euros(ecoNette(actuel));
+  document.getElementById("depart-montant").textContent = euros(ecoNette(actuel));
   var detailCouts = document.getElementById("detail-couts");
   detailCouts.hidden = actuel === "tabac";
   if (actuel === "alcool"){
@@ -1682,7 +1706,9 @@ function rendreMaison(){
   rendrePiece();
 }
 
-var VERSION_SAUVEGARDE = 2;
+var VERSION_SAUVEGARDE = 3;
+var CLE_SAUVEGARDE = "maPetiteMaisonSansAddictionV2";
+var CLE_SAUVEGARDE_ANCIENNE = "maPetiteMaisonSansAddictionV1";
 var derniereEmpreinteSauvegarde = null;
 var derniereSauvegardeAuto = null;
 var sauvegardeEnAttente = null; 
@@ -1766,6 +1792,9 @@ function construireSauvegarde(){
       departs: copieProfonde(departs),
       enviesPar: copieProfonde(enviesPar),
       ecarts: {tabac: fumeesAujourdhui, vape: vapotagesAujourdhui, alcool: verresBusAujourdhui},
+      jourCompteurs: jourCompteurs,
+      deductionsPassees: copieProfonde(deductionsPassees),
+      joursEcartPasses: copieProfonde(joursEcartPasses),
       pieceActuelle: pieceActuelle,
       etatsParPiece: etats,
       depense: Math.round(depense * 100) / 100,
@@ -1794,7 +1823,7 @@ function sauvegarderAuto(force){
   derniereEmpreinteSauvegarde = empreinte;
   derniereSauvegardeAuto = sauvegarde;
   try {
-    localStorage.setItem("maPetiteMaisonSansAddictionV1", JSON.stringify(sauvegarde));
+    localStorage.setItem(CLE_SAUVEGARDE, JSON.stringify(sauvegarde));
   } catch (e) {}
   var heure = new Intl.DateTimeFormat("fr-FR",
     {hour: "2-digit", minute: "2-digit", second: "2-digit"}).format(new Date());
@@ -1803,6 +1832,11 @@ function sauvegarderAuto(force){
 }
 
 setInterval(function(){ sauvegarderAuto(false); }, 1500);
+setInterval(function(){
+  var jourChange = verifierChangementJour();
+  rendreCompteur(); rendreRythme(); majResumeDepart();
+  if (jourChange) sauvegarderAuto(true);
+}, 30000);
 document.addEventListener("visibilitychange", function(){
   if (document.visibilityState === "hidden") sauvegarderAuto(false);
 });
@@ -1900,25 +1934,26 @@ function normaliserSauvegarde(brut){
     var heureBrute = departBrut && (departBrut.heure || departBrut.heureDepart);
     if (k === c.actuel && !dateBrute) dateBrute = source.dateDepart;
     if (k === c.actuel && !heureBrute) heureBrute = source.heureDepart;
+    var departDefaut = departMaintenant();
     c.departs[k] = {
-      date: dateValide(dateBrute) ? dateBrute : "2026-12-14",
-      heure: heureValide(heureBrute) ? heureBrute : "11:05"
+      date: dateValide(dateBrute) ? dateBrute : departDefaut.date,
+      heure: heureValide(heureBrute) ? heureBrute : departDefaut.heure
     };
     var enviesBrutes = source.enviesPar && source.enviesPar[k]
       ? source.enviesPar[k]
       : (k === c.actuel ? source.envies : undefined);
     if (typeof enviesBrutes === "number" || typeof enviesBrutes === "string"){
       c.enviesPar[k] = {
-        total: entierBorne(enviesBrutes, 0, 100000, 23),
+        total: entierBorne(enviesBrutes, 0, 100000, 0),
         aujourdhui: 0
       };
     } else if (enviesBrutes && typeof enviesBrutes === "object"){
       c.enviesPar[k] = {
-        total: entierBorne(enviesBrutes.total, 0, 100000, 23),
-        aujourdhui: entierBorne(enviesBrutes.aujourdhui, 0, 1000, 1)
+        total: entierBorne(enviesBrutes.total, 0, 100000, 0),
+        aujourdhui: entierBorne(enviesBrutes.aujourdhui, 0, 1000, 0)
       };
     } else {
-      c.enviesPar[k] = {total: 23, aujourdhui: 1};
+      c.enviesPar[k] = {total: 0, aujourdhui: 0};
     }
   });
   var ecartsBruts = (source.ecarts && typeof source.ecarts === "object")
@@ -1933,6 +1968,46 @@ function normaliserSauvegarde(brut){
     ecartsBruts.alcool !== undefined ? ecartsBruts.alcool : source.verresBusAujourdhui,
     0, 1000, 0);
 
+  c.jourCompteurs = dateValide(source.jourCompteurs) ? source.jourCompteurs
+    : (c.exporteLe && !isNaN(new Date(c.exporteLe).getTime())
+        ? isoLocal(new Date(c.exporteLe)) : isoLocal(maintenant()));
+  c.deductionsPassees = {tabac: 0, vape: 0, alcool: 0};
+  c.joursEcartPasses = {tabac: 0, vape: 0, alcool: 0};
+  ["tabac","vape","alcool"].forEach(function(k){
+    if (source.deductionsPassees) c.deductionsPassees[k] =
+      nombreBorne(source.deductionsPassees[k], 0, 100000, 0);
+    if (source.joursEcartPasses) c.joursEcartPasses[k] =
+      entierBorne(source.joursEcartPasses[k], 0, 100000, 0);
+  });
+  var sauvegardeExemple = ["tabac","vape","alcool"].every(function(k){
+    return c.departs[k].date === "2026-12-14" && c.departs[k].heure === "11:05" &&
+      c.enviesPar[k].total === 23 && c.enviesPar[k].aujourdhui === 1;
+  });
+  if (sauvegardeExemple){
+    ["tabac","vape","alcool"].forEach(function(k){
+      c.departs[k] = departMaintenant();
+      c.enviesPar[k] = {total: 0, aujourdhui: 0};
+      c.ecarts[k] = 0;
+      c.deductionsPassees[k] = 0;
+      c.joursEcartPasses[k] = 0;
+    });
+    if (c.valeurs.vape.prixVapoteuse === 40) c.valeurs.vape.prixVapoteuse = 0;
+    if (c.valeurs.vape.prixChargeur === 15) c.valeurs.vape.prixChargeur = 0;
+    c.jourCompteurs = isoLocal(maintenant());
+  } else if (c.jourCompteurs !== isoLocal(maintenant())){
+    c.deductionsPassees.tabac += c.ecarts.tabac *
+      c.valeurs.tabac.prixPaquet / c.valeurs.tabac.parPaquet;
+    c.deductionsPassees.vape += c.ecarts.vape *
+      donnees.vape.parJourEco(c.valeurs.vape);
+    c.deductionsPassees.alcool += c.ecarts.alcool *
+      c.valeurs.alcool.prixBouteille / c.valeurs.alcool.verresBouteille;
+    if (c.ecarts.tabac > 0) c.joursEcartPasses.tabac++;
+    if (c.ecarts.vape > 0) c.joursEcartPasses.vape++;
+    if (c.ecarts.alcool > 0) c.joursEcartPasses.alcool++;
+    c.ecarts = {tabac: 0, vape: 0, alcool: 0};
+    ["tabac","vape","alcool"].forEach(function(k){ c.enviesPar[k].aujourdhui = 0; });
+    c.jourCompteurs = isoLocal(maintenant());
+  }
   if (pieces[source.pieceActuelle]) c.pieceActuelle = source.pieceActuelle;
   var meublesBruts = source.etatsParPiece || source.meublesParPiece ||
     source.meubles || source.pieces || {};
@@ -2001,6 +2076,9 @@ function appliquerSauvegarde(c){
   fumeesAujourdhui = c.ecarts.tabac;
   vapotagesAujourdhui = c.ecarts.vape;
   verresBusAujourdhui = c.ecarts.alcool;
+  jourCompteurs = c.jourCompteurs || isoLocal(maintenant());
+  deductionsPassees = c.deductionsPassees || {tabac: 0, vape: 0, alcool: 0};
+  joursEcartPasses = c.joursEcartPasses || {tabac: 0, vape: 0, alcool: 0};
   pieceActuelle = c.pieceActuelle;
   etatsParPiece = c.etatsParPiece;
   objetsChoisis = c.objetsChoisis;
@@ -2158,8 +2236,18 @@ document.getElementById("btn-sauvegarde-accueil").addEventListener("click", func
 
 (function(){
   try {
-    var brut = localStorage.getItem("maPetiteMaisonSansAddictionV1");
-    if (brut) { appliquerSauvegarde(normaliserSauvegarde(JSON.parse(brut))); return; }
+    var brut = localStorage.getItem(CLE_SAUVEGARDE);
+    if (brut) {
+      appliquerSauvegarde(normaliserSauvegarde(JSON.parse(brut)));
+      try { localStorage.removeItem(CLE_SAUVEGARDE_ANCIENNE); } catch (e2) {}
+      return;
+    }
+    var ancien = localStorage.getItem(CLE_SAUVEGARDE_ANCIENNE);
+    if (ancien) {
+      appliquerSauvegarde(normaliserSauvegarde(JSON.parse(ancien)));
+      try { localStorage.removeItem(CLE_SAUVEGARDE_ANCIENNE); } catch (e3) {}
+      return;
+    }
   } catch (e) {}
   choisir("tabac");
   sauvegarderAuto(true);
