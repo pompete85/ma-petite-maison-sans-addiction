@@ -358,6 +358,7 @@ h2.choix-titre{color:var(--sauge-fonce)}
 @media(prefers-color-scheme:dark){.aide-tabac{background:linear-gradient(150deg,#3c5234,#2f4429)}.aide-alcool{background:linear-gradient(150deg,#5c3844,#4b2e38)}}
 .aide-carte h3{font-size:19px;margin:0 0 4px;color:var(--encre)}
 .aide-carte p{margin:0 0 12px;color:var(--doux);font-size:14.5px;line-height:1.45}
+.aide-carte .aide-securite-alcool{color:var(--encre);font-weight:650;line-height:1.55}
 .aide-tel{display:block;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:.02em;border-radius:999px;padding:13px 16px;color:#fffaf0;box-shadow:0 7px 18px rgba(90,60,20,.22)}
 .aide-tabac .aide-tel{background:var(--vert-vif)}
 .aide-alcool .aide-tel{background:var(--rose-vif)}

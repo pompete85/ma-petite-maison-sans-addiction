@@ -172,8 +172,8 @@ var bienfaits = {
     ]
   },
   alcool: {
-    intro: "Les bienfaits de l’arrêt de l’alcool, à ton rythme ❤ Chaque personne est différente, et un écart n’efface rien. Si ta consommation est importante, demande l’avis d’un médecin avant d’arrêter d’un coup : l’arrêt brutal peut être dangereux. Alcool Info Service : 0 980 980 930, de 8 h à 2 h, 7 jours sur 7, anonyme et gratuit.",
-    sourceTexte: "Une envie traversée à la fois, ta maison grandit avec tes économies. Si ta consommation est importante, demande l’avis d’un médecin avant d’arrêter d’un coup : l’arrêt brutal peut être dangereux. Alcool Info Service : 0 980 980 930, de 8 h à 2 h, 7 jours sur 7, anonyme et gratuit.",
+    intro: "Les bienfaits de l’arrêt de l’alcool, à ton rythme ❤ Chaque personne est différente, et un écart n’efface rien. Si tu bois tous les jours ou beaucoup, ou si tu as des tremblements ou des sueurs quand tu ne bois pas, demande l'avis d'un médecin avant d'arrêter : un arrêt brutal peut être dangereux. En cas de confusion, d'hallucinations ou de convulsions, appelle le 15 ou le 112. Alcool Info Service : 0 980 980 930, de 8 h à 2 h, 7 jours sur 7, anonyme et gratuit.",
+    sourceTexte: "Une envie traversée à la fois, ta maison grandit avec tes économies. Si tu bois tous les jours ou beaucoup, ou si tu as des tremblements ou des sueurs quand tu ne bois pas, demande l'avis d'un médecin avant d'arrêter : un arrêt brutal peut être dangereux. En cas de confusion, d'hallucinations ou de convulsions, appelle le 15 ou le 112. Alcool Info Service : 0 980 980 930, de 8 h à 2 h, 7 jours sur 7, anonyme et gratuit.",
     sourceLibelle: "Voir les bénéfices sur Alcool Info Service",
     sourceUrl: "https://www.alcool-info-service.fr/agir-sur-sa-consommation/comment-reduire-votre-consommation/boire-moins-quels-benefices",
     caps: [
