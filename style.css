@@ -844,3 +844,16 @@ body.plein-ecran-ouvert{overflow:hidden}
   .bulle-cap{padding-right:48px}
   .bienfaits-prochain{display:none}
 }
+
+/* Accueil : gros boutons en haut, Soutenir discret en bas */
+.accueil-actions{display:grid; gap:12px; max-width:520px; margin:22px auto 0}
+.accueil-actions .vers-maison{margin:0; width:100%}
+.vers-telecharger{display:block; text-align:center; min-height:54px; padding:15px 20px;
+  border:3px solid var(--terra); border-radius:18px; background:var(--carte);
+  color:var(--terra); font-weight:800; font-size:17px; text-decoration:none;
+  box-shadow:0 7px 18px rgba(90,60,20,.18)}
+.vers-telecharger:hover{filter:brightness(1.04)}
+.contribution-bas{margin:26px auto 0}
+.contribution-bas .btn-contribution{min-height:44px; padding:8px 18px; font-size:14.5px; box-shadow:none}
+.soutenir-discret{text-align:center; margin:20px auto 0}
+.soutenir-discret a{color:var(--doux); font-weight:700; font-size:14.5px}

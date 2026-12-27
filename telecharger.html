@@ -48,6 +48,14 @@ window.addEventListener("beforeinstallprompt", function (e) {
   <p class="intro">Tabac, vapotage, alcool : tes économies meublent ta petite maison,
   un pas à la fois. Gratuite, sans compte, ta progression reste sur ton téléphone.</p>
 
+  <button type="button" class="bouton-installer" id="btn-installer">
+    🏠 Installer Ma petite maison
+  </button>
+  <p class="install-message" id="install-message" role="status" aria-live="polite" hidden></p>
+  <p class="install-reussie" id="install-reussie" hidden>
+    C’est fait, bienvenue chez toi ❤ Retrouve ta maison sur l’écran de ton téléphone.
+  </p>
+
   <figure class="photo page-simple-photo">
     <img src="assets/img-001.webp" alt="Aquarelle d’une maison campagnarde crème, volets vert sauge, porte dorée, fleurs et petit chat roux et crème devant la porte">
   </figure>
@@ -68,13 +76,6 @@ window.addEventListener("beforeinstallprompt", function (e) {
     Ta petite maison aura sa propre icône, comme une application.</p>
   </div>
 
-  <button type="button" class="bouton-installer" id="btn-installer">
-    🏠 Installer Ma petite maison
-  </button>
-  <p class="install-message" id="install-message" role="status" aria-live="polite" hidden></p>
-  <p class="install-reussie" id="install-reussie" hidden>
-    C’est fait, bienvenue chez toi ❤ Retrouve ta maison sur l’écran de ton téléphone.
-  </p>
 
   <div class="encadre-aide" id="install-aide-manuelle" tabindex="-1">
     <p class="install-manuelle">Sur Android avec Chrome : touche les

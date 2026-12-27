@@ -2527,7 +2527,8 @@ document.getElementById("btn-importer-texte").addEventListener("click", function
   }
   proposerImportTexte(texte);
 });
-document.getElementById("btn-sauvegarde-accueil").addEventListener("click", function(){
+var boutonSauvegardeAccueil = document.getElementById("btn-sauvegarde-accueil");
+if (boutonSauvegardeAccueil) boutonSauvegardeAccueil.addEventListener("click", function(){
   setTimeout(function(){
     var panneau = document.getElementById("sauvegarde-panneau");
     if (panneau) panneau.scrollIntoView({behavior: "smooth", block: "start"});

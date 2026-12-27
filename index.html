@@ -53,16 +53,6 @@
 <body>
 <main class="wrap">
 
-<div class="contribution contribution-haut">
-  <button type="button" class="btn-contribution" id="btn-contribution" aria-expanded="false" aria-controls="contribution-mot">☕ Soutenir le projet</button>
-  <p class="contribution-doux">Un petit coup de pouce, seulement si tu en as envie.</p>
-  <div class="contribution-mot" id="contribution-mot" hidden>
-    <strong>Merci du fond du cœur ❤</strong>
-    <p>Si Ma petite maison t’aide, tu peux laisser une contribution libre. Sans pression ❤</p>
-      <p><a href="https://www.paypal.com/donate/?business=CL3A8GP9U3PNU&amp;no_recurring=0&amp;item_name=Si+cette+petite+maison+vous+pla%C3%AEt%2C+vous+pouvez+m%27aider+%C3%A0+la+faire+grandir+gr%C3%A2ce+%C3%A0+un+petit+don.+Merci+du+fond+du+c%C5%93ur+&amp;currency_code=EUR" target="_blank" rel="noopener">☕ Soutenir, montant libre</a></p>
-  </div>
-</div>
-
 <nav class="etapes" aria-label="Étapes">
   <button type="button" data-aller="ecran1" aria-current="step"><span class="num">1</span>Accueil</button>
   <button type="button" data-aller="ecran2"><span class="num">2</span>Mon départ</button>
@@ -85,6 +75,11 @@
     </figure>
   </div>
 
+  <div class="accueil-actions">
+    <button type="button" class="vers-maison" data-aller="ecran4">Voir ma maison ❤</button>
+    <a class="vers-telecharger" href="telecharger.html">Télécharger l’application</a>
+  </div>
+
   <h2 class="choix-titre">Je veux arrêter…</h2>
   <p class="choix-sous">Choisis ton chemin, une page pour chacun ❤</p>
   <div class="cartes">
@@ -105,13 +100,8 @@
     </button>
   </div>
 
-  <button type="button" class="vers-maison" data-aller="ecran4">Voir ma maison ❤</button>
-
-
-  <button type="button" class="sauvegarde-accueil" id="btn-sauvegarde-accueil" data-aller="ecran2">💾 <span class="sauvegarde-statut-texte">Ta progression est sauvegardée automatiquement, sans compte.</span></button>
-
   <div class="aide-accueil" aria-labelledby="aide-titre">
-    <h2 id="aide-titre">Besoin d’aide ? Tu n’es pas seule ❤</h2>
+    <h2 id="aide-titre">Besoin d’aide ? On est là pour t’aider ❤</h2>
     <p>Des personnes bienveillantes peuvent t’écouter et te conseiller, sans jugement. Un simple appel, quand tu en as envie.</p>
     <div class="aide-numeros">
       <div class="aide-carte aide-tabac">
@@ -126,6 +116,15 @@
       </div>
     </div>
   </div>
+  <div class="contribution contribution-bas">
+  <button type="button" class="btn-contribution" id="btn-contribution" aria-expanded="false" aria-controls="contribution-mot">☕ Soutenir le projet</button>
+  <p class="contribution-doux">Un petit coup de pouce, seulement si tu en as envie.</p>
+  <div class="contribution-mot" id="contribution-mot" hidden>
+    <strong>Merci du fond du cœur ❤</strong>
+    <p>Si Ma petite maison t’aide, tu peux laisser une contribution libre. Sans pression ❤</p>
+      <p><a href="https://www.paypal.com/donate/?business=CL3A8GP9U3PNU&amp;no_recurring=0&amp;item_name=Si+cette+petite+maison+vous+pla%C3%AEt%2C+vous+pouvez+m%27aider+%C3%A0+la+faire+grandir+gr%C3%A2ce+%C3%A0+un+petit+don.+Merci+du+fond+du+c%C5%93ur+&amp;currency_code=EUR" target="_blank" rel="noopener">☕ Soutenir, montant libre</a></p>
+  </div>
+</div>
 </section>
 
 
@@ -149,7 +148,7 @@
       <div id="champs"></div>
       <div class="mot-doux" id="mot-medecin" hidden>
         <strong>Un mot doux, sans jugement.</strong><br>
-        Si ta consommation est importante, demande l’avis d’un médecin avant d’arrêter d’un coup : l’arrêt brutal peut être dangereux. Tu n’es pas seule. Alcool Info Service : 0 980 980 930.
+        Si ta consommation est importante, demande l’avis d’un médecin avant d’arrêter d’un coup : l’arrêt brutal peut être dangereux. On est là pour t’aider. Alcool Info Service : 0 980 980 930.
       </div>
     </div>
 
@@ -175,7 +174,7 @@
 
   <div class="panneau sauvegarde-panneau" id="sauvegarde-panneau">
     <h3>💾 Ta sauvegarde</h3>
-    <p class="sauvegarde-intro">Ta progression est sauvegardée automatiquement, sans compte.</p>
+    <p class="sauvegarde-intro">💾 <span class="sauvegarde-statut-texte">Ta progression est sauvegardée automatiquement, sans compte.</span></p>
     <div class="sauvegarde-boutons">
       <button type="button" class="btn-exporter" id="btn-exporter-sauvegarde">Exporter ma sauvegarde</button>
       <button type="button" class="btn-importer" id="btn-importer-sauvegarde">Importer une sauvegarde</button>
@@ -197,7 +196,6 @@
 
     <details class="sauvegarde-details" id="sauvegarde-copie">
       <summary>Comment ça marche ?</summary>
-      <p class="sauvegarde-texte" aria-live="polite">💾 <span class="sauvegarde-statut-texte">Ta progression est sauvegardée automatiquement, sans compte.</span></p>
       <textarea class="sauvegarde-texte-sauvegarde" id="texte-sauvegarde"
         aria-label="Texte de la sauvegarde, à copier ou à coller"
         placeholder="Ta sauvegarde à copier ou à coller ❤"></textarea>
@@ -207,6 +205,8 @@
       </div>
     </details>
   </div>
+
+  <p class="soutenir-discret"><a href="https://www.paypal.com/donate/?business=CL3A8GP9U3PNU&amp;no_recurring=0&amp;item_name=Si+cette+petite+maison+vous+pla%C3%AEt%2C+vous+pouvez+m%27aider+%C3%A0+la+faire+grandir+gr%C3%A2ce+%C3%A0+un+petit+don.+Merci+du+fond+du+c%C5%93ur+&amp;currency_code=EUR" target="_blank" rel="noopener">☕ Soutenir le projet, seulement si tu en as envie</a></p>
 
   <button type="button" class="grand-bouton" id="btn-voir-compteur" data-aller="ecran3">Voir mon compteur →</button>
 </section>
@@ -260,7 +260,7 @@
         <p class="derniere">Dernière cigarette notée : <strong id="derniere-tabac">aujourd’hui</strong> <span></span></p>
 
         <div class="aide-carte aide-tabac aide-compteur">
-          <h3>Besoin d’aide ? Tu n’es pas seule ❤</h3>
+          <h3>Besoin d’aide ? Tu n’es pas seul·e ❤</h3>
           <p><strong>Tabac Info Service</strong> — du lundi au samedi, de 8 h à 20 h.<br>Service gratuit + prix d’un appel.</p>
           <a class="aide-tel" href="tel:3989" aria-label="Appeler Tabac Info Service au 39 89">39 89</a>
         </div>
@@ -269,7 +269,7 @@
           <h3>Aujourd’hui, en douceur</h3>
           <div class="mini">
             <div class="chiffre"><div class="valeur" id="t-evites-jour"></div><div class="libelle">cigarettes évitées aujourd’hui</div></div>
-            <div class="chiffre"><div class="valeur" id="t-argent-jour"></div><div class="libelle">d’argent gagné aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="t-argent-jour"></div><div class="libelle">d’argent économisé aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="t-fumees-jour">0</div><div class="libelle" id="t-fumees-lib">cigarette fumée aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="t-envies-jour">0</div><div class="libelle">envie traversée aujourd’hui</div></div>
           </div>
@@ -305,7 +305,7 @@
         <p class="derniere">Dernière bouffée notée : <strong id="derniere-vape">aujourd’hui</strong> <span></span></p>
 
         <div class="aide-carte aide-tabac aide-compteur">
-          <h3>Besoin d’aide ? Tu n’es pas seule ❤</h3>
+          <h3>Besoin d’aide ? Tu n’es pas seul·e ❤</h3>
           <p><strong>Tabac Info Service</strong> — du lundi au samedi, de 8 h à 20 h.<br>Service gratuit + prix d’un appel. Aussi pour le vapotage et la nicotine.</p>
           <a class="aide-tel" href="tel:3989" aria-label="Appeler Tabac Info Service au 39 89">39 89</a>
         </div>
@@ -314,7 +314,7 @@
           <h3>Aujourd’hui, en douceur</h3>
           <div class="mini">
             <div class="chiffre"><div class="valeur" id="v-evites-jour"></div><div class="libelle">flacon évité aujourd’hui</div></div>
-            <div class="chiffre"><div class="valeur" id="v-argent-jour"></div><div class="libelle">d’argent gagné aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="v-argent-jour"></div><div class="libelle">d’argent économisé aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="v-vapotages-jour">0</div><div class="libelle" id="v-vapotages-lib">vapotage aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="v-envies-jour">0</div><div class="libelle">envie traversée aujourd’hui</div></div>
           </div>
@@ -357,11 +357,11 @@
 
         <div class="mot-doux">
           <strong>Un mot doux, sans jugement.</strong><br>
-          Si ta consommation est importante, demande l’avis d’un médecin avant d’arrêter d’un coup : l’arrêt brutal peut être dangereux. Tu n’es pas seule. Alcool Info Service : 0 980 980 930.
+          Si ta consommation est importante, demande l’avis d’un médecin avant d’arrêter d’un coup : l’arrêt brutal peut être dangereux. On est là pour t’aider. Alcool Info Service : 0 980 980 930.
         </div>
 
         <div class="aide-carte aide-alcool aide-compteur">
-          <h3>Besoin d’aide ? Tu n’es pas seule ❤</h3>
+          <h3>Besoin d’aide ? Tu n’es pas seul·e ❤</h3>
           <p><strong>Alcool Info Service</strong> — de 8 h à 2 h, 7 jours sur 7.<br>Anonyme et gratuit, appel non surtaxé.</p>
           <a class="aide-tel" href="tel:+33980980930" aria-label="Appeler Alcool Info Service au 0 980 980 930">0 980 980 930</a>
         </div>
@@ -374,7 +374,7 @@
           <h3>Aujourd’hui, en douceur</h3>
           <div class="mini">
             <div class="chiffre"><div class="valeur" id="a-evites-jour"></div><div class="libelle">verre évité aujourd’hui</div></div>
-            <div class="chiffre"><div class="valeur" id="a-argent-jour"></div><div class="libelle">d’argent gagné aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="a-argent-jour"></div><div class="libelle">d’argent économisé aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="a-bus-jour">0</div><div class="libelle" id="a-bus-lib">verre bu aujourd’hui</div></div>
             <div class="chiffre"><div class="valeur" id="a-envies-jour">0</div><div class="libelle">envie traversée aujourd’hui</div></div>
           </div>
@@ -418,7 +418,7 @@
 
       <div class="sos" id="sos" aria-live="polite">
         <div class="cercle">respire…</div>
-        <p>Une envie, c’est une vague : elle monte, puis elle redescend, souvent en quelques minutes. Respire avec le cercle, bois un verre d’eau, sors prendre l’air. Tu n’es pas seule.</p>
+        <p>Une envie, c’est une vague : elle monte, puis elle redescend, souvent en quelques minutes. Respire avec le cercle, bois un verre d’eau, sors prendre l’air. Tu n’es pas seul·e.</p>
         <button type="button" class="fermer" id="sos-fermer">La vague est passée, je l’ai traversée</button>
       </div>
 
@@ -438,7 +438,7 @@
 <section class="ecran" id="ecran4">
   <button type="button" class="retour" data-aller="ecran3">← Revenir au compteur</button>
   <div class="entete">
-    <h2>Ta maison, la même pour toutes</h2>
+    <h2>La même maison pour chaque chemin</h2>
     <p id="maison-sous"></p>
   </div>
 
@@ -465,7 +465,6 @@
     <summary>Comment ça marche ?</summary>
     <p class="frise-legende" id="scene-texte"></p>
   </details>
-  <p class="sauvegarde-mini" aria-live="polite">💾 <span class="sauvegarde-statut-texte">Ta progression est sauvegardée automatiquement, sans compte.</span></p>
 
   <div class="panneau meubler">
     <h3 id="meubler-titre">Meubler avec tes économies</h3>
@@ -503,6 +502,8 @@
     <p class="remboursement" id="remboursement-texte" aria-live="polite" hidden></p>
     <div class="objets" id="objets"></div>
   </div>
+
+  <p class="soutenir-discret"><a href="https://www.paypal.com/donate/?business=CL3A8GP9U3PNU&amp;no_recurring=0&amp;item_name=Si+cette+petite+maison+vous+pla%C3%AEt%2C+vous+pouvez+m%27aider+%C3%A0+la+faire+grandir+gr%C3%A2ce+%C3%A0+un+petit+don.+Merci+du+fond+du+c%C5%93ur+&amp;currency_code=EUR" target="_blank" rel="noopener">☕ Soutenir le projet, seulement si tu en as envie</a></p>
 
   <button type="button" class="bouton-doux" data-aller="ecran1">Choisir une autre addiction</button>
 </section>
