@@ -1,0 +1,18 @@
+name: Decompresser
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o ma-petite-maison-sans-addiction-github.zip -d _extract
+          if [ -f _extract/index.html ]; then cp -a _extract/. .; else d=$(find _extract -mindepth 2 -maxdepth 3 -name index.html | head -1); cp -a "$(dirname "$d")"/. .; fi
+          rm -rf _extract ma-petite-maison-sans-addiction-github.zip .github
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Deployer la version decoupee allegee a la racine"
+          git push
