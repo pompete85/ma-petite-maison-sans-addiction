@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /ma-petite-maison-sans-addiction/
+
+Sitemap: https://pompete85.github.io/ma-petite-maison-sans-addiction/sitemap.xml
