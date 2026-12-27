@@ -1,0 +1,27 @@
+name: Decompresser
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  decompresser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remplacer index app style
+        run: |
+          unzip -o ma-petite-maison-sans-addiction-github.zip -d _extract
+          if [ -f _extract/index.html ]; then SRC=_extract; else SRC=$(dirname "$(find _extract -name index.html | head -n 1)"); fi
+          echo "Source: $SRC"
+          ls -la "$SRC"
+          cp "$SRC/index.html" index.html
+          cp "$SRC/app.js" app.js
+          cp "$SRC/style.css" style.css
+          if grep -i -q "tes utilisatrices" index.html app.js style.css; then echo "PHRASE INTERDITE PRESENTE"; exit 1; fi
+          rm -f LISEZMOI.txt
+          rm -rf _extract .github ma-petite-maison-sans-addiction-github.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Correction phrases en trop - phrases douces seulement"
+          git push
