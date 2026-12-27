@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3f6b3c">
+<title>Confidentialité — Ma petite maison sans addiction</title>
+<meta name="description" content="Ce que Ma petite maison garde sur ton téléphone, et les petites statistiques de visite seulement avec ton accord.">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap page-simple">
+
+  <span class="pastille">En toute douceur ❤</span>
+  <h1>Confidentialité</h1>
+  <p class="phrase">Ta maison t’appartient.</p>
+
+  <h2 class="page-simple-titre">Sur ton téléphone</h2>
+  <p>Tes compteurs, tes économies, tes meubles et ton petit chat sont gardés
+  <strong>sur ton téléphone</strong>, dans ton navigateur. Il n’y a pas de compte,
+  pas d’inscription, et ces informations ne sont pas envoyées ailleurs.
+  Le fichier de sauvegarde que tu peux exporter reste entre tes mains.</p>
+
+  <h2 class="page-simple-titre">Petites statistiques de visite</h2>
+  <p>Seulement si tu dis <strong>oui</strong> au petit bandeau, Google Analytics compte
+  les visites des pages (accueil, page de téléchargement, installation) pour savoir
+  si la maison plaît et combien de personnes l’installent. Il peut déposer des cookies
+  et voir des informations techniques approximatives (type d’appareil, navigateur,
+  pages visitées). Il ne voit <strong>jamais</strong> tes compteurs, tes économies
+  ni ta maison.</p>
+  <p>Si tu dis non, rien n’est chargé et la maison fonctionne exactement pareil ❤</p>
+  <button type="button" class="bouton-doux" id="btn-retirer-accord">
+    Retirer mon accord pour les statistiques
+  </button>
+  <p id="accord-retire-mot" hidden>C’est fait ❤ Les statistiques ne seront plus comptées
+  sur cet appareil. Tu peux changer d’avis en effaçant les données du site dans ton navigateur.</p>
+
+  <h2 class="page-simple-titre">Les autres services</h2>
+  <p>Le bouton « Soutenir le projet » ouvre PayPal, seulement si tu le touches :
+  c’est alors PayPal qui s’occupe du paiement, avec ses propres règles.
+  Les polices de caractères viennent de Google Fonts, et le site est hébergé
+  par GitHub Pages, qui garde des journaux techniques de visite comme tout hébergeur.</p>
+
+  <h2 class="page-simple-titre">Une question ?</h2>
+  <p>Écris-nous sur la page Facebook « Ma petite maison », on te répondra avec plaisir ❤</p>
+
+  <p class="pied"><a href="index.html">Accueil</a> ·
+  <a href="telecharger.html">Télécharger</a></p>
+
+</main>
+<script src="stats.js" defer></script>
+</body>
+</html>
