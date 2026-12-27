@@ -1167,8 +1167,75 @@ function passerDevant(m, e, el){
 var meubleSelectionne = null;
 
 var kitHiverDebloque = false;
-var kitHiverOuvert = false; 
-var kitHiverMessage = null; 
+var kitHiverOuvert = false;
+var kitHiverMessage = null;
+/* Kit d'hiver : nouveau bouton PayPal créé par Anne le 27 décembre 2026,
+   2,99 €, nom, prix et URL de retour vérifiés sans payer, vente ouverte
+   à sa demande. Le code en clair n'est JAMAIS dans ce fichier public :
+   seule son empreinte est ici. */
+var KIT_HIVER_BOUTON_PAYPAL = "EGZ4DVC2YBHKW";
+var KIT_HIVER_EMPREINTES = ["23h7gxc8bxb"];
+var KIT_HIVER_VENTE_OUVERTE = true;
+function empreinteCodeKit(s){
+  s = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  var h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7;
+  for (var i = 0; i < s.length; i++){
+    var c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^
+       Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^
+       Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+function debloquerKitHiver(code){
+  if (!code || KIT_HIVER_EMPREINTES.indexOf(empreinteCodeKit(code)) === -1)
+    return false;
+  kitHiverDebloque = true; kitHiverOuvert = true;
+  kitHiverMessage = {genre: "bravo",
+    texte: "Kit d’hiver débloqué, jardin et façade ❤ Pose tes objets enneigés où tu veux. Garde ton code de secours et ta sauvegarde exportée : ils te serviront si tu changes de téléphone."};
+  dernierRemboursement = null;
+  sauvegarderAuto(true);
+  return true;
+}
+function payerKitHiver(){
+  var f = document.createElement("form");
+  f.method = "post"; f.action = "https://www.paypal.com/cgi-bin/webscr";
+  f.target = "_blank"; f.style.display = "none";
+  [["cmd", "_s-xclick"], ["hosted_button_id", KIT_HIVER_BOUTON_PAYPAL],
+   ["currency_code", "EUR"]].forEach(function(paire){
+    var i = document.createElement("input");
+    i.type = "hidden"; i.name = paire[0]; i.value = paire[1];
+    f.appendChild(i);
+  });
+  document.body.appendChild(f); f.submit();
+  setTimeout(function(){ f.remove(); }, 1500);
+}
+function traiterRetourKitHiver(){
+  var params;
+  try { params = new URLSearchParams(window.location.search); }
+  catch (e) { return; }
+  var code = params.get("kit-hiver");
+  if (!code) return;
+  params.delete("kit-hiver");
+  var propre = window.location.pathname +
+    (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+  try { history.replaceState(null, "", propre); } catch (e2) {}
+  pieceActuelle = "jardin"; kitHiverOuvert = true;
+  if (kitHiverDebloque || debloquerKitHiver(code)){
+    if (!kitHiverMessage) kitHiverMessage = {genre: "bravo",
+      texte: "Kit d’hiver débloqué, jardin et façade ❤"};
+    montrer("ecran4"); rendreMaison();
+  } else {
+    kitHiverMessage = {genre: "tendre",
+      texte: "Le retour n’a pas débloqué le kit, sans jugement ❤ Saisis ton code de secours ci-dessous, ou écris-nous sur la page Facebook « Ma petite maison » avec ton reçu PayPal : on te répondra avec plaisir."};
+    montrer("ecran4"); rendreMaison();
+  }
+  var sec = document.getElementById("kit-hiver");
+  if (sec) sec.scrollIntoView({behavior: "auto", block: "start"});
+}
 var cadeauOuvert = false; 
 var dernierRemboursement = null; 
 
@@ -1807,33 +1874,74 @@ function rendreMaison(){
       var actions = document.createElement("div");
       actions.className = "kit-hiver-actions";
       if (!kitHiverDebloque){
+        var motAchat = document.createElement("p");
+        motAchat.textContent = "Paiement unique et réel de 2,99 € par PayPal, " +
+          "pas un abonnement, et pas tes économies virtuelles. Après le paiement, " +
+          "reviens ici : tout le kit se débloque, jardin et façade. Si le retour " +
+          "ne marche pas, ton code de secours ci-dessous débloque aussi le kit, " +
+          "et tu peux nous écrire sur la page Facebook « Ma petite maison » " +
+          "avec ton reçu PayPal.";
+        corps.appendChild(motAchat);
         var btnKit = document.createElement("button");
         btnKit.type = "button"; btnKit.className = "btn-kit-hiver";
-        btnKit.textContent = "Kit d’hiver bientôt disponible ❤"; btnKit.disabled = true;
-        btnKit.addEventListener("click", function(){
-          kitHiverDebloque = true; kitHiverOuvert = true;
-          kitHiverMessage = {genre: "bravo", texte: "Kit d’hiver débloqué, jardin et façade ❤ Pose tes objets enneigés où tu veux."};
-          dernierRemboursement = null;
-          rendreMaison();
-          var sec = document.getElementById("kit-hiver");
-          if (sec) sec.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
-        });
+        if (KIT_HIVER_VENTE_OUVERTE){
+          btnKit.textContent = "Obtenir le kit d’hiver — 2,99 € (PayPal)";
+          btnKit.addEventListener("click", payerKitHiver);
+        } else {
+          btnKit.textContent = "Kit d’hiver bientôt disponible ❤";
+          btnKit.disabled = true;
+        }
         actions.appendChild(btnKit);
         corps.appendChild(actions);
-      } else {
-        var btnReverrouiller = document.createElement("button");
-        btnReverrouiller.type = "button"; btnReverrouiller.className = "btn-kit-reverrouiller";
-        btnReverrouiller.textContent = "Kit d’hiver débloqué ❤"; btnReverrouiller.disabled = true;
-        btnReverrouiller.addEventListener("click", function(){
-          kitHiverDebloque = false; kitHiverOuvert = true;
-          kitHiverMessage = {genre: "tendre", texte: "Kit d’hiver reverrouillé. Tes objets déjà posés restent chez toi ❤"};
-          dernierRemboursement = null;
-          rendreMaison();
-          var sec3 = document.getElementById("kit-hiver");
-          if (sec3) sec3.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+        var zoneCode = document.createElement("div");
+        zoneCode.className = "kit-code";
+        var blocCode = document.createElement("div");
+        var labCode = document.createElement("label");
+        labCode.setAttribute("for", "kit-hiver-code");
+        labCode.textContent = "Tu as déjà le kit ? Ton code de secours";
+        var champCode = document.createElement("input");
+        champCode.type = "text"; champCode.id = "kit-hiver-code";
+        champCode.placeholder = "Ton code de secours";
+        champCode.autocomplete = "off"; champCode.maxLength = 24;
+        blocCode.appendChild(labCode); blocCode.appendChild(champCode);
+        var btnCode = document.createElement("button");
+        btnCode.type = "button"; btnCode.textContent = "Valider mon code";
+        function validerCode(){
+          if (debloquerKitHiver(champCode.value)){
+            rendreMaison();
+          } else {
+            kitHiverOuvert = true;
+            kitHiverMessage = {genre: "tendre",
+              texte: "Ce code ne fonctionne pas, sans jugement ❤ Vérifie-le et réessaie, ou écris-nous sur la page Facebook « Ma petite maison » avec ton reçu PayPal."};
+            rendreMaison();
+          }
+          var sec2 = document.getElementById("kit-hiver");
+          if (sec2) sec2.scrollIntoView({behavior: "auto", block: "start"});
+        }
+        btnCode.addEventListener("click", validerCode);
+        champCode.addEventListener("keydown", function(ev){
+          if (ev.key === "Enter") validerCode();
         });
-        actions.appendChild(btnReverrouiller);
+        zoneCode.appendChild(blocCode); zoneCode.appendChild(btnCode);
+        corps.appendChild(zoneCode);
+        var motConditions = document.createElement("p");
+        var lienConditions = document.createElement("a");
+        lienConditions.href = "conditions.html";
+        lienConditions.target = "_blank"; lienConditions.rel = "noopener";
+        lienConditions.textContent = "Conditions du kit, remboursement et aide";
+        motConditions.appendChild(lienConditions);
+        corps.appendChild(motConditions);
+      } else {
+        var btnDebloque = document.createElement("button");
+        btnDebloque.type = "button"; btnDebloque.className = "btn-kit-reverrouiller";
+        btnDebloque.textContent = "Kit d’hiver débloqué ❤"; btnDebloque.disabled = true;
+        actions.appendChild(btnDebloque);
         corps.appendChild(actions);
+        var motRestauration = document.createElement("p");
+        motRestauration.textContent = "Nouveau téléphone ? Importe ta sauvegarde " +
+          "exportée, ou saisis ton code de secours dans le kit : ton kit " +
+          "revient, jardin et façade, sans repayer ❤";
+        corps.appendChild(motRestauration);
       }
       var cartesHiver = document.createElement("div");
       cartesHiver.className = "kit-hiver-cartes";
@@ -2275,7 +2383,7 @@ function appliquerSauvegarde(c){
   etatsParPiece = c.etatsParPiece;
   objetsChoisis = c.objetsChoisis;
   depense = c.depense;
-  kitHiverDebloque = !!c.kitHiverDebloque; 
+  kitHiverDebloque = !!c.kitHiverDebloque || kitHiverDebloque;
   kitHiverOuvert = false;
   cadeauOuvert = false;
   kitHiverMessage = null;
@@ -2444,3 +2552,4 @@ document.getElementById("btn-sauvegarde-accueil").addEventListener("click", func
   choisir("tabac");
   sauvegarderAuto(true);
 })();
+traiterRetourKitHiver();
