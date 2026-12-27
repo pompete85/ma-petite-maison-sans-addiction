@@ -704,13 +704,13 @@ body.plein-ecran-ouvert{overflow:hidden}
   background:var(--creme); color:var(--encre); resize:vertical;
 }
 .sauvegarde-texte-sauvegarde:focus-visible{outline:3px solid var(--dore); outline-offset:2px}
-.sauvegarde-secours-boutons{display:grid; gap:10px; margin-top:10px}
-@media (min-width:640px){ .sauvegarde-secours-boutons{grid-template-columns:1fr 1fr} }
-.sauvegarde-secours-boutons button{
+.sauvegarde-copie-boutons{display:grid; gap:10px; margin-top:10px}
+@media (min-width:640px){ .sauvegarde-copie-boutons{grid-template-columns:1fr 1fr} }
+.sauvegarde-copie-boutons button{
   border-radius:14px; padding:12px 15px; font-weight:800; font-size:15px; min-height:50px;
   border:2px solid var(--vert-vif); background:var(--carte); color:var(--sauge-fonce);
 }
-.sauvegarde-secours-boutons button:hover{background:var(--sauge-pale)}
+.sauvegarde-copie-boutons button:hover{background:var(--sauge-pale)}
 
 .kit-hiver-entete{grid-column:1/-1;background:linear-gradient(150deg,#eef6fb,#d8ecf3);
   border:3px solid var(--bleu-vif);border-radius:20px;padding:6px 18px;box-shadow:var(--ombre)}
@@ -737,9 +737,9 @@ body.plein-ecran-ouvert{overflow:hidden}
 .kit-hiver-actions{display:grid;gap:10px;margin-top:12px}
 @media (min-width:640px){.kit-hiver-actions{grid-template-columns:1fr 1fr}}
 .kit-hiver-actions button{min-height:52px;border-radius:15px;padding:12px 16px;font-weight:800;font-size:15.5px}
-.btn-kit-essai{background:var(--bleu-vif);border:2.5px solid #fff3cf;color:#fffaf0}
+.btn-kit-hiver{background:var(--bleu-vif);border:2.5px solid #fff3cf;color:#fffaf0}
 .kit-hiver-actions{justify-items:start}.kit-hiver-actions button{min-height:44px;padding:8px 16px;font-size:14.5px}
-.btn-kit-essai:hover{filter:brightness(1.08)}
+.btn-kit-hiver:hover{filter:brightness(1.08)}
 .btn-kit-reverrouiller{background:var(--carte);border:2.5px solid var(--bleu-vif);color:var(--encre)}
 .kit-code{display:grid;gap:10px;margin-top:12px}
 @media (min-width:640px){.kit-code{grid-template-columns:1fr auto;align-items:end}}

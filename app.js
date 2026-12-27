@@ -1,15 +1,15 @@
 
-var MAINTENANT_ESSAI = new Date(2026, 11, 26, 15, 7, 0);
+var MAINTENANT = new Date(2026, 11, 26, 15, 7, 0);
 
 var donnees = {
   tabac: {
     nom: "Tabac", sansPrefix: "Sans fumer depuis",
     dateLibelle: "Date de ma dernière cigarette", heureLibelle: "Heure de ma dernière cigarette",
     departTitre: "Mon départ — tabac",
-    departSous: "Comme dans ton application aujourd’hui : on compte les cigarettes, le paquet, et les économies avancent chaque jour.",
+    departSous: "On compte les cigarettes et le paquet, et tes économies avancent chaque jour.",
     formTitre: "Ton tabac, en douceur",
     rythmeNote: "Le tabac coûte cher chaque jour, alors la maison se meuble vite.",
-    rythmeTexte: "C’est le rythme que tes utilisatrices connaissent déjà : une envie traversée à la fois, et le compteur qui grimpe.",
+    rythmeTexte: "Une envie traversée à la fois, et ta maison grandit ❤",
     evitesLib: "cigarettes évitées",
     champs: [
       {cle:"parJour", libelle:"Cigarettes par jour", aide:"exemple : 14 par jour", valeur:14, pas:1, min:1, max:60},
@@ -23,10 +23,10 @@ var donnees = {
     nom: "Vapotage", sansPrefix: "Sans vapoter depuis",
     dateLibelle: "Date de ma dernière bouffée", heureLibelle: "Heure de ma dernière bouffée",
     departTitre: "Mon départ — vapotage",
-    departSous: "Ici, pas de paquet : on compte tout, la vapoteuse et le chargeur au départ, puis les piles, les flacons de recharge et les résistances. Mine de rien, ça monte.",
+    departSous: "On compte la vapoteuse et le chargeur au départ, puis les piles, les flacons et les résistances.",
     formTitre: "Ton vapotage, en douceur",
     rythmeNote: "La vapoteuse et le chargeur évités donnent un coup de pouce unique dès le départ ; ensuite, les économies avancent plus lentement que le tabac — sans être moins belles.",
-    rythmeTexte: "Avec la vapoteuse et le chargeur évités dès le départ, la maison peut commencer plus vite, puis elle se meuble en douceur : une plante, puis une lampe… Chaque petit meuble reste une victoire.",
+    rythmeTexte: "Ta maison se meuble en douceur, un petit meuble à la fois ❤",
     evitesLib: "flacons non achetés",
     champs: [
       {cle:"prixVapoteuse", libelle:"Prix de la vapoteuse au départ", aide:"coût unique évité dès le départ, exemple : 40 €", valeur:40, pas:5, min:0, max:200},
@@ -45,10 +45,10 @@ var donnees = {
     nom: "Alcool", sansPrefix: "Sans alcool depuis",
     dateLibelle: "Date de mon dernier verre", heureLibelle: "Heure de mon dernier verre",
     departTitre: "Mon départ — alcool",
-    departSous: "Ici, on compte les verres par semaine et le prix d’une bouteille, en douceur. En janvier, le Défi de janvier rend ce départ encore plus naturel.",
+    departSous: "On compte les verres par semaine et le prix d’une bouteille, en douceur.",
     formTitre: "Ton alcool, en douceur",
     rythmeNote: "Les économies dépendent des verres de la semaine : douces, régulières, sans pression.",
-    rythmeTexte: "Un mois sans alcool, un jour à la fois : la maison garde la trace de chaque semaine traversée, même avec un écart.",
+    rythmeTexte: "Un jour à la fois, ta maison garde la trace de chaque semaine traversée ❤",
     evitesLib: "verres évités",
     champs: [
       {cle:"verres", libelle:"Verres par semaine", aide:"exemple : 7 verres", valeur:7, pas:1, min:1, max:70},
@@ -89,12 +89,12 @@ function dateDepart(k){
 }
 function departDansFutur(k){
   var d = dateDepart(k);
-  return !d || d > MAINTENANT_ESSAI;
+  return !d || d > MAINTENANT;
 }
 function minutesEcoulees(k){
   var d = dateDepart(k);
   if (!d) return 0;
-  return Math.max(0, Math.floor((MAINTENANT_ESSAI - d) / 60000));
+  return Math.max(0, Math.floor((MAINTENANT - d) / 60000));
 }
 function joursEcoules(k){ return minutesEcoulees(k) / 1440; }
 function jourActuel(k){ return Math.max(1, Math.floor(joursEcoules(k))); }
@@ -124,10 +124,10 @@ function dateTexte(k){
 
 function fractionAujourdhui(k){
   var d = dateDepart(k);
-  if (!d || d > MAINTENANT_ESSAI) return 0;
-  var debutJour = new Date(MAINTENANT_ESSAI.getFullYear(), MAINTENANT_ESSAI.getMonth(), MAINTENANT_ESSAI.getDate());
+  if (!d || d > MAINTENANT) return 0;
+  var debutJour = new Date(MAINTENANT.getFullYear(), MAINTENANT.getMonth(), MAINTENANT.getDate());
   var debut = d > debutJour ? d : debutJour;
-  return (MAINTENANT_ESSAI - debut) / 86400000;
+  return (MAINTENANT - debut) / 86400000;
 }
 var depense = 0;
 var objetsChoisis = {};
@@ -154,8 +154,8 @@ function ecoNette(k){
 }
 function remplirFrise(id, enviesAujourdhui, k){
   var frise = document.getElementById(id);
-  var heureActuelle = MAINTENANT_ESSAI.getHours();
-  var envie10h = new Date(MAINTENANT_ESSAI.getFullYear(), MAINTENANT_ESSAI.getMonth(), MAINTENANT_ESSAI.getDate(), 10, 0, 0);
+  var heureActuelle = MAINTENANT.getHours();
+  var envie10h = new Date(MAINTENANT.getFullYear(), MAINTENANT.getMonth(), MAINTENANT.getDate(), 10, 0, 0);
   var depart = dateDepart(k);
   frise.setAttribute("aria-label", "Frise de la journée : heures déjà traversées jusqu’à " +
     heureActuelle + " heures, heure en cours en doré" +
@@ -315,7 +315,7 @@ function rendreRythme(){
     var va = valeurs.alcool;
     document.getElementById("detail-couts-titre").textContent = "Le détail, simplement";
     document.getElementById("detail-couts-note").textContent =
-      "Le prix d’un verre, c’est le prix de la bouteille divisé par le nombre de verres dans la bouteille. En janvier, le Défi de janvier invite à un mois sans alcool, du 1er au 31 janvier, sans jugement ni culpabilisation.";
+      "Défi de janvier : un mois sans alcool, en douceur ❤";
     var lignesA = [
       ["Verres par semaine", String(va.verres)],
       ["Prix d’une bouteille", euros(va.prixBouteille)],
@@ -333,7 +333,7 @@ function rendreRythme(){
   if (actuel === "vape"){
     document.getElementById("detail-couts-titre").textContent = "Le détail : mine de rien, ça monte";
     document.getElementById("detail-couts-note").textContent =
-      "La vapoteuse et le chargeur sont comptés une seule fois, dès le départ. Les piles sont réparties sur les mois entre deux changements. Et si tu vapotes un jour, on déduira seulement une journée de vapotage, pas un flacon entier.";
+      "Vapoteuse et chargeur comptés une seule fois, dès le départ.";
     var v = valeurs.vape;
     var lignes = [
       ["Vapoteuse évitée, une seule fois", euros(v.prixVapoteuse)],
@@ -478,9 +478,7 @@ function rendreCompteur(){
       ? "Au jour " + joursCompare[0] + ", trois rythmes"
       : "Trois départs, trois rythmes";
   document.getElementById("compare-aide").textContent =
-    "Avec les dates choisies dans « Mon départ » (tabac : jour " + joursCompare[0] +
-    ", vapotage : jour " + joursCompare[1] + ", alcool : jour " + joursCompare[2] +
-    "). Le tabac avance vite ; le vapotage reçoit le coup de pouce unique de la vapoteuse et du chargeur évités, puis avance plus doucement — chaque euro meuble la même maison.";
+    "Chaque euro meuble la même maison, à ton rythme ❤";
   var couleurs = {tabac:"#4e7f47", vape:"#3f7d8c", alcool:"#b8566f"};
   var max = Math.max(ecoNette("tabac"), ecoNette("vape"), ecoNette("alcool"), 1);
   var zone = document.getElementById("barres");
@@ -537,57 +535,57 @@ document.getElementById("sos-fermer").addEventListener("click", function(){
 });
 
 var pieces = {
-  facade: {titre:"La façade", texte:"Le même devant de maison que sur l’image, mais vide : maison crème au toit terracotta, volets vert sauge, porte dorée simple sans couronne, grande pelouse vide et chemin de pierres. Pose le banc, les jardinières des fenêtres, les plantes grimpantes, la guirlande et toutes les fleurs en pots un par un, avec tes économies, et déplace-les au doigt. Les petits objets et les fleurs en pots, eux, se posent où tu veux : sur la pelouse, sur le banc ou devant la façade — glisse-les au doigt, ils passent devant et restent bien visibles, sans monter sur le toit. Touche un objet posé pour faire apparaître ses bulles Ranger, + et −. Et tout en haut de la boutique, le menu déroulant fermé « ❄️ Kit d’hiver » : 2,99 € une seule fois, débloque tout le kit, jardin et façade — bonhomme de neige, sapin, banc et pots enneigés, à poser où tu veux. Et ton petit chat, gratuit, peut se promener devant la maison.",
+  facade: {titre:"La façade", texte:"Pose tes objets un par un, avec tes économies, et déplace-les au doigt. Touche un objet pour le ranger. ❄️ Kit d’hiver, 2,99 € une seule fois, débloque tout le kit, jardin et façade. Ton petit chat peut se promener devant la maison.",
     img:"assets/img-008.webp", alt:"Aquarelle du devant de la maison vide de face : maison crème au toit terracotta, volets vert sauge ouverts, quatre fenêtres nues, porte dorée simple sans couronne au centre, arbres verts sur les côtés, grande pelouse verte entièrement vide et chemin de pierres au premier plan, à aménager",
-    meublable:true, titreMeubler:"Aménager le devant de ta maison, comme sur l’image",
+    meublable:true, titreMeubler:"Aménager le devant de ta maison",
     dans:"Devant ta maison", poserDans:"Poser devant ma maison", horsDe:"de devant la maison", poseDans:"posé devant la maison"},
-  salon: {titre:"Le salon", texte:"La même pièce que sur l’image, mais vide : même mur, même fenêtre, même sol. Pose les meubles de l’image un par un, avec tes économies, et déplace-les au doigt. Touche un meuble posé pour faire apparaître ses bulles Ranger, + et −. 🎁 Cadeau de la semaine, un petit cadeau pour toi, gratuit. Et ton petit chat, gratuit, peut se promener dans la pièce.",
+  salon: {titre:"Le salon", texte:"Pose tes meubles un par un, avec tes économies, et déplace-les au doigt. Touche un meuble pour le ranger. 🎁 Cadeau de la semaine, un petit cadeau pour toi, gratuit. Ton petit chat peut se promener dans la pièce.",
     img:"assets/img-009.webp", alt:"Aquarelle du salon vide de face : mur crème, grande fenêtre à gauche avec rideaux à carreaux verts, sol en bois clair, pièce entièrement vide à meubler",
-    meublable:true, titreMeubler:"Habiller ton salon, comme sur l’image",
+    meublable:true, titreMeubler:"Habiller ton salon",
     dans:"Dans ton salon", poserDans:"Poser dans mon salon", horsDe:"hors du salon", poseDans:"posé dans le salon"},
-  chambre: {titre:"La chambre", texte:"La même pièce que sur l’image, mais vide : mur crème, fenêtre aux rideaux rouges à carreaux à gauche, sol en bois clair. Pose les meubles de l’image un par un, avec tes économies, et déplace-les au doigt. Touche un meuble posé pour faire apparaître ses bulles Ranger, + et −. 🎁 Cadeau de la semaine, un petit cadeau pour toi, gratuit. Et ton petit chat, gratuit, peut se promener dans la pièce.",
+  chambre: {titre:"La chambre", texte:"Pose tes meubles un par un, avec tes économies, et déplace-les au doigt. Touche un meuble pour le ranger. 🎁 Cadeau de la semaine, un petit cadeau pour toi, gratuit. Ton petit chat peut se promener dans la pièce.",
     img:"assets/img-010.webp", alt:"Aquarelle de la chambre vide de face : mur crème, fenêtre à gauche avec rideau rouge doux à carreaux, sol en bois clair, pièce entièrement vide à meubler",
-    meublable:true, titreMeubler:"Habiller ta chambre, comme sur l’image",
+    meublable:true, titreMeubler:"Habiller ta chambre",
     dans:"Dans ta chambre", poserDans:"Poser dans ma chambre", horsDe:"hors de la chambre", poseDans:"posé dans la chambre"},
-  cuisine: {titre:"La cuisine", texte:"La même pièce que sur l’image, mais vide : mur crème, fenêtre aux rideaux jaunes pétants à carreaux au centre, sol en carreaux terracotta. Pose les meubles de l’image un par un, avec tes économies, et déplace-les au doigt. Les petits objets, eux, se posent où tu veux : sur la table, sur le plan de travail ou sur les étagères — glisse-les au doigt, ils passent devant et restent bien visibles sur le plateau. Touche un meuble posé pour faire apparaître ses bulles Ranger, + et −. Et ton petit chat, gratuit, peut se promener dans la pièce.",
+  cuisine: {titre:"La cuisine", texte:"Pose tes meubles et petits objets un par un, avec tes économies, et déplace-les au doigt. Touche un meuble pour le ranger. Ton petit chat peut se promener dans la pièce.",
     img:"assets/img-011.webp", alt:"Aquarelle de la cuisine vide de face : mur crème, fenêtre au centre avec rideaux jaunes pétants à carreaux, sol en carreaux terracotta qui respire au premier plan, pièce profonde entièrement vide à meubler",
-    meublable:true, titreMeubler:"Habiller ta cuisine, comme sur l’image",
+    meublable:true, titreMeubler:"Habiller ta cuisine",
     dans:"Dans ta cuisine", poserDans:"Poser dans ma cuisine", horsDe:"hors de la cuisine", poseDans:"posé dans la cuisine"},
-  bain: {titre:"La salle de bain", texte:"La même pièce que sur l’image, mais vide : mur crème, fenêtre aux rideaux bleu doux à carreaux, sol en carreaux bleu tendre et crème. Pose les meubles de l’image un par un, avec tes économies, et déplace-les au doigt. Les petits objets, eux, se posent où tu veux : sur le meuble vasque, sur l’étagère, sur le tabouret ou sur le bord de la baignoire — glisse-les au doigt, ils passent devant et restent bien visibles. Touche un meuble posé pour faire apparaître ses bulles Ranger, + et −. Et ton petit chat, gratuit, peut se promener dans la pièce.",
+  bain: {titre:"La salle de bain", texte:"Pose tes meubles et petits objets un par un, avec tes économies, et déplace-les au doigt. Touche un meuble pour le ranger. Ton petit chat peut se promener dans la pièce.",
     img:"assets/img-012.webp", alt:"Aquarelle de la salle de bain vide de face : mur crème, fenêtre avec rideaux bleu doux à carreaux noués, sol en carreaux bleu tendre et crème qui respire au premier plan, pièce profonde entièrement vide à meubler",
-    meublable:true, titreMeubler:"Habiller ta salle de bain, comme sur l’image",
+    meublable:true, titreMeubler:"Habiller ta salle de bain",
     dans:"Dans ta salle de bain", poserDans:"Poser dans ma salle de bain", horsDe:"hors de la salle de bain", poseDans:"posé dans la salle de bain"},
-  jardin: {titre:"Le jardin", texte:"Le même jardin que sur l’image, mais vide : ciel doux, clôture en bois clair, grande pelouse verte qui respire. Pose la serre, la piscine, la table, le banc et toutes les fleurs en pots un par un, avec tes économies, et déplace-les au doigt. Les petits objets et les fleurs en pots, eux, se posent où tu veux : sur la table, sur le banc, au bord de la piscine ou sur la pelouse — glisse-les au doigt, ils passent devant et restent bien visibles. Touche un objet posé pour faire apparaître ses bulles Ranger, + et −. Et tout en haut de la boutique, le menu déroulant fermé « ❄️ Kit d’hiver » : 2,99 € une seule fois, débloque tout le kit, jardin et façade — bonhomme de neige, sapin, banc, piscine et pots enneigés, à poser où tu veux. Et ton petit chat, gratuit, peut se promener dans le jardin.",
+  jardin: {titre:"Le jardin", texte:"Pose tes objets un par un, avec tes économies, et déplace-les au doigt. Touche un objet pour le ranger. ❄️ Kit d’hiver, 2,99 € une seule fois, débloque tout le kit, jardin et façade. Ton petit chat peut se promener dans le jardin.",
     img:"assets/img-013.webp", alt:"Aquarelle du jardin vide de face : ciel doux, arbres verts derrière la clôture en bois clair horizontale, grande pelouse verte entièrement vide qui respire au premier plan, à aménager",
-    meublable:true, titreMeubler:"Aménager ton jardin, comme sur l’image",
+    meublable:true, titreMeubler:"Aménager ton jardin",
     dans:"Dans ton jardin", poserDans:"Poser dans mon jardin", horsDe:"hors du jardin", poseDans:"posé dans le jardin"}
 };
 var pieceActuelle = "salon";
 
 var meublesSalon = [
   {cle:"tapis", nom:"Le tapis fleuri", prix:20, img:"assets/img-014.webp",
-   alt:"Tapis crème à fleurs de l’image du salon, à plat au sol devant le canapé", x:50, y:89, w:64, z:1,
+   alt:"Tapis crème à fleurs", x:50, y:89, w:64, z:1,
    minW:30, maxW:78},
   {cle:"tableau", nom:"Le tableau du paysage", prix:15, img:"assets/img-015.webp",
-   alt:"Tableau encadré du paysage campagnard de l’image du salon", x:51.5, y:28, w:18, z:2,
+   alt:"Tableau encadré du paysage campagnard", x:51.5, y:28, w:18, z:2,
    minW:12, maxW:30},
   {cle:"bibliotheque", nom:"La bibliothèque en bois", prix:60, img:"assets/img-016.webp",
-   alt:"Bibliothèque en bois clair avec livres et plantes de l’image du salon", x:86.5, y:47, w:23, z:3,
+   alt:"Bibliothèque en bois clair avec livres et plantes", x:86.5, y:47, w:23, z:3,
    minW:14, maxW:32},
   {cle:"lampadaire", nom:"Le lampadaire doré", prix:30, img:"assets/img-017.webp",
-   alt:"Lampadaire doré à abat-jour crème de l’image du salon", x:74, y:49, w:11, z:4,
+   alt:"Lampadaire doré à abat-jour crème", x:74, y:49, w:11, z:4,
    minW:7, maxW:16},
   {cle:"canape", nom:"Le canapé vert", prix:80, img:"assets/img-018.webp",
-   alt:"Canapé vert sauge avec coussins terracotta et plaid de l’image du salon", x:49, y:64, w:57, z:5,
+   alt:"Canapé vert sauge avec coussins terracotta et plaid", x:49, y:64, w:57, z:5,
    minW:38, maxW:70},
   {cle:"plante", nom:"La grande plante", prix:8, img:"assets/img-019.webp",
-   alt:"Grande plante verte en pot de terre cuite de l’image du salon", x:7, y:63, w:15, z:6,
+   alt:"Grande plante verte en pot de terre cuite", x:7, y:63, w:15, z:6,
    minW:9, maxW:24},
   {cle:"table", nom:"La petite table d’appoint", prix:25, img:"assets/img-020.webp",
-   alt:"Petite table ronde en bois avec une plante de l’image du salon", x:78, y:66, w:11, z:7,
+   alt:"Petite table ronde en bois avec une plante", x:78, y:66, w:11, z:7,
    minW:7, maxW:18},
   {cle:"panier", nom:"Le panier en osier", prix:18, img:"assets/img-021.webp",
-   alt:"Panier en osier avec couverture à carreaux de l’image du salon", x:86, y:78, w:16, z:8,
+   alt:"Panier en osier avec couverture à carreaux", x:86, y:78, w:16, z:8,
    minW:10, maxW:26},
   
   {cle:"cadeau-fauteuil", nom:"Le fauteuil douillet", prix:0, cadeau:true, img:"assets/img-022.webp",
@@ -597,34 +595,34 @@ var meublesSalon = [
 
 var meublesChambre = [
   {cle:"tapis", nom:"Le tapis fleuri", prix:20, img:"assets/img-023.webp",
-   alt:"Tapis crème à petites fleurs orange de l’image de la chambre, à plat au sol devant le lit", x:47, y:88.5, w:62, z:1,
+   alt:"Tapis crème à petites fleurs orange", x:47, y:88.5, w:62, z:1,
    minW:34, maxW:76},
   {cle:"tableau", nom:"Le tableau du paysage", prix:15, img:"assets/img-024.webp",
-   alt:"Tableau encadré entier du paysage campagnard au-dessus du lit, de l’image de la chambre", x:50, y:27, w:19, z:2,
+   alt:"Tableau encadré entier du paysage campagnard au-dessus du lit", x:50, y:27, w:19, z:2,
    minW:12, maxW:28},
   {cle:"armoire", nom:"L’armoire en bois clair", prix:60, img:"assets/img-025.webp",
-   alt:"Armoire en bois clair entière, cornice, deux portes et pieds visibles, de l’image de la chambre", x:87.5, y:48.5, w:19.5, z:3,
+   alt:"Armoire en bois clair entière, cornice, deux portes et pieds visibles", x:87.5, y:48.5, w:19.5, z:3,
    minW:14, maxW:28},
   {cle:"chevet-gauche", nom:"La table de chevet de gauche", prix:25, img:"assets/img-026.webp",
-   alt:"Table de chevet en bois clair avec tiroir, de l’image de la chambre", x:26, y:64.5, w:12, z:4,
+   alt:"Table de chevet en bois clair avec tiroir", x:26, y:64.5, w:12, z:4,
    minW:8, maxW:18},
   {cle:"chevet-droit", nom:"La table de chevet de droite", prix:25, img:"assets/img-026.webp",
-   alt:"Table de chevet en bois clair avec tiroir, de l’image de la chambre", x:73, y:64.5, w:12, z:4,
+   alt:"Table de chevet en bois clair avec tiroir", x:73, y:64.5, w:12, z:4,
    minW:8, maxW:18},
   {cle:"lit", nom:"Le lit douillet", prix:80, img:"assets/img-027.webp",
-   alt:"Lit douillet crème aux coussins vert sauge et terracotta, plaids vert et terracotta, de l’image de la chambre", x:50, y:62.5, w:55, z:5,
+   alt:"Lit douillet crème aux coussins vert sauge et terracotta, plaids vert et terracotta", x:50, y:62.5, w:55, z:5,
    minW:40, maxW:68},
   {cle:"lampe-gauche", nom:"La lampe de chevet de gauche", prix:12, img:"assets/img-028.webp",
-   alt:"Lampe de chevet à abat-jour crème et pied en céramique fleurie, de l’image de la chambre", x:27.5, y:47, w:8, z:6,
+   alt:"Lampe de chevet à abat-jour crème et pied en céramique fleurie", x:27.5, y:47, w:8, z:6,
    minW:5.5, maxW:12},
   {cle:"lampe-droite", nom:"La lampe de chevet de droite", prix:12, img:"assets/img-028.webp",
-   alt:"Lampe de chevet à abat-jour crème et pied en céramique fleurie, de l’image de la chambre", x:70.5, y:47, w:8, z:6,
+   alt:"Lampe de chevet à abat-jour crème et pied en céramique fleurie", x:70.5, y:47, w:8, z:6,
    minW:5.5, maxW:12},
   {cle:"panier", nom:"Le panier en osier", prix:18, img:"assets/img-029.webp",
-   alt:"Panier en osier avec couverture crème à franges de l’image de la chambre", x:81, y:74, w:11, z:7,
+   alt:"Panier en osier avec couverture crème à franges", x:81, y:74, w:11, z:7,
    minW:7, maxW:18},
   {cle:"plante", nom:"La plante verte", prix:8, img:"assets/img-030.webp",
-   alt:"Plante verte en pot crème à côté de l’armoire, de l’image de la chambre", x:93.5, y:70, w:9.5, z:8,
+   alt:"Plante verte en pot crème à côté de l’armoire", x:93.5, y:70, w:9.5, z:8,
    minW:6, maxW:16},
   
   {cle:"cadeau-fauteuil", nom:"Le fauteuil douillet", prix:0, cadeau:true, img:"assets/img-022.webp",
@@ -634,211 +632,211 @@ var meublesChambre = [
 
 var meublesCuisine = [
   {cle:"suspension", nom:"La suspension dorée", prix:18, img:"assets/img-031.webp",
-   alt:"Suspension dorée en dôme avec son cordon, de l’image de la cuisine", x:50, y:8, w:10.5, z:2,
+   alt:"Suspension dorée en dôme avec son cordon", x:50, y:8, w:10.5, z:2,
    minW:7, maxW:16},
   {cle:"tableau-paysage", nom:"Le tableau du paysage", prix:10, img:"assets/img-032.webp",
-   alt:"Tableau encadré entier du paysage campagnard, de l’image de la cuisine", x:29, y:22.5, w:8.5, z:2,
+   alt:"Tableau encadré entier du paysage campagnard", x:29, y:22.5, w:8.5, z:2,
    minW:6, maxW:14},
   {cle:"tableau-plante", nom:"Le tableau de la plante", prix:10, img:"assets/img-033.webp",
-   alt:"Tableau encadré entier de la plante en pot, de l’image de la cuisine", x:69, y:22.5, w:8.5, z:2,
+   alt:"Tableau encadré entier de la plante en pot", x:69, y:22.5, w:8.5, z:2,
    minW:6, maxW:14},
   {cle:"placard", nom:"Le placard haut vert sauge", prix:40, img:"assets/img-034.webp",
-   alt:"Placard haut vert sauge entier, deux portes et boutons dorés, de l’image de la cuisine", x:86, y:26, w:15, z:2,
+   alt:"Placard haut vert sauge entier, deux portes et boutons dorés", x:86, y:26, w:15, z:2,
    minW:10, maxW:22},
   {cle:"etagere-gauche", nom:"L’étagère de gauche", prix:10, img:"assets/img-035.webp",
-   alt:"Étagère en bois avec ses deux équerres, de l’image de la cuisine", x:27, y:38.5, w:13.5, z:2,
+   alt:"Étagère en bois avec ses deux équerres", x:27, y:38.5, w:13.5, z:2,
    minW:9, maxW:20},
   {cle:"etagere-droite", nom:"L’étagère de droite", prix:10, img:"assets/img-035.webp",
-   alt:"Étagère en bois avec ses deux équerres, de l’image de la cuisine", x:71.5, y:38.5, w:13.5, z:2,
+   alt:"Étagère en bois avec ses deux équerres", x:71.5, y:38.5, w:13.5, z:2,
    minW:9, maxW:20},
   {cle:"vaisselle", nom:"Les bols et pichets de l’étagère", prix:9, img:"assets/img-036.webp",
-   alt:"Bols, pichets et assiettes crème entiers posés sur l’étagère de gauche, de l’image de la cuisine", x:27, y:31.8, w:12, z:3, petit:true,
+   alt:"Bols, pichets et assiettes crème entiers posés sur l’étagère de gauche", x:27, y:31.8, w:12, z:3, petit:true,
    minW:7, maxW:17},
   {cle:"bocaux", nom:"Les bocaux et bols de l’étagère", prix:8, img:"assets/img-037.webp",
-   alt:"Deux bocaux en verre et bols crème entiers posés sur l’étagère de droite, de l’image de la cuisine", x:71.5, y:31.7, w:11.5, z:3, petit:true,
+   alt:"Deux bocaux en verre et bols crème entiers posés sur l’étagère de droite", x:71.5, y:31.7, w:11.5, z:3, petit:true,
    minW:7, maxW:16},
   {cle:"frigo", nom:"Le réfrigérateur crème", prix:55, img:"assets/img-038.webp",
-   alt:"Réfrigérateur crème rétro entier, poignées dorées, de l’image de la cuisine", x:13.5, y:57.6, w:12.5, z:3,
+   alt:"Réfrigérateur crème rétro entier, poignées dorées", x:13.5, y:57.6, w:12.5, z:3,
    minW:9, maxW:18},
   {cle:"comptoir", nom:"Le comptoir vert sauge et son évier", prix:75, img:"assets/img-039.webp",
-   alt:"Comptoir vert sauge entier avec plan de travail crème, évier blanc, robinet doré et torchon, de l’image de la cuisine", x:57, y:61.8, w:72, z:3,
+   alt:"Comptoir vert sauge entier avec plan de travail crème, évier blanc, robinet doré et torchon", x:57, y:61.8, w:72, z:3,
    minW:50, maxW:84},
   {cle:"herbes", nom:"Le pot d’herbes du plan de travail", prix:6, img:"assets/img-040.webp",
-   alt:"Petit pot crème d’herbes vertes posé sur le plan de travail, de l’image de la cuisine", x:24, y:48.2, w:4.2, z:4, petit:true,
+   alt:"Petit pot crème d’herbes vertes posé sur le plan de travail", x:24, y:48.2, w:4.2, z:4, petit:true,
    minW:3, maxW:8},
   {cle:"planches", nom:"Les planches en bois", prix:7, img:"assets/img-041.webp",
-   alt:"Deux planches en bois entières posées sur le plan de travail, de l’image de la cuisine", x:29.5, y:48, w:4.8, z:4, petit:true,
+   alt:"Deux planches en bois entières posées sur le plan de travail", x:29.5, y:48, w:4.8, z:4, petit:true,
    minW:3.5, maxW:9},
   {cle:"bocal", nom:"Le petit bocal crème", prix:4, img:"assets/img-042.webp",
-   alt:"Petit bocal crème à couvercle posé sur le plan de travail, de l’image de la cuisine", x:32.5, y:50, w:2.6, z:4, petit:true,
+   alt:"Petit bocal crème à couvercle posé sur le plan de travail", x:32.5, y:50, w:2.6, z:4, petit:true,
    minW:2, maxW:6},
   {cle:"bouilloire", nom:"La bouilloire crème", prix:9, img:"assets/img-043.webp",
-   alt:"Bouilloire crème à anse dorée posée sur le plan de travail, de l’image de la cuisine", x:39, y:49.3, w:5.5, z:4, petit:true,
+   alt:"Bouilloire crème à anse dorée posée sur le plan de travail", x:39, y:49.3, w:5.5, z:4, petit:true,
    minW:4, maxW:10},
   {cle:"ustensiles", nom:"Le pot d’ustensiles", prix:7, img:"assets/img-044.webp",
-   alt:"Pot crème d’ustensiles en bois posé sur le plan de travail, de l’image de la cuisine", x:65.5, y:48, w:3.8, z:4, petit:true,
+   alt:"Pot crème d’ustensiles en bois posé sur le plan de travail", x:65.5, y:48, w:3.8, z:4, petit:true,
    minW:3, maxW:8},
   {cle:"citrons", nom:"Le bol de citrons", prix:6, img:"assets/img-045.webp",
-   alt:"Bol en bois entier plein de citrons jaunes posé sur le plan de travail, de l’image de la cuisine", x:82, y:49.4, w:5.6, z:4, petit:true,
+   alt:"Bol en bois entier plein de citrons jaunes posé sur le plan de travail", x:82, y:49.4, w:5.6, z:4, petit:true,
    minW:3.5, maxW:10},
   {cle:"petit-vase", nom:"Le petit vase du plan de travail", prix:5, img:"assets/img-046.webp",
-   alt:"Petit vase en verre avec un brin de verdure, posé sur le plan de travail, de l’image de la cuisine", x:87.5, y:48.9, w:3.6, z:4, petit:true,
+   alt:"Petit vase en verre avec un brin de verdure, posé sur le plan de travail", x:87.5, y:48.9, w:3.6, z:4, petit:true,
    minW:2.5, maxW:7},
   {cle:"table", nom:"La table en bois", prix:38, img:"assets/img-047.webp",
-   alt:"Table en bois de campagne avec un torchon crème, de l’image de la cuisine", x:50, y:78.8, w:39, z:5,
+   alt:"Table en bois de campagne avec un torchon crème", x:50, y:78.8, w:39, z:5,
    minW:28, maxW:52},
   {cle:"vase", nom:"Le vase de fleurs", prix:9, img:"assets/img-048.webp",
-   alt:"Vase en céramique avec des marguerites blanches et jaunes, de l’image de la cuisine", x:50, y:58.2, w:12, z:6, petit:true,
+   alt:"Vase en céramique avec des marguerites blanches et jaunes", x:50, y:58.2, w:12, z:6, petit:true,
    minW:8, maxW:18},
   {cle:"chaise-gauche", nom:"La chaise de gauche", prix:16, img:"assets/img-049.webp",
-   alt:"Chaise en bois vue de dos, de l’image de la cuisine", x:41, y:79.9, w:11, z:7,
+   alt:"Chaise en bois vue de dos", x:41, y:79.9, w:11, z:7,
    minW:8, maxW:17},
   {cle:"chaise-droite", nom:"La chaise de droite", prix:16, img:"assets/img-049.webp",
-   alt:"Chaise en bois vue de dos, de l’image de la cuisine", x:59, y:79.9, w:11, z:7,
+   alt:"Chaise en bois vue de dos", x:59, y:79.9, w:11, z:7,
    minW:8, maxW:17},
   {cle:"panier", nom:"Le panier en osier", prix:16, img:"assets/img-050.webp",
-   alt:"Panier en osier avec un linge crème, de l’image de la cuisine", x:94, y:74.4, w:9.5, z:8,
+   alt:"Panier en osier avec un linge crème", x:94, y:74.4, w:9.5, z:8,
    minW:7, maxW:16},
   {cle:"plante", nom:"La plante en pot de terre cuite", prix:8, img:"assets/img-051.webp",
-   alt:"Grande plante verte en pot de terre cuite, de l’image de la cuisine", x:4.5, y:73.4, w:7.5, z:8,
+   alt:"Grande plante verte en pot de terre cuite", x:4.5, y:73.4, w:7.5, z:8,
    minW:5.5, maxW:13}
 ];
 
 var meublesBain = [
   {cle:"tapis", nom:"Le tapis de bain fleuri", prix:15, img:"assets/img-052.webp",
-   alt:"Tapis de bain crème à petites fleurs bleues et bord à carreaux bleus, à plat au sol devant la baignoire, de l’image de la salle de bain", x:53, y:89.5, w:46, z:1,
+   alt:"Tapis de bain crème à petites fleurs bleues et bord à carreaux bleus, à plat au sol devant la baignoire", x:53, y:89.5, w:46, z:1,
    minW:30, maxW:62},
   {cle:"tableau", nom:"Le tableau des fleurs bleues", prix:12, img:"assets/img-053.webp",
-   alt:"Tableau encadré entier de fleurs bleues et blanches dans un pichet crème, de l’image de la salle de bain", x:42.5, y:31, w:10.5, z:2,
+   alt:"Tableau encadré entier de fleurs bleues et blanches dans un pichet crème", x:42.5, y:31, w:10.5, z:2,
    minW:7, maxW:16},
   {cle:"miroir", nom:"Le miroir rond doré", prix:25, img:"assets/img-054.webp",
-   alt:"Miroir rond entier au cadre doré complet tout autour, reflétant les rideaux à carreaux bleus, de l’image de la salle de bain", x:25, y:31.5, w:17.5, z:2,
+   alt:"Miroir rond entier au cadre doré complet tout autour, reflétant les rideaux à carreaux bleus", x:25, y:31.5, w:17.5, z:2,
    minW:11, maxW:24},
   {cle:"porte-serviettes", nom:"Le porte-serviettes doré", prix:15, img:"assets/img-055.webp",
-   alt:"Porte-serviettes doré entier avec deux serviettes crème à bord à carreaux bleus, de l’image de la salle de bain", x:88, y:44, w:15, z:2,
+   alt:"Porte-serviettes doré entier avec deux serviettes crème à bord à carreaux bleus", x:88, y:44, w:15, z:2,
    minW:10, maxW:22},
   {cle:"etagere", nom:"L’étagère en bois", prix:10, img:"assets/img-056.webp",
-   alt:"Étagère en bois clair avec ses deux équerres, de l’image de la salle de bain", x:24, y:18, w:25, z:3,
+   alt:"Étagère en bois clair avec ses deux équerres", x:24, y:18, w:25, z:3,
    minW:16, maxW:34},
   {cle:"vasque", nom:"Le meuble vasque en bois clair", prix:55, img:"assets/img-057.webp",
-   alt:"Meuble vasque en bois clair entier, plateau crème, vasque ovale, robinet doré, tiroirs, portes et pieds, rien de coupé, de l’image de la salle de bain", x:24, y:64, w:21, z:4,
+   alt:"Meuble vasque en bois clair entier, plateau crème, vasque ovale, robinet doré, tiroirs, portes et pieds, rien de coupé", x:24, y:64, w:21, z:4,
    minW:13, maxW:27},
   {cle:"baignoire", nom:"La baignoire aux pieds dorés", prix:70, img:"assets/img-058.webp",
-   alt:"Baignoire blanche entière aux pieds dorés, robinetterie dorée et serviette à carreaux bleus sur le bord, de l’image de la salle de bain", x:53.5, y:63.5, w:40, z:4,
+   alt:"Baignoire blanche entière aux pieds dorés, robinetterie dorée et serviette à carreaux bleus sur le bord", x:53.5, y:63.5, w:40, z:4,
    minW:28, maxW:52},
   {cle:"tabouret", nom:"Le tabouret en bois", prix:18, img:"assets/img-059.webp",
-   alt:"Tabouret rond en bois clair à trois pieds, de l’image de la salle de bain", x:76.5, y:70.5, w:10.5, z:5,
+   alt:"Tabouret rond en bois clair à trois pieds", x:76.5, y:70.5, w:10.5, z:5,
    minW:7, maxW:16},
   {cle:"panier-osier", nom:"Le grand panier en osier", prix:16, img:"assets/img-060.webp",
-   alt:"Grand panier en osier entier avec une serviette crème à bord à carreaux bleus, de l’image de la salle de bain", x:88, y:70.5, w:13.5, z:5,
+   alt:"Grand panier en osier entier avec une serviette crème à bord à carreaux bleus", x:88, y:70.5, w:13.5, z:5,
    minW:9, maxW:20},
   {cle:"plante", nom:"La grande plante en pot de terre cuite", prix:10, img:"assets/img-061.webp",
-   alt:"Grande plante verte entière en pot de terre cuite à bord de dentelle, de l’image de la salle de bain", x:7.5, y:64, w:13.5, z:6,
+   alt:"Grande plante verte entière en pot de terre cuite à bord de dentelle", x:7.5, y:64, w:13.5, z:6,
    minW:8, maxW:20},
   {cle:"plante-bleue", nom:"La plante au pot fleuri bleu", prix:8, img:"assets/img-062.webp",
-   alt:"Plante verte entière en pot crème à fleurs bleues, de l’image de la salle de bain", x:94.5, y:73, w:8.5, z:6,
+   alt:"Plante verte entière en pot crème à fleurs bleues", x:94.5, y:73, w:8.5, z:6,
    minW:5.5, maxW:14},
   {cle:"plante-retombante", nom:"La plante retombante de l’étagère", prix:7, img:"assets/img-063.webp",
-   alt:"Plante retombante entière en pot crème posée sur l’étagère, de l’image de la salle de bain", x:14, y:16, w:10.5, z:7, petit:true,
+   alt:"Plante retombante entière en pot crème posée sur l’étagère", x:14, y:16, w:10.5, z:7, petit:true,
    minW:6, maxW:16},
   {cle:"serviettes-pliees", nom:"Les serviettes pliées de l’étagère", prix:6, img:"assets/img-064.webp",
-   alt:"Pile de trois serviettes pliées crème à bandes à carreaux bleus posée sur l’étagère, de l’image de la salle de bain", x:24, y:12, w:9, z:7, petit:true,
+   alt:"Pile de trois serviettes pliées crème à bandes à carreaux bleus posée sur l’étagère", x:24, y:12, w:9, z:7, petit:true,
    minW:5.5, maxW:14},
   {cle:"panier-serviettes", nom:"Le panier de serviettes roulées", prix:8, img:"assets/img-065.webp",
-   alt:"Petit panier en osier entier avec trois serviettes crème roulées, posé sur l’étagère, de l’image de la salle de bain", x:32.5, y:11.8, w:8.5, z:7, petit:true,
+   alt:"Petit panier en osier entier avec trois serviettes crème roulées, posé sur l’étagère", x:32.5, y:11.8, w:8.5, z:7, petit:true,
    minW:5.5, maxW:13},
   {cle:"flacons", nom:"Les flacons du meuble vasque", prix:6, img:"assets/img-066.webp",
-   alt:"Deux flacons entiers, bleu pâle et ambré, à pompes dorées, posés sur le meuble vasque, de l’image de la salle de bain", x:17.5, y:51, w:5, z:7, petit:true,
+   alt:"Deux flacons entiers, bleu pâle et ambré, à pompes dorées, posés sur le meuble vasque", x:17.5, y:51, w:5, z:7, petit:true,
    minW:3.5, maxW:9},
   {cle:"petite-plante", nom:"La petite plante du meuble vasque", prix:5, img:"assets/img-067.webp",
-   alt:"Petite plante verte entière en pot crème posée sur le meuble vasque, de l’image de la salle de bain", x:28, y:51.5, w:5.5, z:7, petit:true,
+   alt:"Petite plante verte entière en pot crème posée sur le meuble vasque", x:28, y:51.5, w:5.5, z:7, petit:true,
    minW:3.5, maxW:9},
   {cle:"savon", nom:"Le savon sur sa coupelle", prix:4, img:"assets/img-068.webp",
-   alt:"Savon ovale vert pâle entier sur sa coupelle crème posée sur le meuble vasque, de l’image de la salle de bain", x:29.8, y:53.7, w:4.5, z:7, petit:true,
+   alt:"Savon ovale vert pâle entier sur sa coupelle crème posée sur le meuble vasque", x:29.8, y:53.7, w:4.5, z:7, petit:true,
    minW:3, maxW:8},
   {cle:"brosse", nom:"La brosse et le pot de coton", prix:5, img:"assets/img-069.webp",
-   alt:"Brosse à cheveux en bois entière et petit pot à carreaux bleus de coton, posés sur le meuble vasque, de l’image de la salle de bain", x:32.2, y:50.8, w:3.8, z:7, petit:true,
+   alt:"Brosse à cheveux en bois entière et petit pot à carreaux bleus de coton, posés sur le meuble vasque", x:32.2, y:50.8, w:3.8, z:7, petit:true,
    minW:2.8, maxW:7},
   {cle:"vase", nom:"Le vase pichet de fleurs", prix:9, img:"assets/img-070.webp",
-   alt:"Pichet crème entier avec de petites fleurs blanches et de la verdure, posé sur le tabouret, de l’image de la salle de bain", x:76.5, y:55.5, w:7.5, z:7, petit:true,
+   alt:"Pichet crème entier avec de petites fleurs blanches et de la verdure, posé sur le tabouret", x:76.5, y:55.5, w:7.5, z:7, petit:true,
    minW:5, maxW:12},
   {cle:"serviettes-bleues", nom:"Les serviettes bleues du tabouret", prix:6, img:"assets/img-071.webp",
-   alt:"Pile de deux serviettes pliées à carreaux bleus sous le tabouret, de l’image de la salle de bain", x:76.5, y:74.5, w:8, z:7, petit:true,
+   alt:"Pile de deux serviettes pliées à carreaux bleus sous le tabouret", x:76.5, y:74.5, w:8, z:7, petit:true,
    minW:5, maxW:13},
   {cle:"plante-fenetre", nom:"La petite plante de la fenêtre", prix:5, img:"assets/img-072.webp",
-   alt:"Petit pot entier de fleurs blanches avec un brin retombant, posé sur le rebord de la fenêtre, de l’image de la salle de bain", x:63.5, y:41.5, w:6, z:7, petit:true,
+   alt:"Petit pot entier de fleurs blanches avec un brin retombant, posé sur le rebord de la fenêtre", x:63.5, y:41.5, w:6, z:7, petit:true,
    minW:4, maxW:10}
 ];
 
 var meublesJardin = [
   {cle:"guirlande", nom:"La guirlande lumineuse", prix:18, img:"assets/img-073.webp",
-   alt:"Guirlande lumineuse entière entre deux poteaux en bois, petites ampoules dorées, de l’image du jardin", x:60, y:35, w:40, z:2,
+   alt:"Guirlande lumineuse entière entre deux poteaux en bois, petites ampoules dorées", x:60, y:35, w:40, z:2,
    minW:24, maxW:58},
   {cle:"serre", nom:"La serre de jardin", prix:75, img:"assets/img-074.webp",
-   alt:"Serre de jardin entière de face, bois clair, toit vitré pointu, porte vitrée et plantes en pots à l’intérieur, base en pierre, de l’image du jardin", x:19, y:42, w:27, z:3,
+   alt:"Serre de jardin entière de face, bois clair, toit vitré pointu, porte vitrée et plantes en pots à l’intérieur, base en pierre", x:19, y:42, w:27, z:3,
    minW:17, maxW:38},
   {cle:"parasol", nom:"Le parasol crème", prix:25, img:"assets/img-075.webp",
-   alt:"Parasol de jardin crème entier à bord festonné, mât en bois et pied, de l’image du jardin", x:52, y:43, w:25, z:3,
+   alt:"Parasol de jardin crème entier à bord festonné, mât en bois et pied", x:52, y:43, w:25, z:3,
    minW:15, maxW:36},
   {cle:"banc", nom:"Le banc de jardin", prix:30, img:"assets/img-076.webp",
-   alt:"Banc de jardin en bois clair entier avec un coussin crème, de l’image du jardin", x:74, y:51, w:19, z:4,
+   alt:"Banc de jardin en bois clair entier avec un coussin crème", x:74, y:51, w:19, z:4,
    minW:12, maxW:28},
   {cle:"piscine", nom:"La piscine", prix:95, img:"assets/img-077.webp",
-   alt:"Petite piscine ovale entière, eau bleu turquoise, bord en pierre crème complet et échelle, de l’image du jardin", x:79, y:66, w:34, z:5,
+   alt:"Petite piscine ovale entière, eau bleu turquoise, bord en pierre crème complet et échelle", x:79, y:66, w:34, z:5,
    minW:22, maxW:46},
   {cle:"table", nom:"La table de jardin", prix:35, img:"assets/img-078.webp",
-   alt:"Table de jardin ronde en bois clair, plateau vide et quatre pieds entiers, de l’image du jardin", x:52, y:58, w:20, z:6,
+   alt:"Table de jardin ronde en bois clair, plateau vide et quatre pieds entiers", x:52, y:58, w:20, z:6,
    minW:13, maxW:30},
   {cle:"chaise-gauche", nom:"La chaise de jardin de gauche", prix:15, img:"assets/img-079.webp",
-   alt:"Chaise de jardin en bois clair entière à dossier à lattes, de l’image du jardin", x:40.5, y:57, w:8.5, z:7,
+   alt:"Chaise de jardin en bois clair entière à dossier à lattes", x:40.5, y:57, w:8.5, z:7,
    minW:5.5, maxW:14},
   {cle:"chaise-droite", nom:"La chaise de jardin de droite", prix:15, img:"assets/img-079.webp",
-   alt:"Chaise de jardin en bois clair entière à dossier à lattes, de l’image du jardin", x:63.5, y:57, w:8.5, z:7,
+   alt:"Chaise de jardin en bois clair entière à dossier à lattes", x:63.5, y:57, w:8.5, z:7,
    minW:5.5, maxW:14},
   {cle:"arrosoir", nom:"L’arrosoir", prix:6, img:"assets/img-080.webp",
-   alt:"Arrosoir en métal gris-bleu entier, anse et long bec, de l’image du jardin", x:30, y:64, w:7, z:8, petit:true,
+   alt:"Arrosoir en métal gris-bleu entier, anse et long bec", x:30, y:64, w:7, z:8, petit:true,
    minW:4.5, maxW:12},
   {cle:"panier", nom:"Le panier en osier", prix:8, img:"assets/img-081.webp",
-   alt:"Panier en osier tressé entier avec ses anses, de l’image du jardin", x:12, y:75, w:9, z:8, petit:true,
+   alt:"Panier en osier tressé entier avec ses anses", x:12, y:75, w:9, z:8, petit:true,
    minW:5.5, maxW:15},
   {cle:"vase", nom:"Le vase de marguerites de la table", prix:7, img:"assets/img-082.webp",
-   alt:"Petit vase en verre entier avec un bouquet de marguerites jaunes et blanches, posé sur la table, de l’image du jardin", x:55.5, y:48.2, w:6, z:8, petit:true,
+   alt:"Petit vase en verre entier avec un bouquet de marguerites jaunes et blanches, posé sur la table", x:55.5, y:48.2, w:6, z:8, petit:true,
    minW:4, maxW:11},
   {cle:"herbes", nom:"Le petit pot d’herbes de la table", prix:5, img:"assets/img-083.webp",
-   alt:"Petit pot crème entier d’herbes vertes posé sur la table, de l’image du jardin", x:48.5, y:48.8, w:5, z:8, petit:true,
+   alt:"Petit pot crème entier d’herbes vertes posé sur la table", x:48.5, y:48.8, w:5, z:8, petit:true,
    minW:3.5, maxW:9},
   {cle:"serviettes", nom:"Les serviettes de piscine", prix:6, img:"assets/img-084.webp",
-   alt:"Serviettes de piscine crème roulées, entières, posées au bord de la piscine, de l’image du jardin", x:86, y:71, w:8.5, z:8, petit:true,
+   alt:"Serviettes de piscine crème roulées, entières, posées au bord de la piscine", x:86, y:71, w:8.5, z:8, petit:true,
    minW:5, maxW:14},
   {cle:"roses", nom:"Le pot de roses", prix:8, img:"assets/img-085.webp",
-   alt:"Pot en terre cuite entier de roses roses et blanches, de l’image du jardin", x:7.5, y:61, w:9.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier de roses roses et blanches", x:7.5, y:61, w:9.5, z:8, petit:true,
    minW:6, maxW:15},
   {cle:"marguerites", nom:"Le pot de marguerites", prix:7, img:"assets/img-086.webp",
-   alt:"Pot en terre cuite entier de marguerites blanches à cœur jaune, de l’image du jardin", x:15.5, y:66, w:8.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier de marguerites blanches à cœur jaune", x:15.5, y:66, w:8.5, z:8, petit:true,
    minW:5.5, maxW:14},
   {cle:"lavande", nom:"Le pot de lavande", prix:7, img:"assets/img-087.webp",
-   alt:"Pot en terre cuite entier de lavande violette, de l’image du jardin", x:36.5, y:58, w:7.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier de lavande violette", x:36.5, y:58, w:7.5, z:8, petit:true,
    minW:5, maxW:13},
   {cle:"geraniums", nom:"Le pot de géraniums rouges", prix:7, img:"assets/img-088.webp",
-   alt:"Pot en terre cuite entier de géraniums rouges doux, de l’image du jardin", x:43, y:64, w:7.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier de géraniums rouges doux", x:43, y:64, w:7.5, z:8, petit:true,
    minW:5, maxW:13},
   {cle:"tournesols", nom:"Le pot de tournesols", prix:9, img:"assets/img-089.webp",
-   alt:"Grand pot en terre cuite entier de tournesols jaunes, de l’image du jardin", x:35, y:47, w:8.5, z:8, petit:true,
+   alt:"Grand pot en terre cuite entier de tournesols jaunes", x:35, y:47, w:8.5, z:8, petit:true,
    minW:5.5, maxW:14},
   {cle:"hortensias", nom:"Le pot d’hortensias bleus", prix:8, img:"assets/img-090.webp",
-   alt:"Pot en terre cuite entier d’hortensias bleus, de l’image du jardin", x:66, y:58.5, w:8.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier d’hortensias bleus", x:66, y:58.5, w:8.5, z:8, petit:true,
    minW:5.5, maxW:14},
   {cle:"jardiniere", nom:"La jardinière fleurie", prix:9, img:"assets/img-091.webp",
-   alt:"Jardinière rectangulaire en bois clair entière, pleine de petites fleurs roses, blanches et rouges, de l’image du jardin", x:25, y:71, w:13, z:8, petit:true,
+   alt:"Jardinière rectangulaire en bois clair entière, pleine de petites fleurs roses, blanches et rouges", x:25, y:71, w:13, z:8, petit:true,
    minW:8, maxW:20},
   {cle:"corbeille", nom:"La corbeille de fleurs", prix:8, img:"assets/img-092.webp",
-   alt:"Corbeille en osier entière pleine de fleurs roses et blanches, de l’image du jardin", x:81.5, y:56, w:9.5, z:8, petit:true,
+   alt:"Corbeille en osier entière pleine de fleurs roses et blanches", x:81.5, y:56, w:9.5, z:8, petit:true,
    minW:6, maxW:15},
   {cle:"fleurs-roses", nom:"Le pot de petites fleurs roses", prix:7, img:"assets/img-093.webp",
-   alt:"Pot en terre cuite entier de petites fleurs roses, de l’image du jardin", x:93, y:59, w:7.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier de petites fleurs roses", x:93, y:59, w:7.5, z:8, petit:true,
    minW:5, maxW:13},
   {cle:"petites-blanches", nom:"Le petit pot de fleurs blanches", prix:6, img:"assets/img-094.webp",
-   alt:"Petit pot crème entier de petites fleurs blanches et verdure, de l’image du jardin", x:94.5, y:73, w:7.5, z:8, petit:true,
+   alt:"Petit pot crème entier de petites fleurs blanches et verdure", x:94.5, y:73, w:7.5, z:8, petit:true,
    minW:5, maxW:13},
   
   {cle:"hiver-sapin", nom:"Le sapin enneigé", prix:0,kit:"hiver", img:"assets/img-095.webp",
@@ -866,73 +864,73 @@ var meublesJardin = [
 
 var meublesFacade = [
   {cle:"grimpante-roses", nom:"La plante grimpante aux roses roses", prix:10, img:"assets/img-102.webp",
-   alt:"Plante grimpante entière de roses roses et feuilles vertes, de l’image de la façade", x:21.5, y:56.5, w:8.5, z:2,
+   alt:"Plante grimpante entière de roses roses et feuilles vertes", x:21.5, y:56.5, w:8.5, z:2,
    minW:5.5, maxW:13, yMin:50, yMax:80},
   {cle:"grimpante-blanches", nom:"La plante grimpante aux roses blanches", prix:10, img:"assets/img-103.webp",
-   alt:"Plante grimpante entière de roses blanches et feuilles vertes, de l’image de la façade", x:78.5, y:56, w:8.5, z:2,
+   alt:"Plante grimpante entière de roses blanches et feuilles vertes", x:78.5, y:56, w:8.5, z:2,
    minW:5.5, maxW:13, yMin:50, yMax:80},
   {cle:"guirlande", nom:"La guirlande lumineuse douce", prix:12, img:"assets/img-104.webp",
-   alt:"Guirlande lumineuse entière, fil fin arqué, petites ampoules dorées et petites feuilles vertes, de l’image de la façade", x:50, y:44, w:34, z:3,
+   alt:"Guirlande lumineuse entière, fil fin arqué, petites ampoules dorées et petites feuilles vertes", x:50, y:44, w:34, z:3,
    minW:22, maxW:48, yMin:36, yMax:58},
   {cle:"jardiniere-haute-gauche", nom:"La jardinière de la fenêtre du haut, à gauche", prix:9, img:"assets/img-105.webp",
-   alt:"Jardinière de fenêtre entière débordant de marguerites blanches et de verdure retombante, de l’image de la façade", x:36.5, y:38, w:12.5, z:3,
+   alt:"Jardinière de fenêtre entière débordant de marguerites blanches et de verdure retombante", x:36.5, y:38, w:12.5, z:3,
    minW:8, maxW:19, yMin:34, yMax:66},
   {cle:"jardiniere-haute-droite", nom:"La jardinière de la fenêtre du haut, à droite", prix:9, img:"assets/img-105.webp",
-   alt:"Jardinière de fenêtre entière débordant de marguerites blanches et de verdure retombante, de l’image de la façade", x:61.5, y:38, w:12.5, z:3,
+   alt:"Jardinière de fenêtre entière débordant de marguerites blanches et de verdure retombante", x:61.5, y:38, w:12.5, z:3,
    minW:8, maxW:19, yMin:34, yMax:66},
   {cle:"jardiniere-basse-gauche", nom:"La jardinière de la fenêtre du bas, à gauche", prix:9, img:"assets/img-106.webp",
-   alt:"Jardinière de fenêtre entière débordant de roses roses et rouges et de marguerites blanches retombantes, de l’image de la façade", x:36, y:60.5, w:13, z:3,
+   alt:"Jardinière de fenêtre entière débordant de roses roses et rouges et de marguerites blanches retombantes", x:36, y:60.5, w:13, z:3,
    minW:8, maxW:19, yMin:40, yMax:72},
   {cle:"jardiniere-basse-droite", nom:"La jardinière de la fenêtre du bas, à droite", prix:9, img:"assets/img-106.webp",
-   alt:"Jardinière de fenêtre entière débordant de roses roses et rouges et de marguerites blanches retombantes, de l’image de la façade", x:63.5, y:60.5, w:13, z:3,
+   alt:"Jardinière de fenêtre entière débordant de roses roses et rouges et de marguerites blanches retombantes", x:63.5, y:60.5, w:13, z:3,
    minW:8, maxW:19, yMin:40, yMax:72},
   {cle:"banc", nom:"Le banc en bois", prix:30, img:"assets/img-107.webp",
-   alt:"Banc en bois clair entier avec un coussin vert sauge, un coussin crème et un plaid crème drapé, de l’image de la façade", x:66.5, y:67, w:15.5, z:4,
+   alt:"Banc en bois clair entier avec un coussin vert sauge, un coussin crème et un plaid crème drapé", x:66.5, y:67, w:15.5, z:4,
    minW:10, maxW:24, yMin:58, yMax:90},
   {cle:"lanterne", nom:"La lanterne murale", prix:8, img:"assets/img-108.webp",
-   alt:"Petite lanterne murale noire et dorée entière allumée, à côté de la porte, de l’image de la façade", x:56.7, y:52, w:2.6, z:5,
+   alt:"Petite lanterne murale noire et dorée entière allumée, à côté de la porte", x:56.7, y:52, w:2.6, z:5,
    minW:1.8, maxW:4.5, yMin:38, yMax:64},
   {cle:"lavande-gauche", nom:"Le pot de lavande de gauche", prix:7, img:"assets/img-109.webp",
-   alt:"Pot en terre cuite entier de lavande violette, de l’image de la façade", x:13.5, y:67, w:5.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier de lavande violette", x:13.5, y:67, w:5.5, z:8, petit:true,
    minW:3.5, maxW:9, yMin:54, yMax:94},
   {cle:"hortensias-gauche", nom:"Le pot d’hortensias bleus de gauche", prix:8, img:"assets/img-110.webp",
-   alt:"Pot en terre cuite entier d’hortensias bleus, de l’image de la façade", x:17.5, y:67.5, w:6.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier d’hortensias bleus", x:17.5, y:67.5, w:6.5, z:8, petit:true,
    minW:4, maxW:11, yMin:54, yMax:94},
   {cle:"geraniums-gauche", nom:"Le pot de géraniums rouges de gauche", prix:7, img:"assets/img-111.webp",
-   alt:"Pot en terre cuite entier de géraniums rouges doux, de l’image de la façade", x:20.5, y:65.5, w:6, z:8, petit:true,
+   alt:"Pot en terre cuite entier de géraniums rouges doux", x:20.5, y:65.5, w:6, z:8, petit:true,
    minW:4, maxW:10, yMin:54, yMax:94},
   {cle:"roses-gauche", nom:"Le pot de roses de gauche", prix:8, img:"assets/img-112.webp",
-   alt:"Pot en terre cuite entier de roses roses, de l’image de la façade", x:24.5, y:67.5, w:6.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier de roses roses", x:24.5, y:67.5, w:6.5, z:8, petit:true,
    minW:4, maxW:11, yMin:54, yMax:94},
   {cle:"arrosoir", nom:"L’arrosoir vert sauge", prix:6, img:"assets/img-113.webp",
-   alt:"Arrosoir en métal vert sauge entier, anse et long bec, de l’image de la façade", x:28.5, y:70, w:6, z:8, petit:true,
+   alt:"Arrosoir en métal vert sauge entier, anse et long bec", x:28.5, y:70, w:6, z:8, petit:true,
    minW:4, maxW:10, yMin:56, yMax:94},
   {cle:"panier", nom:"Le panier de fleurs blanches", prix:8, img:"assets/img-114.webp",
-   alt:"Panier en osier tressé entier avec son anse, rempli de petites fleurs blanches, de l’image de la façade", x:33.5, y:69.5, w:6.5, z:8, petit:true,
+   alt:"Panier en osier tressé entier avec son anse, rempli de petites fleurs blanches", x:33.5, y:69.5, w:6.5, z:8, petit:true,
    minW:4, maxW:11, yMin:56, yMax:94},
   {cle:"roses-porte", nom:"Le pot de roses près de la porte", prix:8, img:"assets/img-112.webp",
-   alt:"Pot en terre cuite entier de roses roses, de l’image de la façade", x:41, y:68, w:6.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier de roses roses", x:41, y:68, w:6.5, z:8, petit:true,
    minW:4, maxW:11, yMin:54, yMax:94},
   {cle:"marguerites-porte", nom:"Le petit pot de marguerites près de la porte", prix:6, img:"assets/img-115.webp",
-   alt:"Petit pot en terre cuite entier de marguerites blanches, de l’image de la façade", x:44.5, y:69.5, w:4.5, z:8, petit:true,
+   alt:"Petit pot en terre cuite entier de marguerites blanches", x:44.5, y:69.5, w:4.5, z:8, petit:true,
    minW:3, maxW:8, yMin:54, yMax:94},
   {cle:"hortensias-porte", nom:"Le pot d’hortensias bleus près de la porte", prix:8, img:"assets/img-110.webp",
-   alt:"Pot en terre cuite entier d’hortensias bleus, de l’image de la façade", x:57, y:67, w:7, z:8, petit:true,
+   alt:"Pot en terre cuite entier d’hortensias bleus", x:57, y:67, w:7, z:8, petit:true,
    minW:4.5, maxW:11, yMin:54, yMax:94},
   {cle:"marguerites-banc", nom:"Le petit pot de marguerites près du banc", prix:6, img:"assets/img-115.webp",
-   alt:"Petit pot en terre cuite entier de marguerites blanches, de l’image de la façade", x:74.5, y:70, w:4.5, z:8, petit:true,
+   alt:"Petit pot en terre cuite entier de marguerites blanches", x:74.5, y:70, w:4.5, z:8, petit:true,
    minW:3, maxW:8, yMin:54, yMax:94},
   {cle:"lavande-droite", nom:"Le pot de lavande de droite", prix:7, img:"assets/img-109.webp",
-   alt:"Pot en terre cuite entier de lavande violette, de l’image de la façade", x:77.5, y:67.5, w:5.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier de lavande violette", x:77.5, y:67.5, w:5.5, z:8, petit:true,
    minW:3.5, maxW:9, yMin:54, yMax:94},
   {cle:"roses-droite", nom:"Le pot de roses de droite", prix:8, img:"assets/img-112.webp",
-   alt:"Pot en terre cuite entier de roses roses, de l’image de la façade", x:81, y:67.5, w:6.5, z:8, petit:true,
+   alt:"Pot en terre cuite entier de roses roses", x:81, y:67.5, w:6.5, z:8, petit:true,
    minW:4, maxW:11, yMin:54, yMax:94},
   {cle:"geraniums-droite", nom:"Le pot de géraniums rouges de droite", prix:7, img:"assets/img-111.webp",
-   alt:"Pot en terre cuite entier de géraniums rouges doux, de l’image de la façade", x:84.5, y:65.5, w:6, z:8, petit:true,
+   alt:"Pot en terre cuite entier de géraniums rouges doux", x:84.5, y:65.5, w:6, z:8, petit:true,
    minW:4, maxW:10, yMin:54, yMax:94},
   {cle:"lampe", nom:"La lampe de jardin", prix:10, img:"assets/img-116.webp",
-   alt:"Lampe de jardin noire entière sur pied fin, lanterne vitrée dorée allumée, de l’image de la façade", x:88, y:71, w:3, z:8, petit:true,
+   alt:"Lampe de jardin noire entière sur pied fin, lanterne vitrée dorée allumée", x:88, y:71, w:3, z:8, petit:true,
    minW:2, maxW:5, yMin:58, yMax:92},
   
   {cle:"hiver-sapin", nom:"Le sapin enneigé", prix:0,kit:"hiver", img:"assets/img-095.webp",
@@ -1162,7 +1160,7 @@ function majBullesMeuble(){
   }
   bulle("Ranger", "ranger",
     m.kit === "hiver"
-      ? "Ranger " + m.nom + " " + pieces[pieceActuelle].horsDe + " ; il reste dans ton kit d’hiver, 0 € d’économies de la maison en jeu"
+      ? "Ranger " + m.nom + " " + pieces[pieceActuelle].horsDe + " ; il reste dans ton kit d’hiver"
       : m.cadeau
       ? "Ranger " + m.nom
       : "Ranger " + m.nom + " " + pieces[pieceActuelle].horsDe + " et récupérer " + euros(m.prix) + " en entier",
@@ -1390,7 +1388,7 @@ function rendrePiece(){
       stage.appendChild(img);
     } else {
       stage.innerHTML = "<div class='a-venir'><div><div class='coeur'>❤</div>" +
-        "<p>Cette pièce attend tes économies pour prendre vie, un meuble à la fois, comme dans ton application.</p></div></div>";
+        "<p>Cette pièce attend tes économies, un meuble à la fois ❤</p></div></div>";
     }
     visuel.appendChild(stage);
     creerChat(stage);
@@ -1423,8 +1421,7 @@ var objets = [
 
 function rendreMaison(){
   document.getElementById("maison-sous").textContent =
-    "Que tu arrêtes le tabac, le vapotage ou l’alcool, c’est la même maison qui se meuble avec tes économies. Ici, " +
-    donnees[actuel].nom.toLowerCase() + " au jour " + jourActuel(actuel) + " : " + euros(ecoNette(actuel)) + " d’économies.";
+    donnees[actuel].nom + " au jour " + jourActuel(actuel) + " : " + euros(ecoNette(actuel)) + " d’économies pour ta maison ❤";
   var reste = ecoNette(actuel) - depense;
   var estMeublable = !!pieces[pieceActuelle].meublable;
   document.getElementById("meubler-titre").textContent = estMeublable
@@ -1437,24 +1434,15 @@ function rendreMaison(){
   document.getElementById("modele-bain").hidden = pieceActuelle !== "bain";
   document.getElementById("modele-jardin").hidden = pieceActuelle !== "jardin";
   document.getElementById("reste-texte").innerHTML =
-    "Il te reste <strong>" + euros(Math.max(0, reste)) + "</strong> d’économies encore disponibles pour ta maison. " +
-    (estMeublable
-      ? "Poser un meuble déduit son prix de ce montant ; le ranger te rembourse son prix en entier, et ce montant remonte aussitôt. Tes économies totales depuis le départ, elles, ne changent pas. Tu peux donc tout essayer, un meuble après l’autre, sans perdre d’argent."
-      : "Les prix sont en euros de la maison, comme dans ton application.");
+    "Il te reste <strong>" + euros(Math.max(0, reste)) + "</strong> pour ta maison. Ranger un meuble te rembourse son prix ❤";
   var avisRemboursement = document.getElementById("remboursement-texte");
   if (estMeublable && dernierRemboursement){
     avisRemboursement.hidden = false;
     avisRemboursement.textContent = dernierRemboursement.genre === "cadeau"
       ? dernierRemboursement.nom + " rangé ❤"
       : dernierRemboursement.prix === 0
-      ? dernierRemboursement.nom + " rangé ❤ Il reste dans ton kit d’hiver : " +
-        "0 € d’économies de la maison en jeu, tes " + euros(Math.max(0, reste)) +
-        " disponibles n’ont pas changé" +
-        (kitHiverDebloque ? ", et tu peux le reposer quand tu veux depuis le menu « ❄️ Kit d’hiver », en haut de la boutique, sans repayer."
-          : ". Pour le reposer, débloque le kit d’hiver dans le menu « ❄️ Kit d’hiver », en haut de la boutique.")
-      : dernierRemboursement.nom + " rangé : " + euros(dernierRemboursement.prix) +
-        " remboursés ❤ Il te reste maintenant " + euros(Math.max(0, reste)) +
-        " disponibles, pour le reposer ou essayer un autre meuble.";
+      ? dernierRemboursement.nom + " rangé ❤ Il reste dans ton kit d’hiver, tes économies n’ont pas changé."
+      : dernierRemboursement.nom + " rangé : " + euros(dernierRemboursement.prix) + " remboursés ❤";
   } else {
     avisRemboursement.hidden = true;
   }
@@ -1512,13 +1500,11 @@ function rendreMaison(){
         bouton.setAttribute("aria-label", pieces[pieceActuelle].poserDans + " : " + m.nom + ", gratuit");
         bouton.addEventListener("click", function(){ poserMeuble(m, e); });
       } else if (estHiver && e.pose){
-        prix.textContent = pieces[pieceActuelle].dans + " ❤ — inclus dans le kit d’hiver, " +
-          "0 € d’économies de la maison. Le ranger ne change pas tes économies, il reste dans ton kit." +
-          (kitHiverDebloque ? "" : " Déjà posé, il reste chez toi ; si tu le ranges, il faudra débloquer le kit pour le reposer.");
-        bouton.textContent = "Ranger cet objet du kit (0 € d’économies)";
+        prix.textContent = pieces[pieceActuelle].dans + " ❤ — inclus dans le kit d’hiver.";
+        bouton.textContent = "Ranger";
         bouton.className = "ranger-carte";
         bouton.setAttribute("aria-label", "Ranger " + m.nom + " " + pieces[pieceActuelle].horsDe +
-          " ; il reste dans ton kit d’hiver, 0 € d’économies de la maison en jeu");
+          " ; il reste dans ton kit d’hiver");
         bouton.addEventListener("click", function(){ rangerMeuble(m.cle); });
       } else if (estHiver && !kitHiverDebloque){
         prix.textContent = "🔒 Dans le kit d’hiver — 2,99 € une seule fois, jardin et façade.";
@@ -1526,26 +1512,25 @@ function rendreMaison(){
         bouton.disabled = true;
         bouton.setAttribute("aria-label", m.nom + " : dans le kit d’hiver, 2,99 € une seule fois, jardin et façade");
       } else if (estHiver){
-        prix.textContent = "Dans ton kit d’hiver ❤ — pose-le où tu veux, range-le et repose-le quand tu veux.";
+        prix.textContent = "Dans ton kit d’hiver ❤";
         bouton.textContent = pieces[pieceActuelle].poserDans + " — inclus dans le kit";
         bouton.setAttribute("aria-label", pieces[pieceActuelle].poserDans + " : " + m.nom +
-          ", inclus dans le kit d’hiver, 0 € d’économies de la maison");
+          ", inclus dans le kit d’hiver");
         bouton.addEventListener("click", function(){ poserMeuble(m, e); });
       } else if (e.pose){
-        prix.textContent = pieces[pieceActuelle].dans + " ❤ — range-le et ses " +
-          euros(m.prix) + " te seront remboursés en entier.";
+        prix.textContent = pieces[pieceActuelle].dans + " ❤";
         
-        bouton.textContent = "Ranger ce meuble, remboursé " + euros(m.prix);
+        bouton.textContent = "Ranger";
         bouton.className = "ranger-carte";
         bouton.setAttribute("aria-label", "Ranger " + m.nom + " " + pieces[pieceActuelle].horsDe + " et récupérer " + euros(m.prix));
         bouton.addEventListener("click", function(){ rangerMeuble(m.cle); });
       } else if (m.prix <= reste){
-        prix.textContent = euros(m.prix) + " d’économies, déduits quand tu le poses";
+        prix.textContent = euros(m.prix) + " d’économies";
         bouton.textContent = pieces[pieceActuelle].poserDans + " — " + euros(m.prix);
         bouton.setAttribute("aria-label", pieces[pieceActuelle].poserDans + " : " + m.nom + ", pour " + euros(m.prix));
         bouton.addEventListener("click", function(){ poserMeuble(m, e); });
       } else {
-        prix.textContent = euros(m.prix) + " d’économies, déduits quand tu le poses";
+        prix.textContent = euros(m.prix) + " d’économies";
         bouton.textContent = "Bientôt, en continuant"; bouton.disabled = true;
       }
       carte.appendChild(nom);
@@ -1629,10 +1614,10 @@ function rendreMaison(){
       var actions = document.createElement("div");
       actions.className = "kit-hiver-actions";
       if (!kitHiverDebloque){
-        var btnEssai = document.createElement("button");
-        btnEssai.type = "button"; btnEssai.className = "btn-kit-essai";
-        btnEssai.textContent = "Kit d’hiver bientôt disponible ❤"; btnEssai.disabled = true;
-        btnEssai.addEventListener("click", function(){
+        var btnKit = document.createElement("button");
+        btnKit.type = "button"; btnKit.className = "btn-kit-hiver";
+        btnKit.textContent = "Kit d’hiver bientôt disponible ❤"; btnKit.disabled = true;
+        btnKit.addEventListener("click", function(){
           kitHiverDebloque = true; kitHiverOuvert = true;
           kitHiverMessage = {genre: "bravo", texte: "Kit d’hiver débloqué, jardin et façade ❤ Pose tes objets enneigés où tu veux."};
           dernierRemboursement = null;
@@ -1640,7 +1625,7 @@ function rendreMaison(){
           var sec = document.getElementById("kit-hiver");
           if (sec) sec.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
         });
-        actions.appendChild(btnEssai);
+        actions.appendChild(btnKit);
         corps.appendChild(actions);
       } else {
         var btnReverrouiller = document.createElement("button");
@@ -2050,7 +2035,7 @@ function proposerImport(brut){
     sauvegardeEnAttente = null;
     document.getElementById("sauvegarde-confirmation").hidden = true;
     messageSauvegarde("tendre", "Ce fichier n’a pas été importé, sans jugement ❤",
-      "Il ne ressemble pas à une sauvegarde de Ma petite maison, donc rien n’a changé : ta maison actuelle est toujours là, intacte. Choisis le fichier exporté depuis « Exporter ma sauvegarde ».");
+      "Rien n’a changé, ta maison est toujours là ❤");
     return;
   }
   sauvegardeEnAttente = candidate;
@@ -2069,7 +2054,7 @@ function proposerImportTexte(texte){
     sauvegardeEnAttente = null;
     document.getElementById("sauvegarde-confirmation").hidden = true;
     messageSauvegarde("tendre", "Ce texte n’a pas été importé, sans jugement ❤",
-      "Il ne ressemble pas à une sauvegarde de Ma petite maison, donc rien n’a changé : ta maison actuelle est toujours là, intacte.");
+      "Rien n’a changé, ta maison est toujours là ❤");
     return;
   }
   proposerImport(brut);
@@ -2094,13 +2079,11 @@ document.getElementById("btn-exporter-sauvegarde").addEventListener("click", fun
     lien.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
     messageSauvegarde("bravo", "Sauvegarde exportée ❤",
-      "Le fichier « " + nomFichier + " » contient ta progression, tes " +
-      poses.total + " meuble" + (poses.total > 1 ? "s" : "") + " posé" +
-      (poses.total > 1 ? "s" : "") + ", ton petit chat, tes départs, tes envies et tes écarts. Garde-le chez toi, comme un papier personnel. Si le téléchargement ne démarre pas sur ton téléphone, le même texte t’attend dans « Comment ça marche ? », juste en dessous.");
+      "Garde-le chez toi ❤");
   } catch (e) {
-    document.getElementById("sauvegarde-secours").open = true;
+    document.getElementById("sauvegarde-copie").open = true;
     messageSauvegarde("tendre", "Le fichier n’a pas pu démarrer ici ❤",
-      "Pas de panique, rien n’est perdu : ta sauvegarde est écrite dans « Comment ça marche ? », ouvert juste en dessous. Copie-la et garde-la dans tes notes.");
+      "Rien n’est perdu ❤ Copie ta sauvegarde ci-dessous et garde-la dans tes notes.");
   }
 });
 document.getElementById("btn-importer-sauvegarde").addEventListener("click", function(){
@@ -2114,7 +2097,7 @@ document.getElementById("fichier-sauvegarde").addEventListener("change", functio
   lecteur.onload = function(){ proposerImportTexte(String(lecteur.result || "")); };
   lecteur.onerror = function(){
     messageSauvegarde("tendre", "Ce fichier n’a pas pu être lu ❤",
-      "Rien n’a changé : ta maison actuelle est toujours là, intacte. Réessaie doucement, ou colle le texte de la sauvegarde dans le secours ci-dessous.");
+      "Rien n’a changé, ta maison est toujours là ❤ Réessaie doucement.");
   };
   lecteur.readAsText(fichier);
 });
@@ -2129,13 +2112,13 @@ document.getElementById("btn-importer-oui").addEventListener("click", function()
     "Départs, envies, écarts, " + poses.total + " meuble" +
     (poses.total > 1 ? "s" : "") + " posé" + (poses.total > 1 ? "s" : "") +
     " pièce par pièce" + (chat.present ? " et ton petit chat" : "") +
-    " : tout est revenu comme dans le fichier. La sauvegarde automatique a déjà repris le relais.");
+    " : ta maison est retrouvée ❤");
 });
 document.getElementById("btn-importer-non").addEventListener("click", function(){
   sauvegardeEnAttente = null;
   document.getElementById("sauvegarde-confirmation").hidden = true;
   messageSauvegarde("bravo", "Très bien, on ne touche à rien ❤",
-    "Ta maison actuelle est gardée telle quelle. Tu pourras importer une sauvegarde plus tard, seulement si tu le souhaites.");
+    "Ta maison actuelle est gardée telle quelle ❤");
 });
 document.getElementById("btn-copier-sauvegarde").addEventListener("click", function(){
   sauvegarderAuto(true);
@@ -2143,7 +2126,7 @@ document.getElementById("btn-copier-sauvegarde").addEventListener("click", funct
   zone.value = JSON.stringify(construireSauvegarde(), null, 2);
   function copieReussie(){
     messageSauvegarde("bravo", "Sauvegarde copiée ❤",
-      "Colle-la dans tes notes ou un message à toi-même, et garde-la comme un papier personnel : elle contient tes dates de départ, tes envies et tes écarts.");
+      "Garde-la dans tes notes ❤");
   }
   if (navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(zone.value).then(copieReussie, function(){
@@ -2161,7 +2144,7 @@ document.getElementById("btn-importer-texte").addEventListener("click", function
   var texte = document.getElementById("texte-sauvegarde").value.trim();
   if (!texte){
     messageSauvegarde("tendre", "Il n’y a encore rien à importer ❤",
-      "Colle d’abord le texte d’une sauvegarde dans la grande case, puis touche à nouveau « Importer le texte collé ». Rien n’a changé.");
+      "Colle d’abord le texte d’une sauvegarde ❤");
     return;
   }
   proposerImportTexte(texte);
