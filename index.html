@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ma petite maison sans addiction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+<div class="contribution contribution-haut">
+  <button type="button" class="btn-contribution" id="btn-contribution" aria-expanded="false" aria-controls="contribution-mot">☕ Soutenir le projet</button>
+  <p class="contribution-doux">Un petit coup de pouce, seulement si tu en as envie.</p>
+  <div class="contribution-mot" id="contribution-mot" hidden>
+    <strong>Merci du fond du cœur ❤</strong>
+    <p>Si Ma petite maison t’aide un peu, tu peux laisser une contribution libre, du montant que tu veux, pour aider le projet à continuer. Sans pression, sans jugement : ta maison reste la tienne, que tu donnes ou non.</p>
+      <p><a href="https://www.paypal.com/donate/?business=CL3A8GP9U3PNU&amp;no_recurring=0&amp;item_name=Si+cette+petite+maison+vous+pla%C3%AEt%2C+vous+pouvez+m%27aider+%C3%A0+la+faire+grandir+gr%C3%A2ce+%C3%A0+un+petit+don.+Merci+du+fond+du+c%C5%93ur+&amp;currency_code=EUR" target="_blank" rel="noopener">☕ Soutenir avec PayPal, montant libre</a></p>
+  </div>
+</div>
+
+<nav class="etapes" aria-label="Étapes">
+  <button type="button" data-aller="ecran1" aria-current="step"><span class="num">1</span>Accueil</button>
+  <button type="button" data-aller="ecran2"><span class="num">2</span>Mon départ</button>
+  <button type="button" data-aller="ecran3"><span class="num">3</span>Compteur</button>
+  <button type="button" data-aller="ecran4"><span class="num">4</span>Ma maison</button>
+</nav>
+
+
+<section class="ecran actif" id="ecran1">
+  <div class="accueil">
+    <div>
+      <span class="pastille">Bienvenue chez toi ❤</span>
+      <h1>Ma petite maison sans addiction</h1>
+      <p class="phrase">Ici, pas de jugement, pas de retour à zéro.</p>
+      <p class="intro">Une envie traversée, c’est une petite victoire — et tes économies meublent ta maison, un pas à la fois.</p>
+    </div>
+    <figure class="photo">
+      <img loading="lazy" decoding="async" src="assets/img-001.webp" alt="Aquarelle d’une maison campagnarde crème, volets vert sauge, porte dorée, fleurs et petit chat roux et crème devant la porte">
+      <figcaption>Ton petit chat t’attend devant la porte dorée.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="choix-titre">Je veux arrêter…</h2>
+  <p class="choix-sous">Choisis ton chemin : une page pour chacun, et tu pourras comparer les trois quand tu veux.</p>
+  <div class="cartes">
+    <button type="button" class="carte-choix c-tabac" data-choix="tabac">
+      <span class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15Z"/><path d="M5 19c3-6 7-10 12-12"/></svg></span>
+      <span><span class="carte-nom">Tabac</span><p>Tes cigarettes évitées deviennent des économies pour ta maison.</p></span>
+      <span class="aller" aria-hidden="true"><span class="aller-texte">Voir mon départ </span>→</span>
+    </button>
+    <button type="button" class="carte-choix c-vape" data-choix="vape">
+      <span class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h13a3 3 0 1 1-3 3"/><path d="M4 16h6a2.5 2.5 0 1 1-2.5 2.5"/></svg></span>
+      <span><span class="carte-nom">Vapotage</span><p>Flacons, résistances, piles… tout compte, en douceur.</p></span>
+      <span class="aller" aria-hidden="true"><span class="aller-texte">Voir mon départ </span>→</span>
+    </button>
+    <button type="button" class="carte-choix c-alcool" data-choix="alcool">
+      <span class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20Z"/></svg></span>
+      <span><span class="carte-nom">Alcool</span><p>Un jour sans boire à la fois, sans culpabiliser.</p><span class="badge-janvier">Défi de janvier, en douceur</span></span>
+      <span class="aller" aria-hidden="true"><span class="aller-texte">Voir mon départ </span>→</span>
+    </button>
+  </div>
+
+  <button type="button" class="vers-maison" data-aller="ecran4">Voir ma maison ❤</button>
+
+
+  <button type="button" class="sauvegarde-accueil" id="btn-sauvegarde-accueil" data-aller="ecran2">💾 <span class="sauvegarde-statut-texte">Ta progression est sauvegardée automatiquement, sans compte.</span></button>
+
+  <div class="aide-accueil" aria-labelledby="aide-titre">
+    <h2 id="aide-titre">Besoin d’aide ? Tu n’es pas seule ❤</h2>
+    <p>Des personnes bienveillantes peuvent t’écouter et te conseiller, sans jugement. Un simple appel, quand tu en as envie.</p>
+    <div class="aide-numeros">
+      <div class="aide-carte aide-tabac">
+        <h3>Tabac Info Service</h3>
+        <p>Du lundi au samedi, de 8 h à 20 h.<br>Service gratuit + prix d’un appel.<br>Aussi pour le vapotage et la nicotine.</p>
+        <a class="aide-tel" href="tel:3989" aria-label="Appeler Tabac Info Service au 39 89">39 89</a>
+      </div>
+      <div class="aide-carte aide-alcool">
+        <h3>Alcool Info Service</h3>
+        <p>De 8 h à 2 h, 7 jours sur 7.<br>Anonyme et gratuit, appel non surtaxé.</p>
+        <a class="aide-tel" href="tel:+33980980930" aria-label="Appeler Alcool Info Service au 0 980 980 930">0 980 980 930</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="ecran" id="ecran2">
+  <button type="button" class="retour" data-aller="ecran1">← Revenir à l’accueil</button>
+  <div class="entete">
+    <h2 id="depart-titre">Mon départ</h2>
+    <p id="depart-sous"></p>
+  </div>
+  <div class="onglets" role="group" aria-label="Comparer les trois départs">
+    <button type="button" data-onglet="tabac">Tabac</button>
+    <button type="button" data-onglet="vape">Vapotage</button>
+    <button type="button" data-onglet="alcool">Alcool</button>
+  </div>
+
+  <div class="depart">
+    <div class="panneau">
+      <h3 id="form-titre"></h3>
+      <p class="aide">Change la date ou l’heure : tout se recalcule aussitôt, jours, économies et évités, en douceur.</p>
+      <div id="depart-quand"></div>
+      <div id="champs"></div>
+      <div class="mot-doux" id="mot-medecin" hidden>
+        <strong>Un mot doux, sans jugement.</strong><br>
+        Si tu bois beaucoup tous les jours, demande l’avis d’un médecin avant d’arrêter d’un coup, c’est plus sûr. Tu n’es pas seule.
+      </div>
+    </div>
+
+    <div class="panneau rythme">
+      <h3>Tes économies avanceraient…</h3>
+      <p class="aide" id="rythme-note"></p>
+      <div class="ligne"><span class="quoi">Par jour</span><span class="combien" id="par-jour"></span></div>
+      <div class="ligne"><span class="quoi">Par semaine</span><span class="combien" id="par-semaine"></span></div>
+      <div class="ligne"><span class="quoi">Par mois</span><span class="combien" id="par-mois"></span></div>
+      <div class="jour12">
+        <span id="jour12-label">Depuis ton départ, déjà</span>
+        <span class="gros" id="jour12-montant"></span>
+        <span>pour meubler ta maison</span>
+      </div>
+      <div class="detail" id="detail-couts" hidden>
+        <h3 id="detail-couts-titre">Le détail : mine de rien, ça monte</h3>
+        <div class="lignes" id="couts-lignes"></div>
+        <p class="frise-legende" id="detail-couts-note">La vapoteuse et le chargeur sont comptés une seule fois, dès le départ. Les piles sont réparties sur les mois entre deux changements.</p>
+      </div>
+      <p class="note" id="rythme-texte"></p>
+    </div>
+  </div>
+
+  <div class="panneau sauvegarde-panneau" id="sauvegarde-panneau">
+    <h3>💾 Ta sauvegarde</h3>
+    <p class="sauvegarde-intro">Ta progression est sauvegardée automatiquement, sans compte.</p>
+    <div class="sauvegarde-boutons">
+      <button type="button" class="btn-exporter" id="btn-exporter-sauvegarde">Exporter ma sauvegarde</button>
+      <button type="button" class="btn-importer" id="btn-importer-sauvegarde">Importer une sauvegarde</button>
+    </div>
+    <input type="file" id="fichier-sauvegarde" accept=".json,application/json" hidden
+      aria-label="Choisir le fichier de sauvegarde à importer">
+
+    <div class="sauvegarde-confirmation" id="sauvegarde-confirmation" hidden>
+      <strong>On importe cette sauvegarde ?</strong>
+      <p>Elle remplacera ta maison actuelle <em>seulement si tu touches « Oui »</em>. Rien n’est effacé avant ton oui explicite, et tu peux dire non sans rien perdre.</p>
+      <p class="sauvegarde-resume" id="sauvegarde-resume-import"></p>
+      <div class="sauvegarde-choix">
+        <button type="button" class="btn-importer-oui" id="btn-importer-oui">Oui, importer cette sauvegarde</button>
+        <button type="button" class="btn-importer-non" id="btn-importer-non">Non, garder ma maison actuelle</button>
+      </div>
+    </div>
+
+    <div class="sauvegarde-message" id="sauvegarde-message" aria-live="polite"></div>
+
+    <details class="sauvegarde-details" id="sauvegarde-secours">
+      <summary>Comment ça marche ?</summary>
+      <p class="sauvegarde-texte" aria-live="polite">💾 <span class="sauvegarde-statut-texte">Ta progression est sauvegardée automatiquement, sans compte.</span></p>
+      <p class="sauvegarde-texte">Ta maison est sauvegardée automatiquement, sans compte ❤ Pour la garder avec toi ou changer de téléphone, exporte ta sauvegarde et garde le fichier chez toi, puis importe-le ici quand tu veux. Rien n’est envoyé ailleurs.</p>
+      <p class="sauvegarde-texte">Si le fichier est compliqué sur ton téléphone, tu peux aussi copier le texte de ta sauvegarde et le garder dans tes notes.</p>
+      <textarea class="sauvegarde-texte-sauvegarde" id="texte-sauvegarde"
+        aria-label="Texte de la sauvegarde, à copier ou à coller"
+        placeholder="Après « Exporter », le texte de ta sauvegarde apparaît ici. Ou colle ici une sauvegarde copiée avant, puis touche « Importer le texte collé »."></textarea>
+      <div class="sauvegarde-secours-boutons">
+        <button type="button" id="btn-copier-sauvegarde">Copier ma sauvegarde</button>
+        <button type="button" id="btn-importer-texte">Importer le texte collé</button>
+      </div>
+    </details>
+  </div>
+
+  <button type="button" class="grand-bouton" id="btn-voir-compteur" data-aller="ecran3">Voir mon compteur →</button>
+</section>
+
+
+<section class="ecran" id="ecran3">
+  <button type="button" class="retour" data-aller="ecran1">← Revenir à l’accueil</button>
+  <div class="entete">
+    <h2>Ton compteur</h2>
+    <p>Une page pour chaque chemin — <strong>tabac</strong>, <strong>vapotage</strong> et <strong>alcool</strong> — chacun avec ses propres calculs, en douceur. La maison, elle, reste la même.</p>
+  </div>
+  <div class="onglets" role="group" aria-label="Comparer les trois compteurs">
+    <button type="button" data-onglet="tabac">Tabac</button>
+    <button type="button" data-onglet="vape">Vapotage</button>
+    <button type="button" data-onglet="alcool">Alcool</button>
+  </div>
+
+  <div class="compteur-haut">
+    <div class="panneau">
+      <div class="jour-geant">
+        <div class="jour" id="jour-geant">Jour 12</div>
+        <div class="sans" id="temps-sans"></div>
+      </div>
+      <div class="economies">
+        <div class="montant" id="eco-montant"></div>
+        <div class="libelle" id="eco-libelle">d’économies pour ta maison</div>
+      </div>
+      <div class="chiffres" id="chiffres-simples">
+        <div class="chiffre"><div class="valeur" id="ch-evites"></div><div class="libelle" id="ch-evites-lib"></div></div>
+        <div class="chiffre"><div class="valeur" id="ch-envies">23</div><div class="libelle">envies traversées</div></div>
+        <div class="chiffre"><div class="valeur" id="ch-affilee">11 jours</div><div class="libelle">jours d’affilée</div></div>
+      </div>
+
+      <div id="detail-tabac" hidden>
+        <p class="derniere">Dernière cigarette notée : <strong id="derniere-tabac">lundi 14 décembre 2026 à 11 h 05</strong> <span></span></p>
+
+        <div class="aide-carte aide-tabac aide-compteur">
+          <h3>Besoin d’aide ? Tu n’es pas seule ❤</h3>
+          <p><strong>Tabac Info Service</strong> — du lundi au samedi, de 8 h à 20 h.<br>Service gratuit + prix d’un appel.</p>
+          <a class="aide-tel" href="tel:3989" aria-label="Appeler Tabac Info Service au 39 89">39 89</a>
+        </div>
+
+        <div class="detail">
+          <h3>Aujourd’hui, en douceur</h3>
+          <div class="mini">
+            <div class="chiffre"><div class="valeur" id="t-evites-jour"></div><div class="libelle">cigarettes évitées aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="t-argent-jour"></div><div class="libelle">d’argent gagné aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="t-fumees-jour">0</div><div class="libelle" id="t-fumees-lib">cigarette fumée aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="t-envies-jour">1</div><div class="libelle">envie traversée aujourd’hui</div></div>
+          </div>
+        </div>
+
+        <div class="detail">
+          <h3>Depuis le départ</h3>
+          <div class="lignes">
+            <div class="ligne"><span class="quoi">Cigarettes évitées</span><span class="combien" id="t-evites-total"></span></div>
+            <div class="ligne"><span class="quoi">Jours sans fumer</span><span class="combien" id="t-jours-sans">12 jours</span></div>
+            <div class="ligne"><span class="quoi">Envies traversées</span><span class="combien" id="t-envies-total"></span></div>
+            <div class="ligne"><span class="quoi">Jours d’affilée</span><span class="combien" id="t-jours-affilee">11 jours</span></div>
+            <div class="ligne"><span class="quoi">Économies depuis le départ</span><span class="combien" id="t-eco-total"></span></div>
+            <div class="ligne"><span class="quoi" id="t-deduction-lib">Déduit pour les cigarettes fumées</span><span class="combien" id="t-deduction"></span></div>
+            <div class="ligne"><span class="quoi">Déjà placées dans ta maison</span><span class="combien" id="t-eco-maison"></span></div>
+            <div class="ligne dispo"><span class="quoi">Encore disponibles pour meubler</span><span class="combien" id="t-eco-dispo"></span></div>
+          </div>
+          <details class="explication">
+            <summary>Comment ça marche ?</summary>
+            <p class="frise-legende">Si tu fumes une cigarette, ce jour ne compte pas comme un jour sans fumer : tes jours sans fumer baissent de 1 ce jour-là (un seul jour, même si tu fumes plusieurs cigarettes), les jours d’avant restent. Tes <strong>jours d’affilée</strong>, eux, repartent à zéro le jour de l’écart, et demain on recommence au jour 1 : c’est juste les jours de suite sans craquer. Ton total de jours sans fumer, tes économies et ta maison, eux, ne repartent jamais de zéro. On continue ensemble, sans jugement.</p>
+          </details>
+        </div>
+
+        <div class="detail">
+          <h3>Ta journée, heure par heure</h3>
+          <div class="frise" id="frise" role="img" aria-label="Frise de la journée : heures déjà traversées jusqu’à 15 heures, heure en cours en doré, envie traversée vers 10 heures"></div>
+          <div class="frise-heures"><span style="left:0">0 h</span><span style="left:25%">6 h</span><span style="left:50%">12 h</span><span style="left:64%">15 h</span><span style="left:75%">18 h</span><span style="left:100%">23 h</span></div>
+          <p class="frise-legende"><span class="pastille-leg" style="background:var(--sauge)"></span>heures traversées<span class="pastille-leg" style="background:var(--dore)"></span>heure en cours<span class="pastille-leg" style="background:var(--terra);border-radius:50%"></span>envie traversée</p>
+        </div>
+      </div>
+
+      <div id="detail-vape" hidden>
+        <p class="derniere">Dernière bouffée notée : <strong id="derniere-vape">lundi 14 décembre 2026 à 11 h 05</strong> <span></span></p>
+
+        <div class="aide-carte aide-tabac aide-compteur">
+          <h3>Besoin d’aide ? Tu n’es pas seule ❤</h3>
+          <p><strong>Tabac Info Service</strong> — du lundi au samedi, de 8 h à 20 h.<br>Service gratuit + prix d’un appel. Aussi pour le vapotage et la nicotine.</p>
+          <a class="aide-tel" href="tel:3989" aria-label="Appeler Tabac Info Service au 39 89">39 89</a>
+        </div>
+
+        <div class="detail">
+          <h3>Aujourd’hui, en douceur</h3>
+          <div class="mini">
+            <div class="chiffre"><div class="valeur" id="v-evites-jour"></div><div class="libelle">flacon évité aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="v-argent-jour"></div><div class="libelle">d’argent gagné aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="v-vapotages-jour">0</div><div class="libelle" id="v-vapotages-lib">vapotage aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="v-envies-jour">1</div><div class="libelle">envie traversée aujourd’hui</div></div>
+          </div>
+        </div>
+
+        <div class="detail">
+          <h3>Depuis le départ</h3>
+          <div class="lignes">
+            <div class="ligne"><span class="quoi">Flacons évités</span><span class="combien" id="v-evites-total"></span></div>
+            <div class="ligne"><span class="quoi">Jours sans vapoter</span><span class="combien" id="v-jours-sans">12 jours</span></div>
+            <div class="ligne"><span class="quoi">Envies traversées</span><span class="combien" id="v-envies-total"></span></div>
+            <div class="ligne"><span class="quoi">Jours d’affilée</span><span class="combien" id="v-jours-affilee">11 jours</span></div>
+            <div class="ligne"><span class="quoi">Vapoteuse évitée, une seule fois</span><span class="combien" id="v-cout-vapoteuse"></span></div>
+            <div class="ligne"><span class="quoi">Chargeur évité, une seule fois</span><span class="combien" id="v-cout-chargeur"></span></div>
+            <div class="ligne"><span class="quoi">Coûts uniques évités dès le départ</span><span class="combien" id="v-couts-uniques"></span></div>
+            <div class="ligne"><span class="quoi">Recharges / flacons évités</span><span class="combien" id="v-cout-flacons"></span></div>
+            <div class="ligne"><span class="quoi">Résistances évitées</span><span class="combien" id="v-cout-resistances"></span></div>
+            <div class="ligne"><span class="quoi" id="v-cout-piles-lib">Piles ou accus évités</span><span class="combien" id="v-cout-piles"></span></div>
+            <div class="ligne"><span class="quoi">Économies depuis le départ</span><span class="combien" id="v-eco-total"></span></div>
+            <div class="ligne"><span class="quoi" id="v-deduction-lib"></span><span class="combien" id="v-deduction"></span></div>
+            <div class="ligne"><span class="quoi">Déjà placées dans ta maison</span><span class="combien" id="v-eco-maison"></span></div>
+            <div class="ligne dispo"><span class="quoi">Encore disponibles pour meubler</span><span class="combien" id="v-eco-dispo"></span></div>
+          </div>
+          <details class="explication">
+            <summary>Comment ça marche ?</summary>
+            <p class="frise-legende">La vapoteuse et le chargeur sont comptés une seule fois, dès le départ : c’est le coup de pouce de départ. Ensuite, flacons, résistances et piles avancent plus lentement que le tabac, et c’est normal : chaque euro compte pareil dans ta maison. « Aujourd’hui » ne compte que la part du jour des flacons, résistances et piles. Et si tu vapotes, on déduit seulement une journée de vapotage, pas un flacon entier, et ce jour ne compte pas comme un jour sans vapoter : tes jours sans vapoter baissent de 1 ce jour-là (un seul jour, même si tu vapotes plusieurs fois), les jours d’avant restent. Tes <strong>jours d’affilée</strong>, eux, repartent à zéro le jour de l’écart, et demain on recommence au jour 1 : c’est juste les jours de suite sans craquer. Ton total de jours sans vapoter, tes économies et ta maison, eux, ne repartent jamais de zéro. On continue ensemble, sans jugement.</p>
+          </details>
+        </div>
+
+        <div class="detail">
+          <h3>Ta journée, heure par heure</h3>
+          <div class="frise" id="frise-vape" role="img" aria-label="Frise de la journée : heures déjà traversées jusqu’à 15 heures, heure en cours en doré, envie traversée vers 10 heures"></div>
+          <div class="frise-heures"><span style="left:0">0 h</span><span style="left:25%">6 h</span><span style="left:50%">12 h</span><span style="left:64%">15 h</span><span style="left:75%">18 h</span><span style="left:100%">23 h</span></div>
+          <p class="frise-legende"><span class="pastille-leg" style="background:var(--sauge)"></span>heures traversées<span class="pastille-leg" style="background:var(--dore)"></span>heure en cours<span class="pastille-leg" style="background:var(--terra);border-radius:50%"></span>envie traversée</p>
+        </div>
+      </div>
+
+      <div id="detail-alcool" hidden>
+        <p class="derniere">Dernier verre noté : <strong id="derniere-alcool">lundi 14 décembre 2026 à 11 h 05</strong> <span></span></p>
+
+        <div class="mot-doux">
+          <strong>Un mot doux, sans jugement.</strong><br>
+          Si tu bois beaucoup tous les jours, demande l’avis d’un médecin avant d’arrêter d’un coup, c’est plus sûr. Tu n’es pas seule.
+        </div>
+
+        <div class="aide-carte aide-alcool aide-compteur">
+          <h3>Besoin d’aide ? Tu n’es pas seule ❤</h3>
+          <p><strong>Alcool Info Service</strong> — de 8 h à 2 h, 7 jours sur 7.<br>Anonyme et gratuit, appel non surtaxé.</p>
+          <a class="aide-tel" href="tel:+33980980930" aria-label="Appeler Alcool Info Service au 0 980 980 930">0 980 980 930</a>
+        </div>
+
+        <div class="janvier">
+          <strong>Défi de janvier :</strong> un mois sans alcool, du 1er au 31 janvier, en douceur, sans jugement ni culpabilisation. Un écart n’annule rien : on continue, un jour à la fois.
+        </div>
+
+        <div class="detail">
+          <h3>Aujourd’hui, en douceur</h3>
+          <div class="mini">
+            <div class="chiffre"><div class="valeur" id="a-evites-jour"></div><div class="libelle">verre évité aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="a-argent-jour"></div><div class="libelle">d’argent gagné aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="a-bus-jour">0</div><div class="libelle" id="a-bus-lib">verre bu aujourd’hui</div></div>
+            <div class="chiffre"><div class="valeur" id="a-envies-jour">1</div><div class="libelle">envie traversée aujourd’hui</div></div>
+          </div>
+        </div>
+
+        <div class="detail">
+          <h3>Depuis le départ</h3>
+          <div class="lignes">
+            <div class="ligne"><span class="quoi">Verres évités</span><span class="combien" id="a-evites-total"></span></div>
+            <div class="ligne"><span class="quoi">Jours sans boire</span><span class="combien" id="a-jours-sans">12 jours</span></div>
+            <div class="ligne"><span class="quoi">Jours d’affilée</span><span class="combien" id="a-jours-affilee">11 jours</span></div>
+            <div class="ligne"><span class="quoi">Envies traversées</span><span class="combien" id="a-envies-total"></span></div>
+            <div class="ligne"><span class="quoi" id="a-prix-verre-lib">Prix d’un verre</span><span class="combien" id="a-prix-verre"></span></div>
+            <div class="ligne"><span class="quoi">Ce qui avance chaque semaine</span><span class="combien" id="a-par-semaine"></span></div>
+            <div class="ligne"><span class="quoi">Ce qui avance chaque mois</span><span class="combien" id="a-par-mois"></span></div>
+            <div class="ligne"><span class="quoi">Économies depuis le départ</span><span class="combien" id="a-eco-total"></span></div>
+            <div class="ligne"><span class="quoi" id="a-deduction-lib"></span><span class="combien" id="a-deduction"></span></div>
+            <div class="ligne"><span class="quoi">Déjà placées dans ta maison</span><span class="combien" id="a-eco-maison"></span></div>
+            <div class="ligne dispo"><span class="quoi">Encore disponibles pour meubler</span><span class="combien" id="a-eco-dispo"></span></div>
+          </div>
+          <details class="explication">
+            <summary>Comment ça marche ?</summary>
+            <p class="frise-legende">Le prix d’un verre, c’est le prix de la bouteille divisé par le nombre de verres dans la bouteille. Les économies avancent au rythme des verres de la semaine, doucement et régulièrement. Et si tu bois un verre, ce jour ne compte pas comme un jour sans boire : les jours sans boire baissent de 1 ce jour-là, les jours d’avant restent. Tes <strong>jours d’affilée</strong>, eux, repartent à zéro le jour de l’écart, et demain on recommence au jour 1 : c’est juste les jours de suite sans craquer. Ton total de jours sans boire, tes économies et ta maison, eux, ne repartent jamais de zéro. On continue ensemble, sans jugement.</p>
+          </details>
+        </div>
+
+        <div class="detail">
+          <h3>Ta journée, heure par heure</h3>
+          <div class="frise" id="frise-alcool" role="img" aria-label="Frise de la journée : heures déjà traversées jusqu’à 15 heures, heure en cours en doré, envie traversée vers 10 heures"></div>
+          <div class="frise-heures"><span style="left:0">0 h</span><span style="left:25%">6 h</span><span style="left:50%">12 h</span><span style="left:64%">15 h</span><span style="left:75%">18 h</span><span style="left:100%">23 h</span></div>
+          <p class="frise-legende"><span class="pastille-leg" style="background:var(--sauge)"></span>heures traversées<span class="pastille-leg" style="background:var(--dore)"></span>heure en cours<span class="pastille-leg" style="background:var(--terra);border-radius:50%"></span>envie traversée</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-maison" data-aller="ecran4">Voir ma maison</button>
+        <button type="button" class="btn-sos" id="btn-sos">SOS envie</button>
+        <button type="button" class="btn-envie" id="btn-envie">J’ai traversé une envie</button>
+        <button type="button" class="btn-craque" id="btn-craque">J’ai craqué, sans jugement</button>
+      </div>
+
+      <div class="sos" id="sos" aria-live="polite">
+        <div class="cercle">respire…</div>
+        <p>Une envie, c’est une vague : elle monte, puis elle redescend, souvent en quelques minutes. Respire avec le cercle, bois un verre d’eau, sors prendre l’air. Tu n’es pas seule.</p>
+        <button type="button" class="fermer" id="sos-fermer">La vague est passée, je l’ai traversée</button>
+      </div>
+
+      <div class="message" id="message" aria-live="polite"></div>
+    </div>
+
+    <div class="panneau compare">
+      <h3 id="compare-titre">Trois rythmes, en douceur</h3>
+      <p class="aide" id="compare-aide">Avec les dates choisies dans « Mon départ ». Le tabac avance vite ; le vapotage reçoit le coup de pouce unique de la vapoteuse et du chargeur évités, puis avance plus doucement — chaque euro meuble la même maison.</p>
+      <div id="barres"></div>
+      <p class="note">C’est pour ça que chaque départ a ses propres calculs : on ne compte pas des flacons comme des cigarettes, ni des verres comme des paquets.</p>
+      <button type="button" class="bouton-doux" data-aller="ecran2">Revoir les calculs de départ</button>
+    </div>
+  </div>
+</section>
+
+
+<section class="ecran" id="ecran4">
+  <button type="button" class="retour" data-aller="ecran3">← Revenir au compteur</button>
+  <div class="entete">
+    <h2>Ta maison, la même pour toutes</h2>
+    <p id="maison-sous"></p>
+  </div>
+
+  <div class="pieces" role="group" aria-label="Les pièces de la maison">
+    <button type="button" class="p-facade" data-piece="facade">Façade</button>
+    <button type="button" class="p-salon" data-piece="salon">Salon</button>
+    <button type="button" class="p-chambre" data-piece="chambre">Chambre</button>
+    <button type="button" class="p-cuisine" data-piece="cuisine">Cuisine</button>
+    <button type="button" class="p-bain" data-piece="bain">Salle de bain</button>
+    <button type="button" class="p-jardin" data-piece="jardin">Jardin</button>
+  </div>
+
+  <div class="scene">
+    <div id="scene-visuel"></div>
+    <button type="button" class="btn-plein-ecran btn-sortir-plein-ecran"
+      aria-label="Sortir du plein écran et revenir à la maison">✕ Sortir</button>
+    <div class="legende">
+      <h3 id="scene-titre"></h3>
+      <button type="button" class="chat" id="btn-chat" aria-pressed="false"
+        aria-label="Faire apparaître ton petit chat gratuit dans cette pièce">🐱 Ton petit chat</button>
+    </div>
+  </div>
+  <details class="explication scene-explication" id="scene-explication">
+    <summary>Comment ça marche ?</summary>
+    <p class="frise-legende" id="scene-texte"></p>
+  </details>
+  <p class="sauvegarde-mini" aria-live="polite">💾 <span class="sauvegarde-statut-texte">Ta progression est sauvegardée automatiquement, sans compte.</span></p>
+
+  <div class="panneau meubler">
+    <h3 id="meubler-titre">Meubler avec tes économies</h3>
+    <details class="modele" id="modele-facade" hidden>
+      <summary>Voir la façade comme sur l’image</summary>
+      <img loading="lazy" decoding="async" src="assets/img-002.webp" alt="Le devant de la maison aménagé comme sur l’image : maison crème au toit terracotta, volets vert sauge, porte dorée simple sans couronne, jardinières fleuries aux quatre fenêtres, plantes grimpantes de roses, guirlande lumineuse, banc en bois avec coussins et plaid, lanterne murale, lampe de jardin, arrosoir, panier et pots de fleurs partout, roses, marguerites, lavande, géraniums rouges et hortensias bleus, sur la grande pelouse vide et le chemin de pierres">
+      <p>Ce sont ces objets-là, et aussi toutes les fleurs en pots, découpés de l’image, que tu peux poser un par un devant la maison vide, avec tes économies.</p>
+    </details>
+    <details class="modele" id="modele-salon" hidden>
+      <summary>Voir le salon comme sur l’image</summary>
+      <img loading="lazy" decoding="async" src="assets/img-003.webp" alt="Le salon meublé comme sur l’image : canapé vert, bibliothèque, tapis, lampadaire, tableau, panier et petit chat endormi sur le tapis">
+      <p>Ce sont ces meubles-là, découpés de l’image, que tu peux poser un par un dans la pièce vide, avec tes économies.</p>
+    </details>
+    <details class="modele" id="modele-chambre" hidden>
+      <summary>Voir la chambre comme sur l’image</summary>
+      <img loading="lazy" decoding="async" src="assets/img-004.webp" alt="La chambre meublée comme sur l’image : lit douillet crème aux coussins vert sauge et terracotta, rideaux rouges à carreaux, deux tables et lampes de chevet, tableau, armoire en bois clair entière, tapis fleuri, panier en osier et plante">
+      <p>Ce sont ces meubles-là, découpés de l’image, que tu peux poser un par un dans la pièce vide, avec tes économies.</p>
+    </details>
+    <details class="modele" id="modele-cuisine" hidden>
+      <summary>Voir la cuisine comme sur l’image</summary>
+      <img loading="lazy" decoding="async" src="assets/img-005.webp" alt="La cuisine meublée comme sur l’image : rideaux jaunes pétants à carreaux, comptoir vert sauge avec évier, réfrigérateur crème entier à gauche, placard haut entier à droite, étagères avec bols, pichets et bocaux, petits objets sur le plan de travail, table en bois, deux chaises, vase de fleurs, suspension dorée, tableaux, panier et plante">
+      <p>Ce sont ces meubles-là, et aussi les petits objets des étagères et du plan de travail, découpés de l’image, que tu peux poser un par un dans la pièce vide, avec tes économies.</p>
+    </details>
+    <details class="modele" id="modele-bain" hidden>
+      <summary>Voir la salle de bain comme sur l’image</summary>
+      <img loading="lazy" decoding="async" src="assets/img-006.webp" alt="La salle de bain meublée comme sur l’image : rideaux bleu doux à carreaux, baignoire blanche aux pieds dorés, meuble vasque en bois clair, miroir rond doré, étagère avec serviettes et panier, petits objets sur le meuble vasque, porte-serviettes, tabouret avec vase, panier en osier, plantes, tableau et tapis de bain">
+      <p>Ce sont ces meubles-là, et aussi les petits objets de l’étagère et du meuble vasque, découpés de l’image, que tu peux poser un par un dans la pièce vide, avec tes économies.</p>
+    </details>
+    <details class="modele" id="modele-jardin" hidden>
+      <summary>Voir le jardin comme sur l’image</summary>
+      <img loading="lazy" decoding="async" src="assets/img-007.webp" alt="Le jardin aménagé comme sur l’image : serre de face à gauche, piscine à droite, table de jardin, deux chaises, parasol crème, banc, guirlande lumineuse, arrosoir, panier et pots de fleurs partout, roses, marguerites, lavande, géraniums rouges, tournesols, hortensias bleus, jardinière et corbeille de fleurs, sur une grande pelouse vide au premier plan">
+      <p>Ce sont ces objets-là, et aussi toutes les fleurs en pots, découpés de l’image, que tu peux poser un par un dans le jardin vide, avec tes économies.</p>
+    </details>
+    <p class="reste" id="reste-texte"></p>
+    <p class="remboursement" id="remboursement-texte" aria-live="polite" hidden></p>
+    <div class="objets" id="objets"></div>
+  </div>
+
+  <button type="button" class="bouton-doux" data-aller="ecran1">Choisir une autre addiction</button>
+</section>
+
+<p class="pied">Ma petite maison, un pas à la fois. <span class="coeur">❤</span></p>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
