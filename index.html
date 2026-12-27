@@ -149,7 +149,7 @@
       <div id="champs"></div>
       <div class="mot-doux" id="mot-medecin" hidden>
         <strong>Un mot doux, sans jugement.</strong><br>
-        Si tu bois beaucoup tous les jours, demande l’avis d’un médecin avant d’arrêter d’un coup, c’est plus sûr. Tu n’es pas seule.
+        Si ta consommation est importante, demande l’avis d’un médecin avant d’arrêter d’un coup : l’arrêt brutal peut être dangereux. Tu n’es pas seule. Alcool Info Service : 0 980 980 930.
       </div>
     </div>
 
@@ -239,6 +239,22 @@
         <div class="chiffre"><div class="valeur" id="ch-envies">0</div><div class="libelle">envies traversées</div></div>
         <div class="chiffre"><div class="valeur" id="ch-affilee">0 jour</div><div class="libelle">jours d’affilée</div></div>
       </div>
+
+      <div class="bulle-cap" id="bulle-cap" role="status" aria-live="polite" hidden>
+        <span class="bulle-cap-icone" aria-hidden="true">🌿</span>
+        <div class="bulle-cap-texte">
+          <strong id="bulle-cap-titre"></strong>
+          <p id="bulle-cap-message"></p>
+        </div>
+        <button type="button" class="bulle-cap-fermer" id="bulle-cap-fermer" aria-label="Fermer ce petit mot">×</button>
+      </div>
+
+      <details class="explication bienfaits" id="bienfaits">
+        <summary><span>🌿 Les bienfaits, à ton rythme</span><span class="bienfaits-prochain" id="bienfaits-prochain"></span></summary>
+        <p class="bienfaits-intro" id="bienfaits-intro"></p>
+        <ol class="bienfaits-frise" id="bienfaits-frise"></ol>
+        <p class="bienfaits-source" id="bienfaits-source"></p>
+      </details>
 
       <div id="detail-tabac" hidden>
         <p class="derniere">Dernière cigarette notée : <strong id="derniere-tabac">aujourd’hui</strong> <span></span></p>
@@ -341,7 +357,7 @@
 
         <div class="mot-doux">
           <strong>Un mot doux, sans jugement.</strong><br>
-          Si tu bois beaucoup tous les jours, demande l’avis d’un médecin avant d’arrêter d’un coup, c’est plus sûr. Tu n’es pas seule.
+          Si ta consommation est importante, demande l’avis d’un médecin avant d’arrêter d’un coup : l’arrêt brutal peut être dangereux. Tu n’es pas seule. Alcool Info Service : 0 980 980 930.
         </div>
 
         <div class="aide-carte aide-alcool aide-compteur">

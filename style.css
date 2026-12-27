@@ -794,3 +794,49 @@ body.plein-ecran-ouvert{overflow:hidden}
 .install-manuelle{color:var(--doux); max-width:34em}
 .bouton-ouvrir{display:inline-block; margin-top:14px; font-weight:800; color:var(--terra); font-size:17.5px}
 .pied a{color:var(--sauge-fonce); font-weight:700}
+
+/* Bienfaits et bulle de cap, en douceur */
+.bulle-cap{position:relative;display:flex;gap:12px;align-items:flex-start;margin-top:16px;
+  background:var(--sauge-pale);border:2.5px solid var(--vert-vif);border-radius:22px;
+  padding:16px 52px 16px 17px;box-shadow:var(--ombre);animation:arrive .3s ease}
+.bulle-cap[hidden]{display:none}
+.bulle-cap::after{content:"";position:absolute;left:42px;bottom:-11px;width:20px;height:20px;
+  background:var(--sauge-pale);border-right:2.5px solid var(--vert-vif);
+  border-bottom:2.5px solid var(--vert-vif);transform:rotate(45deg)}
+.bulle-cap-icone{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+  border-radius:50%;background:var(--carte);font-size:22px}
+.bulle-cap-texte{min-width:0}
+.bulle-cap-texte strong{display:block;font-family:"Lora",Georgia,serif;font-size:20px;
+  line-height:1.25;color:var(--sauge-fonce)}
+.bulle-cap-texte p{margin:4px 0 0;font-size:15.5px;line-height:1.5}
+.bulle-cap-fermer{position:absolute;top:8px;right:8px;width:44px;height:44px;min-height:44px;
+  border:none;border-radius:50%;background:transparent;color:var(--sauge-fonce);
+  font-size:28px;font-weight:800;line-height:1}
+.bulle-cap-fermer:hover{background:var(--carte)}
+.bienfaits{margin-top:18px}
+.bienfaits summary{gap:8px}
+.bienfaits-prochain{margin-left:auto;color:var(--doux);font-size:13.5px;font-weight:700;text-align:right}
+.bienfaits-intro{color:var(--doux);font-size:15px;line-height:1.55;margin:12px 4px 4px}
+.bienfaits-frise{list-style:none;margin:8px 0 0;padding:0 0 0 4px;position:relative}
+.bienfaits-frise::before{content:"";position:absolute;left:19px;top:18px;bottom:18px;
+  width:3px;border-radius:999px;background:var(--bord)}
+.bienfait-cap{position:relative;display:grid;grid-template-columns:34px 1fr;gap:12px;
+  padding:10px 4px 10px 0;align-items:start}
+.bienfait-point{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;
+  border-radius:50%;border:2.5px solid var(--bord);background:var(--carte);
+  color:var(--doux);font-weight:900;font-size:16px}
+.bienfait-cap.atteint .bienfait-point{background:var(--vert-vif);border-color:var(--vert-vif);color:#fffdf7}
+.bienfait-cap.prochain .bienfait-point{background:var(--dore-pale);border-color:var(--dore);color:var(--encre)}
+.bienfait-quand{display:block;font-family:"Lora",Georgia,serif;font-size:18px;font-weight:700;line-height:1.25}
+.bienfait-cap.atteint .bienfait-quand{color:var(--sauge-fonce)}
+.bienfait-texte{display:block;color:var(--doux);font-size:15px;line-height:1.5;margin-top:2px}
+.bienfait-etat{display:inline-block;margin-top:5px;border-radius:999px;padding:2px 9px;
+  background:var(--creme2);color:var(--doux);font-size:12.5px;font-weight:800}
+.bienfait-cap.atteint .bienfait-etat{background:var(--sauge-pale);color:var(--sauge-fonce)}
+.bienfait-cap.prochain .bienfait-etat{background:var(--dore-pale);color:var(--encre)}
+.bienfaits-source{color:var(--doux);font-size:13.5px;line-height:1.55;margin:12px 4px 2px}
+.bienfaits-source a{color:var(--sauge-fonce);font-weight:800}
+@media (max-width:420px){
+  .bulle-cap{padding-right:48px}
+  .bienfaits-prochain{display:none}
+}

@@ -87,6 +87,9 @@ var joursEcartPasses = {tabac: 0, vape: 0, alcool: 0};
 var fumeesAujourdhui = 0;
 var vapotagesAujourdhui = 0;
 var verresBusAujourdhui = 0;
+var capsBienfaitsVus = {tabac: [], vape: [], alcool: []};
+var capsBienfaitsMaxMinutes = {tabac: 0, vape: 0, alcool: 0};
+var bulleCapAffichee = null;
 
 var departs = {
   tabac: departMaintenant(),
@@ -132,6 +135,150 @@ function dateTexte(k){
   var jour = new Intl.DateTimeFormat("fr-FR", {weekday:"long", day:"numeric", month:"long", year:"numeric"}).format(d);
   var mm = d.getMinutes() < 10 ? "0" + d.getMinutes() : "" + d.getMinutes();
   return jour + " à " + d.getHours() + " h " + mm;
+}
+
+var bienfaits = {
+  tabac: {
+    intro: "Les bienfaits, à ton rythme ❤ Chaque cap passé reste dans ta frise, même après un écart : sans jugement, sans retour à zéro.",
+    sourceTexte: "Repères de Tabac Info Service. Une envie traversée à la fois, ta maison grandit avec tes économies. Tabac Info Service : 39 89, du lundi au samedi, de 8 h à 20 h.",
+    sourceLibelle: "Voir les bienfaits sur Tabac Info Service",
+    sourceUrl: "https://www.tabac-info-service.fr/questions-reponses/04_questions-mises-en-ligne/bienfaits-de-l-arret-de-fumer2",
+    caps: [
+      {id:"20-minutes", minutes:20, quand:"20 minutes", texte:"Dans les 20 minutes qui suivent l’arrêt du tabac, ton rythme cardiaque et ta pression sanguine diminuent."},
+      {id:"12-heures", minutes:12 * 60, quand:"12 heures", texte:"Dans les 12 heures suivantes, ton taux sanguin de monoxyde de carbone redevient normal."},
+      {id:"2-semaines", minutes:14 * 1440, quand:"2 à 12 semaines", texte:"Au bout de 2 à 12 semaines, ta circulation s’améliore et ta fonction pulmonaire augmente."},
+      {id:"1-mois", minutes:30 * 1440, quand:"1 à 9 mois", texte:"Dans les 1 à 9 mois, la toux et l’essoufflement diminuent."},
+      {id:"1-an", minutes:365 * 1440, quand:"1 an", texte:"Dans l’année, ton risque de cardiopathie coronarienne diminue de près de moitié."},
+      {id:"5-ans", minutes:5 * 365 * 1440, quand:"5 à 15 ans", texte:"Dans les 5 à 15 ans, ton risque d’accident vasculaire cérébral redevient le même que pour un non-fumeur."},
+      {id:"10-ans", minutes:10 * 365 * 1440, quand:"10 ans", texte:"Dans les 10 ans, ton risque de cancer du poumon tombe à près de la moitié de celui d’un fumeur, et ton risque de cancer de la bouche, de la gorge, de l’œsophage, de la vessie, du col de l’utérus et du pancréas diminue."},
+      {id:"15-ans", minutes:15 * 365 * 1440, quand:"15 ans", texte:"Dans les 15 ans, ton risque de cardiopathie coronarienne redevient le même que pour un non-fumeur."}
+    ]
+  },
+  vape: {
+    intro: "Des repères doux, à ton rythme ❤ On manque encore de recul sur tous les effets du vapotage : ces caps ne sont pas des promesses de santé, mais des pas qui comptent, économies et habitudes comprises. Un écart n’efface rien.",
+    sourceTexte: "Santé publique France rappelle le manque de recul et de données robustes sur le vapotage. Pour la nicotine et le vapotage, Tabac Info Service : 39 89, du lundi au samedi, de 8 h à 20 h.",
+    sourceLibelle: "Voir Santé publique France",
+    sourceUrl: "https://www.santepubliquefrance.fr/tabac/sevrage-tabagique-quels-sont-les-traitements-efficaces",
+    caps: [
+      {id:"20-minutes", minutes:20, quand:"20 minutes", texte:"Première petite pause traversée : une envie à la fois, tu desserres doucement le geste automatique."},
+      {id:"24-heures", minutes:1440, quand:"24 heures", texte:"Une journée entière sans vapoter : tes économies commencent à meubler ta maison."},
+      {id:"72-heures", minutes:3 * 1440, quand:"72 heures", texte:"Trois journées traversées : chaque envie passée peut rendre la suivante un peu moins envahissante."},
+      {id:"1-semaine", minutes:7 * 1440, quand:"1 semaine", texte:"Une semaine à ton rythme : flacons, résistances et piles évités commencent à se voir dans ta maison."},
+      {id:"2-semaines", minutes:14 * 1440, quand:"2 semaines", texte:"Deux semaines de petits pas : tu peux remarquer les moments où le geste te manque moins."},
+      {id:"1-mois", minutes:30 * 1440, quand:"1 mois", texte:"Un mois traversé : une belle étape pour tes économies, ta maison et ta confiance."},
+      {id:"3-mois", minutes:90 * 1440, quand:"3 mois", texte:"Trois mois à ton rythme : continue en douceur, avec de l’aide si la nicotine te manque encore."},
+      {id:"6-mois", minutes:180 * 1440, quand:"6 mois", texte:"Six mois de chemin : ta maison garde la trace de tout ce que tu as déjà traversé."},
+      {id:"1-an", minutes:365 * 1440, quand:"1 an", texte:"Un an sans vapoter : un cap immense, un pas à la fois, sans jugement."}
+    ]
+  },
+  alcool: {
+    intro: "Les bienfaits de l’arrêt de l’alcool, à ton rythme ❤ Chaque personne est différente, et un écart n’efface rien. Si ta consommation est importante, demande l’avis d’un médecin avant d’arrêter d’un coup : l’arrêt brutal peut être dangereux. Alcool Info Service : 0 980 980 930, de 8 h à 2 h, 7 jours sur 7, anonyme et gratuit.",
+    sourceTexte: "Une envie traversée à la fois, ta maison grandit avec tes économies. Si ta consommation est importante, demande l’avis d’un médecin avant d’arrêter d’un coup : l’arrêt brutal peut être dangereux. Alcool Info Service : 0 980 980 930, de 8 h à 2 h, 7 jours sur 7, anonyme et gratuit.",
+    sourceLibelle: "Voir les bénéfices sur Alcool Info Service",
+    sourceUrl: "https://www.alcool-info-service.fr/agir-sur-sa-consommation/comment-reduire-votre-consommation/boire-moins-quels-benefices",
+    caps: [
+      {id:"premieres-heures", minutes:60, quand:"Dès les premières heures, pendant 4 à 10 jours", texte:"Dès les premières heures, pendant 4 à 10 jours : possibles symptômes de sevrage, si tu buvais régulièrement."},
+      {id:"4-a-10-jours", minutes:4 * 1440, quand:"4 à 10 jours en moyenne", texte:"4 à 10 jours en moyenne : fatigue et irritabilité, qui ne touchent pas tout le monde."},
+      {id:"25-jours", minutes:25 * 1440, quand:"Environ 25 jours", texte:"Environ 25 jours : les gamma-GT ont diminué de moitié."},
+      {id:"1-mois", minutes:30 * 1440, quand:"Environ un mois", texte:"Environ un mois : certains rythmes du sommeil se recalent ; les bénéfices d’un mois sans alcool sont observables."},
+      {id:"quelques-semaines", minutes:42 * 1440, quand:"Quelques semaines à quelques mois", texte:"Quelques semaines à quelques mois : récupération, au moins partielle, de la mémoire et de la concentration."},
+      {id:"6-mois", minutes:180 * 1440, quand:"Six mois et au-delà", texte:"Six mois et au-delà : le sommeil continue de s’améliorer, parfois jusqu’à deux ans."}
+    ]
+  }
+};
+function majCapsBienfaits(k){
+  if (!departDansFutur(k)){
+    capsBienfaitsMaxMinutes[k] = Math.max(
+      capsBienfaitsMaxMinutes[k] || 0, minutesEcoulees(k));
+  }
+  return capsBienfaitsMaxMinutes[k] || 0;
+}
+function capBienfaitAtteint(k, cap){
+  return majCapsBienfaits(k) >= cap.minutes;
+}
+function prochainCapBienfait(k){
+  var caps = bienfaits[k].caps;
+  for (var i = 0; i < caps.length; i++){
+    if (!capBienfaitAtteint(k, caps[i])) return caps[i];
+  }
+  return null;
+}
+function dernierCapBienfaitNonVu(k){
+  var dernier = null;
+  bienfaits[k].caps.forEach(function(cap){
+    if (capBienfaitAtteint(k, cap) && capsBienfaitsVus[k].indexOf(cap.id) === -1){
+      dernier = cap;
+    }
+  });
+  return dernier;
+}
+function rendreBienfaits(){
+  ["tabac", "vape", "alcool"].forEach(majCapsBienfaits);
+  var infos = bienfaits[actuel];
+  var prochain = prochainCapBienfait(actuel);
+  document.getElementById("bienfaits-prochain").textContent = prochain
+    ? "prochain cap : " + prochain.quand
+    : "tous les caps traversés ❤";
+  document.getElementById("bienfaits-intro").textContent = infos.intro;
+
+  var frise = document.getElementById("bienfaits-frise");
+  frise.innerHTML = "";
+  infos.caps.forEach(function(cap){
+    var atteint = capBienfaitAtteint(actuel, cap);
+    var estProchain = prochain && cap.id === prochain.id;
+    var ligne = document.createElement("li");
+    ligne.className = "bienfait-cap" + (atteint ? " atteint" : estProchain ? " prochain" : "");
+    var point = document.createElement("span");
+    point.className = "bienfait-point";
+    point.setAttribute("aria-hidden", "true");
+    point.textContent = atteint ? "✓" : estProchain ? "•" : "";
+    var corps = document.createElement("span");
+    var quand = document.createElement("span");
+    quand.className = "bienfait-quand";
+    quand.textContent = cap.quand;
+    var texte = document.createElement("span");
+    texte.className = "bienfait-texte";
+    texte.textContent = cap.texte;
+    var etat = document.createElement("span");
+    etat.className = "bienfait-etat";
+    etat.textContent = atteint ? "cap traversé ❤" : estProchain ? "prochain cap" : "à venir, en douceur";
+    corps.appendChild(quand);
+    corps.appendChild(texte);
+    corps.appendChild(etat);
+    ligne.appendChild(point);
+    ligne.appendChild(corps);
+    frise.appendChild(ligne);
+  });
+
+  var source = document.getElementById("bienfaits-source");
+  source.innerHTML = "";
+  source.appendChild(document.createTextNode(infos.sourceTexte + " "));
+  var lien = document.createElement("a");
+  lien.href = infos.sourceUrl;
+  lien.target = "_blank";
+  lien.rel = "noopener noreferrer";
+  lien.textContent = infos.sourceLibelle;
+  source.appendChild(lien);
+  source.appendChild(document.createTextNode("."));
+
+  var bulle = document.getElementById("bulle-cap");
+  var capAmontrer = dernierCapBienfaitNonVu(actuel);
+  if (!capAmontrer){
+    bulle.hidden = true;
+    if (bulleCapAffichee && bulleCapAffichee.chemin === actuel){
+      bulleCapAffichee = null;
+    }
+    return;
+  }
+  if (!bulleCapAffichee || bulleCapAffichee.chemin !== actuel ||
+      bulleCapAffichee.id !== capAmontrer.id){
+    bulleCapAffichee = {chemin: actuel, id: capAmontrer.id};
+    document.getElementById("bulle-cap-titre").textContent =
+      "Bravo, cap des " + capAmontrer.quand + " ❤";
+    document.getElementById("bulle-cap-message").textContent =
+      capAmontrer.texte + " Une envie traversée à la fois, ta maison grandit.";
+  }
+  bulle.hidden = false;
 }
 
 function fractionAujourdhui(k){
@@ -496,6 +643,8 @@ function rendreCompteur(){
     remplirFrise("frise-alcool", enviesPar.alcool.aujourdhui, "alcool");
   }
 
+  rendreBienfaits();
+
   var joursCompare = ["tabac","vape","alcool"].map(function(k){ return jourActuel(k); });
   document.getElementById("compare-titre").textContent =
     (joursCompare[0] === joursCompare[1] && joursCompare[1] === joursCompare[2])
@@ -527,6 +676,26 @@ function message(genre, titre, texte){
   m.className = "message visible " + genre;
   m.innerHTML = "<strong>" + titre + "</strong>" + texte;
 }
+document.getElementById("bulle-cap-fermer").addEventListener("click", function(){
+  if (!bulleCapAffichee) return;
+  var chemin = bulleCapAffichee.chemin;
+  var capFerme = null;
+  bienfaits[chemin].caps.forEach(function(cap){
+    if (cap.id === bulleCapAffichee.id) capFerme = cap;
+  });
+  if (capFerme){
+    bienfaits[chemin].caps.forEach(function(cap){
+      if (cap.minutes <= capFerme.minutes &&
+          capsBienfaitsVus[chemin].indexOf(cap.id) === -1){
+        capsBienfaitsVus[chemin].push(cap.id);
+      }
+    });
+  }
+  bulleCapAffichee = null;
+  document.getElementById("bulle-cap").hidden = true;
+  rendreBienfaits();
+  sauvegarderAuto(true);
+});
 document.getElementById("btn-envie").addEventListener("click", function(){
   enviesPar[actuel].total++; enviesPar[actuel].aujourdhui++; rendreCompteur();
   message("bravo", "Envie traversée, bravo ❤",
@@ -1706,7 +1875,7 @@ function rendreMaison(){
   rendrePiece();
 }
 
-var VERSION_SAUVEGARDE = 3;
+var VERSION_SAUVEGARDE = 4;
 var CLE_SAUVEGARDE = "maPetiteMaisonSansAddictionV2";
 var CLE_SAUVEGARDE_ANCIENNE = "maPetiteMaisonSansAddictionV1";
 var derniereEmpreinteSauvegarde = null;
@@ -1795,6 +1964,8 @@ function construireSauvegarde(){
       jourCompteurs: jourCompteurs,
       deductionsPassees: copieProfonde(deductionsPassees),
       joursEcartPasses: copieProfonde(joursEcartPasses),
+      capsBienfaitsVus: copieProfonde(capsBienfaitsVus),
+      capsBienfaitsMaxMinutes: copieProfonde(capsBienfaitsMaxMinutes),
       pieceActuelle: pieceActuelle,
       etatsParPiece: etats,
       depense: Math.round(depense * 100) / 100,
@@ -1875,7 +2046,10 @@ function resumeCandidate(c){
     "Kit d’hiver : " + (c.kitHiverDebloque
       ? "débloqué, jardin et façade"
       : "verrouillé, 2,99 € une seule fois, jardin et façade"),
-    "Cadeau de la semaine : fauteuil douillet gratuit"
+    "Cadeau de la semaine : fauteuil douillet gratuit",
+    "Caps bienfaits déjà vus : tabac " + c.capsBienfaitsVus.tabac.length +
+      ", vapotage " + c.capsBienfaitsVus.vape.length +
+      ", alcool " + c.capsBienfaitsVus.alcool.length
   ];
   if (c.exporteLe){
     var quand = new Date(c.exporteLe);
@@ -1916,7 +2090,9 @@ function normaliserSauvegarde(brut){
     ecarts: {tabac: 0, vape: 0, alcool: 0},
     pieceActuelle: "salon", etatsParPiece: {},
     chat: {present: false, x: 30}, objetsChoisis: {}, depense: 0,
-    kitHiverDebloque: false
+    kitHiverDebloque: false,
+    capsBienfaitsVus: {tabac: [], vape: [], alcool: []},
+    capsBienfaitsMaxMinutes: {tabac: 0, vape: 0, alcool: 0}
   };
   var actuelBrut = source.actuel || source.addiction || source.chemin;
   if (donnees[actuelBrut]) c.actuel = actuelBrut;
@@ -1979,6 +2155,16 @@ function normaliserSauvegarde(brut){
     if (source.joursEcartPasses) c.joursEcartPasses[k] =
       entierBorne(source.joursEcartPasses[k], 0, 100000, 0);
   });
+  ["tabac","vape","alcool"].forEach(function(k){
+    var capsVusBruts = source.capsBienfaitsVus && Array.isArray(source.capsBienfaitsVus[k])
+      ? source.capsBienfaitsVus[k] : [];
+    c.capsBienfaitsVus[k] = bienfaits[k].caps
+      .filter(function(cap){ return capsVusBruts.indexOf(cap.id) !== -1; })
+      .map(function(cap){ return cap.id; });
+    c.capsBienfaitsMaxMinutes[k] = entierBorne(
+      source.capsBienfaitsMaxMinutes && source.capsBienfaitsMaxMinutes[k],
+      0, 100 * 365 * 1440, 0);
+  });
   var sauvegardeExemple = ["tabac","vape","alcool"].every(function(k){
     return c.departs[k].date === "2026-12-14" && c.departs[k].heure === "11:05" &&
       c.enviesPar[k].total === 23 && c.enviesPar[k].aujourdhui === 1;
@@ -1990,6 +2176,8 @@ function normaliserSauvegarde(brut){
       c.ecarts[k] = 0;
       c.deductionsPassees[k] = 0;
       c.joursEcartPasses[k] = 0;
+      c.capsBienfaitsVus[k] = [];
+      c.capsBienfaitsMaxMinutes[k] = 0;
     });
     if (c.valeurs.vape.prixVapoteuse === 40) c.valeurs.vape.prixVapoteuse = 0;
     if (c.valeurs.vape.prixChargeur === 15) c.valeurs.vape.prixChargeur = 0;
@@ -2079,6 +2267,10 @@ function appliquerSauvegarde(c){
   jourCompteurs = c.jourCompteurs || isoLocal(maintenant());
   deductionsPassees = c.deductionsPassees || {tabac: 0, vape: 0, alcool: 0};
   joursEcartPasses = c.joursEcartPasses || {tabac: 0, vape: 0, alcool: 0};
+  capsBienfaitsVus = c.capsBienfaitsVus || {tabac: [], vape: [], alcool: []};
+  capsBienfaitsMaxMinutes = c.capsBienfaitsMaxMinutes ||
+    {tabac: 0, vape: 0, alcool: 0};
+  bulleCapAffichee = null;
   pieceActuelle = c.pieceActuelle;
   etatsParPiece = c.etatsParPiece;
   objetsChoisis = c.objetsChoisis;
