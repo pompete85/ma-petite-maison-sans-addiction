@@ -120,27 +120,110 @@
     if (accord() !== "oui") boutonRetrait.hidden = true;
   }
 
-  /* Installation sur le téléphone (page telecharger.html) */
-  var inviteInstallation = null;
+  /* Installation sur le téléphone (page telecharger.html).
+     Le bouton répond toujours : invite directe de Chrome si elle est là,
+     sinon aide douce des trois petits points, jamais un clic sans effet. */
+  var agent = navigator.userAgent || "";
+  var dansFacebook = /FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(agent);
+  var surIphone = /iPhone|iPad|iPod/i.test(agent);
+  var inviteInstallation = window.mpmInviteInstallation || null;
   var boutonInstaller = document.getElementById("btn-installer");
+  var aideManuelle = document.getElementById("install-aide-manuelle");
+  var messageInstall = document.getElementById("install-message");
+  var dejaInstallee =
+    (window.matchMedia &&
+     window.matchMedia("(display-mode: standalone)").matches) ||
+    navigator.standalone === true;
+
+  function montrerMessageInstall(texte) {
+    if (!messageInstall) return;
+    messageInstall.textContent = texte;
+    messageInstall.hidden = false;
+  }
+  function montrerAideInstallation() {
+    var cible = dansFacebook
+      ? document.getElementById("encadre-facebook")
+      : (surIphone
+          ? document.getElementById("encadre-iphone")
+          : aideManuelle);
+    if (dansFacebook) {
+      montrerMessageInstall(
+        "Pour installer ta maison tranquillement, ouvre d’abord cette page " +
+        "dans Chrome, avec les trois petits points en haut ❤");
+    } else if (surIphone) {
+      montrerMessageInstall(
+        "Sur iPhone, l’installation se fait avec Safari : Partager, " +
+        "puis « Sur l’écran d’accueil » ❤");
+    } else {
+      montrerMessageInstall(
+        "Chrome ne propose pas encore l’installation directe ici ❤ " +
+        "Touche les trois petits points en haut, puis " +
+        "« Installer l’application ». Tu peux aussi ouvrir ta maison " +
+        "sans l’installer, juste en dessous.");
+    }
+    if (cible) {
+      cible.hidden = false;
+      cible.classList.add("aide-surlignee");
+      if (cible.scrollIntoView) {
+        cible.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (cible.focus) {
+        try { cible.focus({ preventScroll: true }); } catch (e) {}
+      }
+    }
+  }
+  function invitePrete() {
+    if (aideManuelle && !dansFacebook && !surIphone) {
+      aideManuelle.hidden = true;
+    }
+    if (messageInstall) messageInstall.hidden = true;
+  }
+
+  if (dejaInstallee && boutonInstaller) {
+    boutonInstaller.hidden = true;
+    if (aideManuelle) aideManuelle.hidden = true;
+    var motDeja = document.getElementById("install-reussie");
+    if (motDeja) motDeja.hidden = false;
+  } else if (inviteInstallation) {
+    invitePrete();
+  }
+
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     inviteInstallation = e;
-    if (boutonInstaller) boutonInstaller.hidden = false;
-    var aide = document.getElementById("install-aide-manuelle");
-    if (aide) aide.hidden = true;
+    window.mpmInviteInstallation = e;
+    if (!dejaInstallee) invitePrete();
   });
   if (boutonInstaller) {
     boutonInstaller.addEventListener("click", function () {
       window.mpmEvenement("clic_telecharger");
-      if (!inviteInstallation) return;
-      inviteInstallation.prompt();
-      inviteInstallation.userChoice.then(function (choix) {
+      if (!inviteInstallation) {
+        montrerAideInstallation();
+        return;
+      }
+      var invite = inviteInstallation;
+      inviteInstallation = null;
+      window.mpmInviteInstallation = null;
+      try {
+        invite.prompt();
+      } catch (e) {
+        montrerAideInstallation();
+        return;
+      }
+      Promise.resolve(invite.userChoice).then(function (choix) {
         if (choix && choix.outcome === "accepted") {
           window.mpmEvenement("installation_acceptee");
+          boutonInstaller.hidden = true;
+          if (aideManuelle) aideManuelle.hidden = true;
+          montrerMessageInstall(
+            "C’est en cours, bienvenue chez toi ❤ " +
+            "Retrouve ta maison sur l’écran de ton téléphone.");
+        } else {
+          /* Refus ou fermeture : le bouton reste, l’aide douce revient. */
+          montrerAideInstallation();
         }
-        inviteInstallation = null;
-        boutonInstaller.hidden = true;
+      }).catch(function () {
+        montrerAideInstallation();
       });
     });
   }
@@ -148,15 +231,14 @@
     window.mpmEvenement("app_installee");
     var mot = document.getElementById("install-reussie");
     if (mot) mot.hidden = false;
+    if (messageInstall) messageInstall.hidden = true;
     if (boutonInstaller) boutonInstaller.hidden = true;
+    if (aideManuelle) aideManuelle.hidden = true;
   });
 
   /* Encadrés d'aide selon l'appareil / l'application d'ouverture */
-  var agent = navigator.userAgent || "";
-  var dansFacebook = /FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(agent);
   var encadreFb = document.getElementById("encadre-facebook");
   if (encadreFb && dansFacebook) encadreFb.hidden = false;
-  var surIphone = /iPhone|iPad|iPod/i.test(agent);
   var encadreIphone = document.getElementById("encadre-iphone");
   if (encadreIphone && surIphone && !dansFacebook) encadreIphone.hidden = false;
 

@@ -26,6 +26,14 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+/* Garder l'invite d'installation de Chrome si elle arrive très tôt,
+   avant le chargement de stats.js, pour que le bouton réponde toujours. */
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  window.mpmInviteInstallation = e;
+});
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -60,18 +68,21 @@
     Ta petite maison aura sa propre icône, comme une application.</p>
   </div>
 
-  <button type="button" class="bouton-installer" id="btn-installer" hidden>
+  <button type="button" class="bouton-installer" id="btn-installer">
     🏠 Installer Ma petite maison
   </button>
+  <p class="install-message" id="install-message" role="status" aria-live="polite" hidden></p>
   <p class="install-reussie" id="install-reussie" hidden>
     C’est fait, bienvenue chez toi ❤ Retrouve ta maison sur l’écran de ton téléphone.
   </p>
 
-  <div id="install-aide-manuelle">
+  <div class="encadre-aide" id="install-aide-manuelle" tabindex="-1">
     <p class="install-manuelle">Sur Android avec Chrome : touche les
     <strong>trois petits points</strong> en haut, puis
     <strong>« Installer l’application »</strong> ou
-    <strong>« Ajouter à l’écran d’accueil »</strong>.</p>
+    <strong>« Ajouter à l’écran d’accueil »</strong>.<br>
+    Et si tu préfères, tu peux aussi ouvrir ta maison sans l’installer,
+    juste en dessous ❤</p>
   </div>
 
   <p><a class="bouton-ouvrir" href="index.html">Ouvrir Ma petite maison sans l’installer →</a></p>

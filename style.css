@@ -788,7 +788,11 @@ body.plein-ecran-ouvert{overflow:hidden}
 .encadre-aide p{margin:8px 0 0}
 .bouton-installer{display:block; margin:22px auto 6px; background:var(--sauge-fonce); color:#fffdf7;
   border:2px solid var(--sauge-fonce); border-radius:999px; padding:15px 30px;
-  font-size:19px; font-weight:800; box-shadow:var(--ombre)}
+  font-size:19px; font-weight:800; box-shadow:var(--ombre); cursor:pointer}
+.bouton-installer[hidden],.encadre-aide[hidden],.install-reussie[hidden],
+.install-message[hidden]{display:none}
+.install-message{font-weight:700; color:var(--sauge-fonce); max-width:34em}
+#install-aide-manuelle.aide-surlignee{outline:3px solid var(--terra); outline-offset:3px}
 @media (prefers-color-scheme: dark){ .bouton-installer{color:#23211c} }
 .install-reussie{font-weight:800; color:var(--sauge-fonce)}
 .install-manuelle{color:var(--doux); max-width:34em}
