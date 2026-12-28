@@ -22,7 +22,7 @@ var donnees = {
     evitesLib: "cigarettes évitées",
     champs: [
       {cle:"parJour", libelle:"Cigarettes par jour", aide:"exemple : 14 par jour", valeur:14, pas:1, min:1, max:60},
-      {cle:"prixPaquet", libelle:"Prix du paquet", aide:"en euros, exemple : 13 €", valeur:13, pas:0.5, min:1, max:30},
+      {cle:"prixPaquet", libelle:"Prix du paquet", aide:"en euros, exemple : 13,20 €", valeur:13, pas:0.1, min:1, max:30},
       {cle:"parPaquet", libelle:"Cigarettes par paquet", aide:"exemple : 20", valeur:20, pas:1, min:5, max:40}
     ],
     parJourEco: function(v){ return v.parJour * v.prixPaquet / v.parPaquet; },
@@ -43,9 +43,9 @@ var donnees = {
       {cle:"prixPiles", libelle:"Prix des piles ou accus", aide:"exemple : 10 € le jeu", valeur:10, pas:1, min:0, max:60},
       {cle:"moisPiles", libelle:"Piles changées tous les… mois", aide:"exemple : tous les 3 mois", valeur:3, pas:1, min:1, max:24},
       {cle:"flacons", libelle:"Flacons de recharge par semaine", aide:"exemple : 2 flacons", valeur:2, pas:1, min:1, max:14},
-      {cle:"prixFlacon", libelle:"Prix d’un flacon", aide:"en euros, exemple : 6 €", valeur:6, pas:0.5, min:1, max:20},
+      {cle:"prixFlacon", libelle:"Prix d’un flacon", aide:"en euros, exemple : 6,50 €", valeur:6, pas:0.1, min:1, max:20},
       {cle:"resistances", libelle:"Résistances par mois", aide:"exemple : 1 par mois", valeur:1, pas:1, min:0, max:10},
-      {cle:"prixResistance", libelle:"Prix d’une résistance", aide:"en euros, exemple : 3 €", valeur:3, pas:0.5, min:0, max:15}
+      {cle:"prixResistance", libelle:"Prix d’une résistance", aide:"en euros, exemple : 3,20 €", valeur:3, pas:0.1, min:0, max:15}
     ],
     parJourEco: function(v){ return v.flacons * v.prixFlacon / 7 + v.resistances * v.prixResistance / 30 + v.prixPiles / (v.moisPiles * 30); },
     evites: function(v, jours){ return (v.flacons * jours / 7).toFixed(1).replace(".", ","); }
@@ -61,7 +61,7 @@ var donnees = {
     evitesLib: "verres évités",
     champs: [
       {cle:"verres", libelle:"Verres par semaine", aide:"exemple : 7 verres", valeur:7, pas:1, min:1, max:70},
-      {cle:"prixBouteille", libelle:"Prix d’une bouteille", aide:"en euros, exemple : 8 €", valeur:8, pas:0.5, min:1, max:60},
+      {cle:"prixBouteille", libelle:"Prix d’une bouteille", aide:"en euros, exemple : 8,50 €", valeur:8, pas:0.1, min:1, max:60},
       {cle:"verresBouteille", libelle:"Verres dans une bouteille", aide:"environ 6 verres", valeur:6, pas:1, min:2, max:12}
     ],
     parJourEco: function(v){ return v.verres / v.verresBouteille * v.prixBouteille / 7; },
@@ -449,15 +449,15 @@ function rendreDepart(){
     var moins = document.createElement("button"); moins.type = "button"; moins.textContent = "−";
     moins.setAttribute("aria-label", "Diminuer : " + c.libelle);
     var champ = document.createElement("input");
-    champ.type = "number"; champ.inputMode = "decimal";
-    champ.value = String(valeurs[actuel][c.cle]).replace(".", ",");
+    champ.type = "text"; champ.inputMode = "decimal"; champ.autocomplete = "off";
+    champ.value = c.pas < 1 ? valeurs[actuel][c.cle].toFixed(2).replace(".", ",") : String(valeurs[actuel][c.cle]).replace(".", ",");
     champ.setAttribute("aria-label", c.libelle);
     var plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+";
     plus.setAttribute("aria-label", "Augmenter : " + c.libelle);
     function fixer(n){
       n = Math.min(c.max, Math.max(c.min, Math.round(n * 100) / 100));
       valeurs[actuel][c.cle] = n;
-      champ.value = String(n).replace(".", ",");
+      champ.value = c.pas < 1 ? n.toFixed(2).replace(".", ",") : String(n).replace(".", ",");
       rendreRythme(); rendreCompteur(); rendreMaison();
     }
     moins.addEventListener("click", function(){ fixer(valeurs[actuel][c.cle] - c.pas); });
