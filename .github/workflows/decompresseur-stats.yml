@@ -1,0 +1,24 @@
+name: Decompresseur stats
+on:
+  push:
+    paths:
+      - '.github/workflows/decompresseur-stats.yml'
+permissions:
+  contents: write
+jobs:
+  decompresser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decompresser le ZIP a la racine
+        run: |
+          unzip -o ma-petite-maison-sans-addiction-github.zip
+          rm -f ma-petite-maison-sans-addiction-github.zip
+          rm -f .github/workflows/decompresseur-stats.yml
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Décompression ZIP page statistiques" || echo "Rien a enregistrer"
+          git push
