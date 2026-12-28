@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3f6b3c">
+<title>Statistiques — Ma petite maison sans addiction</title>
+<meta name="description" content="Les petits chiffres de Ma petite maison sans addiction : visites de la page de téléchargement, clics d’installation et installations, en douceur.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .stats-grille{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:14px; margin:22px 0 8px}
+  .stats-carte{background:var(--carte); border:2px solid var(--bord);
+    border-radius:20px; padding:18px 14px; text-align:center}
+  .stats-icone{font-size:30px; line-height:1}
+  .stats-chiffre{font-family:"Lora",serif; font-weight:600; font-size:44px;
+    color:var(--sauge-fonce); margin:8px 0 2px}
+  .stats-libelle{font-weight:800; font-size:15.5px; margin:0}
+  .stats-detail{color:var(--doux); font-size:13.5px; margin:4px 0 0; line-height:1.4}
+  .stats-etat{color:var(--doux); font-size:14.5px; text-align:center; margin:14px 0 0}
+  .stats-note{background:var(--sauge-pale); border-radius:16px;
+    padding:13px 16px; margin-top:18px; font-size:15px; line-height:1.55}
+  .stats-lien{display:block; max-width:520px; margin:20px auto 0; text-align:center;
+    border:2px solid var(--sauge); border-radius:18px; background:var(--sauge-pale);
+    color:var(--sauge-fonce); font-weight:800; font-size:16.5px;
+    padding:14px 18px; text-decoration:none}
+</style>
+</head>
+<body>
+<main class="wrap page-simple">
+
+  <span class="pastille">Le petit tableau de bord ❤</span>
+  <h1>Statistiques</h1>
+  <p class="phrase">Ma petite maison sans addiction, en chiffres simples.</p>
+  <p>Ces chiffres concernent la <strong>nouvelle version</strong> (tabac,
+  vapotage et alcool), depuis son lancement le <strong>27 décembre 2026</strong>.
+  L’ancienne version a sa propre page de statistiques, elle n’est pas mélangée ici.</p>
+
+  <div class="stats-grille">
+    <div class="stats-carte">
+      <div class="stats-icone" aria-hidden="true">👀</div>
+      <p class="stats-chiffre" id="chiffre-visites">…</p>
+      <p class="stats-libelle">Visites de la page de téléchargement</p>
+      <p class="stats-detail">Les regards sur la page, pas encore des téléchargements.</p>
+    </div>
+    <div class="stats-carte">
+      <div class="stats-icone" aria-hidden="true">👆</div>
+      <p class="stats-chiffre" id="chiffre-clics">…</p>
+      <p class="stats-libelle">Clics sur « Installer »</p>
+      <p class="stats-detail">Les personnes qui ont fait le premier pas.</p>
+    </div>
+    <div class="stats-carte">
+      <div class="stats-icone" aria-hidden="true">📲</div>
+      <p class="stats-chiffre" id="chiffre-installations">…</p>
+      <p class="stats-libelle">Installations comptées</p>
+      <p class="stats-detail">La maison installée sur le téléphone.</p>
+    </div>
+  </div>
+
+  <p class="stats-etat" id="stats-etat">Chargement des chiffres…</p>
+
+  <div class="stats-note">
+    <strong>Comment lire ces chiffres, en douceur :</strong>
+    ils viennent du petit compteur anonyme <strong>GoatCounter</strong>, sans cookie
+    et sans identifiant durable. Certains bloqueurs de publicité peuvent empêcher
+    le comptage, donc c’est un <strong>léger sous-compte</strong> : le vrai nombre
+    est au moins celui-ci. Ce ne sont pas des personnes différentes comptées une
+    par une, une même personne peut revenir plusieurs fois, et ça ne dit pas
+    qui revient dans la maison après un craquage. Les chiffres peuvent mettre
+    quelques heures à se mettre à jour.
+  </div>
+
+  <a class="stats-lien" href="https://mapetitemaison.goatcounter.com/">
+    Voir le détail jour par jour sur GoatCounter</a>
+
+  <p class="pied"><a href="index.html">Accueil</a> ·
+  <a href="telecharger.html">Télécharger</a> ·
+  <a href="confidentialite.html">Confidentialité</a></p>
+
+</main>
+<script>
+(function () {
+  "use strict";
+  /* Compteurs publics GoatCounter (aucune clé, aucun identifiant) :
+     seuls les totaux par page/événement sont lus, rien d'autre.
+     Les chemins « sans-addiction » distinguent la nouvelle version
+     de la première (« ma-petite-maison-test »). */
+  var compteurs = [
+    { id: "chiffre-visites",
+      chemin: "/ma-petite-maison-sans-addiction/telecharger.html" },
+    { id: "chiffre-clics", chemin: "clic-telecharger-sans-addiction" },
+    { id: "chiffre-installations", chemin: "app-installee-sans-addiction" }
+  ];
+  var etat = document.getElementById("stats-etat");
+  var restants = compteurs.length;
+  var echecs = 0;
+
+  function termine() {
+    restants -= 1;
+    if (restants > 0) return;
+    etat.textContent = echecs === 0
+      ? "Chiffres GoatCounter, depuis le lancement du 27 décembre 2026 ❤"
+      : "Certains chiffres n’ont pas pu être chargés, réessaie dans un moment ❤";
+  }
+
+  compteurs.forEach(function (compteur) {
+    var element = document.getElementById(compteur.id);
+    fetch("https://mapetitemaison.goatcounter.com/counter/" +
+          encodeURIComponent(compteur.chemin) + ".json")
+      .then(function (reponse) {
+        if (!reponse.ok) throw new Error("compteur indisponible");
+        return reponse.json();
+      })
+      .then(function (donnees) {
+        element.textContent = donnees.count;
+      })
+      .catch(function () {
+        element.textContent = "—";
+        echecs += 1;
+      })
+      .then(termine);
+  });
+})();
+</script>
+</body>
+</html>

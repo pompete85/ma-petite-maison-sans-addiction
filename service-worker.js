@@ -2,13 +2,14 @@
    Pages et code : réseau d'abord (toujours la dernière version),
    cache en secours hors ligne. Images : cache d'abord, elles sont légères.
    Changer le numéro de version ci-dessous à chaque grosse mise à jour. */
-var CACHE = "mpm-sans-addiction-v11";
+var CACHE = "mpm-sans-addiction-v12";
 var ESSENTIEL = [
   "./",
   "./index.html",
   "./telecharger.html",
   "./confidentialite.html",
   "./conditions.html",
+  "./stats.html",
   "./style.css",
   "./app.js",
   "./stats.js",
