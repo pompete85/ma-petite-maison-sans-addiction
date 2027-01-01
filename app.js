@@ -89,6 +89,15 @@ var vapotagesAujourdhui = 0;
 var verresBusAujourdhui = 0;
 var capsBienfaitsVus = {tabac: [], vape: [], alcool: []};
 var capsBienfaitsMaxMinutes = {tabac: 0, vape: 0, alcool: 0};
+/* Un compteur ne compte que si la personne l'a vraiment choisi/réglé
+   (remarque d'Anne le 2 janvier 2027 : pas de fausses économies
+   vapotage ou alcool pour quelqu'un qui n'est pas concerné). */
+var cheminsActifs = {tabac: false, vape: false, alcool: false};
+function activerChemin(k, garderDepart){
+  if (cheminsActifs[k]) return;
+  cheminsActifs[k] = true;
+  if (!garderDepart) departs[k] = departMaintenant();
+}
 var bulleCapAffichee = null;
 
 var departs = {
@@ -297,6 +306,7 @@ function euros(n){
 }
 function coutsUniquesVape(){ return valeurs.vape.prixVapoteuse + valeurs.vape.prixChargeur; }
 function ecoDepuisDepart(k){
+  if (!cheminsActifs[k]) return 0;
   if (departDansFutur(k)) return 0;
   var base = donnees[k].parJourEco(valeurs[k]) * joursEcoules(k);
   return k === "vape" ? base + coutsUniquesVape() : base;
@@ -358,7 +368,7 @@ document.querySelectorAll("[data-aller]").forEach(function(b){
   b.addEventListener("click", function(){ montrer(b.getAttribute("data-aller")); });
 });
 document.querySelectorAll("[data-choix]").forEach(function(b){
-  b.addEventListener("click", function(){ choisir(b.getAttribute("data-choix")); montrer("ecran2"); });
+  b.addEventListener("click", function(){ choisir(b.getAttribute("data-choix"), true); montrer("ecran2"); });
 });
 document.querySelectorAll("[data-onglet]").forEach(function(b){
   b.addEventListener("click", function(){ choisir(b.getAttribute("data-onglet")); });
@@ -375,8 +385,9 @@ document.querySelectorAll("[data-onglet]").forEach(function(b){
   });
 })();
 
-function choisir(k){
+function choisir(k, activer){
   actuel = k;
+  if (activer) activerChemin(k, false);
   document.querySelectorAll("[data-onglet]").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-onglet") === k ? "true" : "false");
   });
@@ -419,12 +430,14 @@ function rendreDepart(){
       if (!input.value) return;
       if (type === "date") departs[actuel].date = input.value;
       else departs[actuel].heure = input.value;
+      activerChemin(actuel, true);
       majResumeDepart(); rendreRythme(); rendreCompteur(); rendreMaison();
     });
     input.addEventListener("change", function(){
       if (!input.value) return;
       if (type === "date") departs[actuel].date = input.value;
       else departs[actuel].heure = input.value;
+      activerChemin(actuel, true);
       majResumeDepart(); rendreRythme(); rendreCompteur(); rendreMaison();
     });
     bloc.appendChild(lab); bloc.appendChild(input);
@@ -456,6 +469,7 @@ function rendreDepart(){
     plus.setAttribute("aria-label", "Augmenter : " + c.libelle);
     function fixer(n){
       n = Math.min(c.max, Math.max(c.min, Math.round(n * 100) / 100));
+      activerChemin(actuel, false);
       valeurs[actuel][c.cle] = n;
       champ.value = c.pas < 1 ? n.toFixed(2).replace(".", ",") : String(n).replace(".", ",");
       rendreRythme(); rendreCompteur(); rendreMaison();
@@ -2080,6 +2094,7 @@ function construireSauvegarde(){
       jourCompteurs: jourCompteurs,
       deductionsPassees: copieProfonde(deductionsPassees),
       joursEcartPasses: copieProfonde(joursEcartPasses),
+      cheminsActifs: copieProfonde(cheminsActifs),
       capsBienfaitsVus: copieProfonde(capsBienfaitsVus),
       capsBienfaitsMaxMinutes: copieProfonde(capsBienfaitsMaxMinutes),
       pieceActuelle: pieceActuelle,
@@ -2208,7 +2223,8 @@ function normaliserSauvegarde(brut){
     chat: {present: false, x: 30}, objetsChoisis: {}, depense: 0,
     kitHiverDebloque: false,
     capsBienfaitsVus: {tabac: [], vape: [], alcool: []},
-    capsBienfaitsMaxMinutes: {tabac: 0, vape: 0, alcool: 0}
+    capsBienfaitsMaxMinutes: {tabac: 0, vape: 0, alcool: 0},
+    cheminsActifs: {tabac: false, vape: false, alcool: false}
   };
   var actuelBrut = source.actuel || source.addiction || source.chemin;
   if (donnees[actuelBrut]) c.actuel = actuelBrut;
@@ -2281,6 +2297,17 @@ function normaliserSauvegarde(brut){
       source.capsBienfaitsMaxMinutes && source.capsBienfaitsMaxMinutes[k],
       0, 100 * 365 * 1440, 0);
   });
+  ["tabac","vape","alcool"].forEach(function(k){
+    if (source.cheminsActifs && typeof source.cheminsActifs === "object"){
+      c.cheminsActifs[k] = !!source.cheminsActifs[k];
+    } else {
+      /* Ancienne sauvegarde : seul le chemin affiché et ceux déjà
+         utilisés comptent, les exemples des autres ne comptent plus. */
+      c.cheminsActifs[k] = k === c.actuel || c.enviesPar[k].total > 0 ||
+        c.ecarts[k] > 0 || c.deductionsPassees[k] > 0 ||
+        c.joursEcartPasses[k] > 0 || c.capsBienfaitsVus[k].length > 0;
+    }
+  });
   var sauvegardeExemple = ["tabac","vape","alcool"].every(function(k){
     return c.departs[k].date === "2026-12-14" && c.departs[k].heure === "11:05" &&
       c.enviesPar[k].total === 23 && c.enviesPar[k].aujourdhui === 1;
@@ -2294,6 +2321,7 @@ function normaliserSauvegarde(brut){
       c.joursEcartPasses[k] = 0;
       c.capsBienfaitsVus[k] = [];
       c.capsBienfaitsMaxMinutes[k] = 0;
+      c.cheminsActifs[k] = k === c.actuel;
     });
     if (c.valeurs.vape.prixVapoteuse === 40) c.valeurs.vape.prixVapoteuse = 0;
     if (c.valeurs.vape.prixChargeur === 15) c.valeurs.vape.prixChargeur = 0;
@@ -2383,6 +2411,7 @@ function appliquerSauvegarde(c){
   jourCompteurs = c.jourCompteurs || isoLocal(maintenant());
   deductionsPassees = c.deductionsPassees || {tabac: 0, vape: 0, alcool: 0};
   joursEcartPasses = c.joursEcartPasses || {tabac: 0, vape: 0, alcool: 0};
+  cheminsActifs = c.cheminsActifs || {tabac: true, vape: false, alcool: false};
   capsBienfaitsVus = c.capsBienfaitsVus || {tabac: [], vape: [], alcool: []};
   capsBienfaitsMaxMinutes = c.capsBienfaitsMaxMinutes ||
     {tabac: 0, vape: 0, alcool: 0};
