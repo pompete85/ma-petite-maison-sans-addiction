@@ -180,8 +180,7 @@
   }
 
   if (dejaInstallee && boutonInstaller) {
-    boutonInstaller.hidden = true;
-    if (aideManuelle) aideManuelle.hidden = true;
+    /* Bouton toujours visible (choix d'Anne le 1er janvier 2027) : même déjà installée, on garde le bouton pour montrer la page à quelqu'un sans confusion. */
     var motDeja = document.getElementById("install-reussie");
     if (motDeja) motDeja.hidden = false;
   } else if (inviteInstallation) {
@@ -197,6 +196,13 @@
   if (boutonInstaller) {
     boutonInstaller.addEventListener("click", function () {
       window.mpmEvenement("clic_telecharger");
+      if (dejaInstallee && !inviteInstallation) {
+        montrerMessageInstall(
+          "Ta maison est déjà installée sur ce téléphone ❤ " +
+          "Retrouve-la sur l’écran de ton téléphone. " +
+          "Ce bouton reste visible pour montrer la page à quelqu’un.");
+        return;
+      }
       if (!inviteInstallation) {
         montrerAideInstallation();
         return;
@@ -213,8 +219,6 @@
       Promise.resolve(invite.userChoice).then(function (choix) {
         if (choix && choix.outcome === "accepted") {
           window.mpmEvenement("installation_acceptee");
-          boutonInstaller.hidden = true;
-          if (aideManuelle) aideManuelle.hidden = true;
           montrerMessageInstall(
             "C’est en cours, bienvenue chez toi ❤ " +
             "Retrouve ta maison sur l’écran de ton téléphone.");
@@ -232,8 +236,6 @@
     var mot = document.getElementById("install-reussie");
     if (mot) mot.hidden = false;
     if (messageInstall) messageInstall.hidden = true;
-    if (boutonInstaller) boutonInstaller.hidden = true;
-    if (aideManuelle) aideManuelle.hidden = true;
   });
 
   /* Encadrés d'aide selon l'appareil / l'application d'ouverture */
