@@ -858,3 +858,11 @@ body.plein-ecran-ouvert{overflow:hidden}
 .contribution-bas .btn-contribution{min-height:44px; padding:8px 18px; font-size:14.5px; box-shadow:none}
 .soutenir-discret{text-align:center; margin:20px auto 0}
 .soutenir-discret a{color:var(--doux); font-weight:700; font-size:14.5px}
+
+/* Bouton SOS toujours visible (choix d'Anne le 1er janvier 2027) */
+.btn-sos-flottant{position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:60; border:3px solid #fff8f0; border-radius:999px;
+  background:var(--terra-vif, #b85c38); color:#fffaf0; font-weight:800;
+  font-size:16px; padding:13px 20px; box-shadow:0 6px 18px rgba(60,40,20,.35);
+  cursor:pointer}
+.btn-sos-flottant:active{transform:scale(.97)}
