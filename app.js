@@ -716,10 +716,18 @@ document.getElementById("btn-craque").addEventListener("click", function(){
       "On continue ensemble, un pas à la fois.");
   }
 });
-document.getElementById("btn-sos").addEventListener("click", function(){
-  document.getElementById("sos").classList.add("visible");
+function ouvrirSos(){
+  montrer("ecran3");
+  var blocSos = document.getElementById("sos");
+  blocSos.classList.add("visible");
   document.getElementById("message").className = "message";
-});
+  setTimeout(function(){
+    blocSos.scrollIntoView({behavior:"smooth", block:"center"});
+  }, 80);
+}
+document.getElementById("btn-sos").addEventListener("click", ouvrirSos);
+var boutonSosFlottant = document.getElementById("btn-sos-flottant");
+if (boutonSosFlottant) boutonSosFlottant.addEventListener("click", ouvrirSos);
 document.getElementById("sos-fermer").addEventListener("click", function(){
   document.getElementById("sos").classList.remove("visible");
   enviesPar[actuel].total++; enviesPar[actuel].aujourdhui++; rendreCompteur();
