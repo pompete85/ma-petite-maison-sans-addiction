@@ -69,15 +69,36 @@
     }
   }
 
-  /* Événement Google Analytics compté seulement si l'accord a été donné.
+  /* Provenance douce (ex. QR code de l'affiche pharmacie :
+       telecharger.html?source=pharmacie). Comptage anonyme seulement :
+       on sait combien de visites viennent de l'affiche, jamais qui. */
+    var sourceVisite = null;
+    try {
+      var paramSource = new URLSearchParams(location.search).get("source");
+      if (paramSource && /^[a-z0-9-]{2,30}$/.test(paramSource)) {
+        sourceVisite = paramSource;
+        try { localStorage.setItem("mpm-source-visite", paramSource); } catch (e) {}
+      } else {
+        sourceVisite = localStorage.getItem("mpm-source-visite");
+      }
+    } catch (e) {}
+    window.mpmSourceVisite = sourceVisite;
+
+    /* Événement Google Analytics compté seulement si l'accord a été donné.
      Sert de compteur de téléchargements séparé pour cette version :
      clic_telecharger, installation_acceptee, app_installee. */
   window.mpmEvenement = function (nom) {
     evenementGoatCounter(nom);
+        if (sourceVisite) {
+          evenementGoatCounter(nom + "_" + sourceVisite.replace(/-/g, "_"));
+        }
     if (accord() !== "oui") return;
     chargerAnalytics();
     if (window.gtag) {
-      window.gtag("event", nom, { app_version: "sans-addiction" });
+      window.gtag("event", nom, {
+      app_version: "sans-addiction",
+      source_visite: sourceVisite || "direct"
+    });
     }
   };
 
@@ -255,4 +276,8 @@
   chargerGoatCounter();
   if (accord() === "oui") chargerAnalytics();
   bandeauAccord();
+
+    if (sourceVisite && /telecharger\.html$/.test(location.pathname)) {
+      window.mpmEvenement("arrivee");
+    }
 })();
