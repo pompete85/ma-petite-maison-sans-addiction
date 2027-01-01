@@ -65,6 +65,31 @@
     </div>
   </div>
 
+  <h2 style="text-align:center; margin-top:30px">🏥 Grâce à l’affiche pharmacie</h2>
+  <p style="text-align:center">Les personnes arrivées en flashant le QR code
+  de l’affiche, comptées anonymement, sans jamais savoir qui.</p>
+
+  <div class="stats-grille">
+    <div class="stats-carte">
+      <div class="stats-icone" aria-hidden="true">📷</div>
+      <p class="stats-chiffre" id="chiffre-pharmacie-arrivees">…</p>
+      <p class="stats-libelle">Arrivées depuis l’affiche</p>
+      <p class="stats-detail">Les scans du QR code pharmacie.</p>
+    </div>
+    <div class="stats-carte">
+      <div class="stats-icone" aria-hidden="true">👆</div>
+      <p class="stats-chiffre" id="chiffre-pharmacie-clics">…</p>
+      <p class="stats-libelle">Clics « Installer » pharmacie</p>
+      <p class="stats-detail">Le premier pas, après le scan.</p>
+    </div>
+    <div class="stats-carte">
+      <div class="stats-icone" aria-hidden="true">📲</div>
+      <p class="stats-chiffre" id="chiffre-pharmacie-installations">…</p>
+      <p class="stats-libelle">Installations pharmacie comptées</p>
+      <p class="stats-detail">La maison installée grâce à l’affiche.</p>
+    </div>
+  </div>
+
   <p class="stats-etat" id="stats-etat">Chargement des chiffres…</p>
 
   <div class="stats-note">
@@ -97,7 +122,13 @@
     { id: "chiffre-visites",
       chemin: "/ma-petite-maison-sans-addiction/telecharger.html" },
     { id: "chiffre-clics", chemin: "clic-telecharger-sans-addiction" },
-    { id: "chiffre-installations", chemin: "app-installee-sans-addiction" }
+    { id: "chiffre-installations", chemin: "app-installee-sans-addiction" },
+    { id: "chiffre-pharmacie-arrivees",
+      chemin: "arrivee-pharmacie-sans-addiction" },
+    { id: "chiffre-pharmacie-clics",
+      chemin: "clic-telecharger-pharmacie-sans-addiction" },
+    { id: "chiffre-pharmacie-installations",
+      chemin: "app-installee-pharmacie-sans-addiction" }
   ];
   var etat = document.getElementById("stats-etat");
   var restants = compteurs.length;
