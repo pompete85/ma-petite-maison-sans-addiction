@@ -422,7 +422,7 @@ function rendreDepart(){
   var btnChemin = document.getElementById("btn-chemin-actif");
   if (btnChemin) btnChemin.textContent = cheminsActifs[actuel]
     ? "Ce chemin ne me concerne pas, ne plus le compter"
-    : "Ce chemin me concerne, commencer à le compter";
+    : "C’est parti";
 
   
   var quand = document.getElementById("depart-quand");
