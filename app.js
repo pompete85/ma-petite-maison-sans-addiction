@@ -394,6 +394,11 @@ function choisir(k, activer){
   rendreDepart(); rendreCompteur(); rendreMaison();
 }
 
+document.getElementById("btn-chemin-actif").addEventListener("click", function(){
+  if (cheminsActifs[actuel]) cheminsActifs[actuel] = false;
+  else activerChemin(actuel, false);
+  rendreDepart(); rendreCompteur(); rendreMaison(); sauvegarderAuto(true);
+});
 function majResumeDepart(){
   var resume = document.getElementById("quand-resume");
   if (!resume) return;
@@ -414,6 +419,10 @@ function rendreDepart(){
   document.getElementById("mot-medecin").hidden = actuel !== "alcool";
   document.getElementById("rythme-note").textContent = d.rythmeNote;
   document.getElementById("rythme-texte").textContent = d.rythmeTexte;
+  var btnChemin = document.getElementById("btn-chemin-actif");
+  if (btnChemin) btnChemin.textContent = cheminsActifs[actuel]
+    ? "Ce chemin ne me concerne pas, ne plus le compter"
+    : "Ce chemin me concerne, commencer à le compter";
 
   
   var quand = document.getElementById("depart-quand");
